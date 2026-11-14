@@ -941,6 +941,78 @@ var Publisher = (function () {
         }).catch(function () { return false; });
     }
 
+    /* ============================================
+       data.js — نسخة الرسم الأولي والاحتياط
+       ------------------------------------------------------------
+       أول رسم للزائر الجديد بييجي من data.js قبل ما data.json يوصل،
+       ولو الجلب فشل (شبكة ضعيفة/حجب) data.js هي المصدر الوحيد.
+       لو الملف ده يفضل قديم (مثلاً 22 مشروع بدل 4 المنشورة) أول رسم
+       بيعرض محتوى غلط ~300ms ثم الصفحة تتقلّص = قفزة تخطيط ومشاريع
+       مخفية تتعرض. عشان كده مع كل نشر بنزامنه مع data.json.
+       ============================================ */
+    var JS_PATH = 'data.js';
+    var JS_API = 'https://api.github.com/repos/' + REPO + '/contents/' + JS_PATH;
+
+    function dataJsContent(payload) {
+        return '/* ============================================\n' +
+            '   Portfolio data - edit this file only\n' +
+            '   Name | Projects | Services | Numbers\n' +
+            '   Values may be a plain string, or { "en": "...", "ar": "..." }\n' +
+            '   (يُحدَّث تلقائيًا مع كل نشر — نفس محتوى data.json)\n' +
+            '   ============================================ */\n' +
+            'const SITE_DATA = ' + JSON.stringify(payload, null, 2) + ';\n\n' +
+            'if (typeof module !== \'undefined\' && module.exports) module.exports = SITE_DATA;\n';
+    }
+
+    function fetchDataJs() {
+        return api(JS_API + '?ref=' + BRANCH, 'GET').then(function (r) {
+            if (r.status === 404) return { text: null, sha: null };
+            if (!r.ok) throw new Error('data.js HTTP ' + r.status);
+            return r.json().then(function (j) {
+                var bin = String(j.content || '').replace(/\s/g, '');
+                var text = null;
+                try {
+                    var bytes = Uint8Array.from(atob(bin), function (c) { return c.charCodeAt(0); });
+                    text = new TextDecoder('utf-8').decode(bytes);
+                } catch (e) {}
+                return { text: text, sha: j.sha || null };
+            });
+        });
+    }
+
+    function putDataJs(content, sha, retried) {
+        var body = {
+            message: 'publish: مزامنة data.js مع المحتوى المنشور ' + new Date().toISOString(),
+            content: content,
+            branch: BRANCH
+        };
+        if (sha) body.sha = sha;
+        return api(JS_API, 'PUT', body).then(function (r) {
+            if (r.status === 409 && !retried) {
+                return fetchDataJs().then(function (f) { return putDataJs(content, f.sha, true); });
+            }
+            if (!r.ok) {
+                return r.json().catch(function () { return {}; }).then(function (j) {
+                    throw new Error((j && j.message) || ('data.js HTTP ' + r.status));
+                });
+            }
+            return true;
+        });
+    }
+
+    /* أفضل جهد: لو الكتابة فشلت ما نوقفش النشر — ده مجرد تزامن لنسخة الرسم الأولي.
+       بنتخطّى updatedAt عشان نمنع كوميت فاضي لو المحتوى نفسه ما اتغيّرش. */
+    function syncDataJs(payload) {
+        var next = dataJsContent(payload);
+        var strip = function (s) {
+            return String(s).replace(/\r\n/g, '\n').replace(/"updatedAt":\s*"[^"]*"/g, '"updatedAt": ""');
+        };
+        return fetchDataJs().then(function (cur) {
+            if (cur.text !== null && strip(cur.text) === strip(next)) return true;
+            return putDataJs(next, cur.sha, false);
+        }).catch(function () { return false; });
+    }
+
     /* محاولة مع إعادة محاولة تلقائية (أخطاء الشبكة / 5xx بتتكرر) */
     function attempt(content, tries) {
         tries = tries || 0;
@@ -1058,6 +1130,8 @@ var Publisher = (function () {
                         verifyLive(payload.updatedAt, 0);
                         /* وسوم الـSEO الستاتيك — بعد ما الداتا تتنشر عشان الـcrawlers */
                         syncStaticSeo(payload);
+                        /* data.js (نسخة الرسم الأولي) — عشان أول رسم ما يعرضش محتوى قديم */
+                        syncDataJs(payload);
                         if (queued) { queued = false; setTimeout(publish, 800); }
                     }).catch(function (err) {
                         publishing = false;

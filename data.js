@@ -1,7 +1,8 @@
 /* ============================================
-   Portfolio data — edit this file only
+   Portfolio data - edit this file only
    Name | Projects | Services | Numbers
    Values may be a plain string, or { "en": "...", "ar": "..." }
+   (يُحدَّث تلقائيًا مع كل نشر — نفس محتوى data.json)
    ============================================ */
 const SITE_DATA = {
   "profile": {
@@ -9,7 +10,7 @@ const SITE_DATA = {
       "ar": "أحمد مهدي",
       "en": "Ahmed Mahdy"
     },
-    "brand": "A.Mahdy",
+    "brand": "Ahmed Mahdy",
     "role": {
       "ar": "مصمم جرافيك | سوشيال ميديا وهوية بصرية",
       "en": "Graphic Designer | Social Media & Visual Identity"
@@ -54,7 +55,7 @@ const SITE_DATA = {
       "en": "About me"
     },
     "aboutDesc": {
-      "ar": "تصميم هادف يحقق الغرض ويصل للرسالة",
+      "ar": "مصمم جرافيك بعقلية تسويقية",
       "en": "Design with purpose, built to communicate"
     },
     "projectsTitle": {
@@ -161,17 +162,17 @@ const SITE_DATA = {
   "projects": [
     {
       "title": {
-        "ar": "بوبي — هوية بصرية",
-        "en": "BOPI — Brand Identity"
+        "en": "BOPI — Brand Identity",
+        "ar": "بوبي — هوية بصرية"
       },
       "category": "identity",
       "categoryLabel": {
-        "ar": "هوية بصرية",
-        "en": "Visual Identity"
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
       },
       "description": {
-        "ar": "هوية بصرية لعلامة أطعمة ومشروبات ودودة مبنية على لحظات يومية دافئة ومبهجة — نظام الألوان، التايبوجرافي، التغليف، ولمسات تجربة العميل من الاستلام حتى الكاشير.",
-        "en": "A welcoming food & beverage brand identity built around joyful everyday moments — colour system, typography, packaging and customer touchpoints from delivery to dine-in."
+        "en": "A welcoming food & beverage brand identity built around joyful everyday moments — colour system, typography, packaging and customer touchpoints from delivery to dine-in.",
+        "ar": "هوية بصرية لعلامة أطعمة ومشروبات ودودة مبنية على لحظات يومية دافئة ومبهجة — نظام الألوان، التايبوجرافي، التغليف، ولمسات تجربة العميل من الاستلام حتى الكاشير."
       },
       "image": "assets/projects/bopi-brand-identity.jpg",
       "ratio": "808/632",
@@ -195,22 +196,26 @@ const SITE_DATA = {
         "likes": 0
       },
       "link": "https://www.behance.net/gallery/258220541/BOPI-Brand-Identity",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": true
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": true,
+      "status": "published"
     },
     {
       "title": {
-        "ar": "لوجو عاجل — الدولية للخدمات البيطرية",
-        "en": "Urgent Logo — El-Dawley Veterinary Services"
+        "en": "Urgent Logo — El-Dawley Veterinary Services",
+        "ar": "لوجو عاجل — الدولية للخدمات البيطرية"
       },
       "category": "identity",
       "categoryLabel": {
-        "ar": "هوية بصرية",
-        "en": "Visual Identity"
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
       },
       "description": {
-        "ar": "تصميم لوجو لشركة الدولية للخدمات البيطرية — شعار مرن يصلح لجميع الوسائط والإعلام البيطري.",
-        "en": "A logo for El-Dawley Veterinary Services — a flexible mark designed to work across all media."
+        "en": "A logo for El-Dawley Veterinary Services — a flexible mark designed to work across all media.",
+        "ar": "تصميم لوجو لشركة الدولية للخدمات البيطرية — شعار مرن يصلح لجميع الوسائط والإعلام البيطري."
       },
       "image": "assets/projects/urgent-logo.jpg",
       "ratio": "808/632",
@@ -234,22 +239,26 @@ const SITE_DATA = {
         "likes": 5
       },
       "link": "https://www.behance.net/gallery/214552143/URGENT-LOGO-",
-      "tools": "Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "published"
     },
     {
       "title": {
-        "ar": "كامبين إتجنن ١٢ — صناع الحياة المنوفية",
-        "en": "Etganen 12 Campaign — Life Makers Menofia"
+        "en": "Etganen 12 Campaign — Life Makers Menofia",
+        "ar": "كامبين إتجنن ١٢ — صناع الحياة المنوفية"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "حملة سنوية من جمعية صناع الحياة بمحافظة المنوفية (فرع مؤسسة صناع الحياة مصر) لتعزيز ودمج طلبة المرحلة الإعدادية والثانوية في المجتمع عبر أنشطة وتدريبات معدّة مسبقًا — من وضع الأفكار والخطة وبناء الثيم حتى التنفيذ على صفحة الجمعية بالهوية البصرية للمؤسسة.",
-        "en": "The 12th edition of Life Makers Menofia’s annual campaign, engaging preparatory and secondary students through prepared activities and training — from concept, plan and campaign theme to execution on the association’s page using the foundation’s identity."
+        "en": "The 12th edition of Life Makers Menofia’s annual campaign, engaging preparatory and secondary students through prepared activities and training — from concept, plan and campaign theme to execution on the association’s page using the foundation’s identity.",
+        "ar": "حملة سنوية من جمعية صناع الحياة بمحافظة المنوفية (فرع مؤسسة صناع الحياة مصر) لتعزيز ودمج طلبة المرحلة الإعدادية والثانوية في المجتمع عبر أنشطة وتدريبات معدّة مسبقًا — من وضع الأفكار والخطة وبناء الثيم حتى التنفيذ على صفحة الجمعية بالهوية البصرية للمؤسسة."
       },
       "image": "assets/projects/project-214396611.jpg",
       "ratio": "808/632",
@@ -273,22 +282,26 @@ const SITE_DATA = {
         "likes": 4
       },
       "link": "https://www.behance.net/gallery/214396611/_",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": true
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": true,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "لوجو طبيب أسنان لكل الوسائط",
-        "en": "Logo for a Dentist for All Media"
+        "en": "Logo for a Dentist for All Media",
+        "ar": "لوجو طبيب أسنان لكل الوسائط"
       },
       "category": "identity",
       "categoryLabel": {
-        "ar": "هوية بصرية",
-        "en": "Visual Identity"
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
       },
       "description": {
-        "ar": "شعار لعيادة أسنان مصمّم ليظل واضحًا ومقروءًا في جميع الوسائط — مطبوعات، لافتات، وسوشيال ميديا.",
-        "en": "A dental logo designed to stay clear and readable across every medium — print, signage and social."
+        "en": "A dental logo designed to stay clear and readable across every medium — print, signage and social.",
+        "ar": "شعار لعيادة أسنان مصمّم ليظل واضحًا ومقروءًا في جميع الوسائط — مطبوعات، لافتات، وسوشيال ميديا."
       },
       "image": "assets/projects/logo-for-a-dentist-for-all-media.jpg",
       "ratio": "808/632",
@@ -312,22 +325,26 @@ const SITE_DATA = {
         "likes": 4
       },
       "link": "https://www.behance.net/gallery/202682317/logo-for-a-dentist-for-all-media",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "تصميمات حملة تجميع الملابس — صناع الحياة",
-        "en": "Clothing-Collection Campaign Designs — Life Makers"
+        "en": "Clothing-Collection Campaign Designs — Life Makers",
+        "ar": "تصميمات حملة تجميع الملابس — صناع الحياة"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "حملة معارض الفرحة أو دولاب الخير أو بلوفر.",
-        "en": "Campaign designs for Life Makers’ clothing-collection drives — Happy Exhibitions, the Good Closet and the hoodie drive."
+        "en": "Campaign designs for Life Makers’ clothing-collection drives — Happy Exhibitions, the Good Closet and the hoodie drive.",
+        "ar": "حملة معارض الفرحة أو دولاب الخير أو بلوفر."
       },
       "image": "assets/projects/project-197934215.jpg",
       "ratio": "808/632",
@@ -351,22 +368,26 @@ const SITE_DATA = {
         "likes": 3
       },
       "link": "https://www.behance.net/gallery/197934215/_",
-      "tools": "Adobe Photoshop",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop",
+        "ar": "Adobe Photoshop"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "حملة سوشيال ميديا — الود موصول",
-        "en": "Social Media Campaign — Al-Wad Al-Mawsoul"
+        "en": "Social Media Campaign — Al-Wad Al-Mawsoul",
+        "ar": "حملة سوشيال ميديا — الود موصول"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "تصميم حملة سوشيال ميديا لمبادرة «الود موصول» لصناع الحياة — منشورات وأصول بصرية للحملة الخيرية.",
-        "en": "Social media campaign design for Life Makers’ “Al-Wad Al-Mawsoul” initiative — posts and visual assets for the charity drive."
+        "en": "Social media campaign design for Life Makers’ “Al-Wad Al-Mawsoul” initiative — posts and visual assets for the charity drive.",
+        "ar": "تصميم حملة سوشيال ميديا لمبادرة «الود موصول» لصناع الحياة — منشورات وأصول بصرية للحملة الخيرية."
       },
       "image": "assets/projects/social-media-campaign-for-life-makers.jpg",
       "ratio": "808/632",
@@ -390,22 +411,26 @@ const SITE_DATA = {
         "likes": 5
       },
       "link": "https://www.behance.net/gallery/197918697/social-media-campaign-for-life-makers-",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "ثيم وديزاينات لصناع الحياة",
-        "en": "Themes and Designs for Life Makers"
+        "en": "Themes and Designs for Life Makers",
+        "ar": "ثيم وديزاينات لصناع الحياة"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "ثيم حملة ونظام تصميم موحّد لصناع الحياة — قوالب وتخطيطات لمنشورات متّسقة.",
-        "en": "A campaign theme and reusable design system for Life Makers — templates and layouts for consistent posts."
+        "en": "A campaign theme and reusable design system for Life Makers — templates and layouts for consistent posts.",
+        "ar": "ثيم حملة ونظام تصميم موحّد لصناع الحياة — قوالب وتخطيطات لمنشورات متّسقة."
       },
       "image": "assets/projects/themes-and-designs-for-life-makers.jpg",
       "ratio": "808/632",
@@ -429,22 +454,26 @@ const SITE_DATA = {
         "likes": 3
       },
       "link": "https://www.behance.net/gallery/197916751/Themes-and-Designs-for-life-makers",
-      "tools": "Adobe Photoshop",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop",
+        "ar": "Adobe Photoshop"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "أوفيس طبيب — وصفات ومطبوعات",
-        "en": "Medicine Prescription for a Doctor"
+        "en": "Medicine Prescription for a Doctor",
+        "ar": "أوفيس طبيب — وصفات ومطبوعات"
       },
       "category": "print",
       "categoryLabel": {
-        "ar": "طباعي",
-        "en": "Print"
+        "en": "Print",
+        "ar": "طباعي"
       },
       "description": {
-        "ar": "تصميم مطبوعات لورقة وصفات طبية وأدوات العيادة — رسم توضيحي بأسلوب نظيف واحترافي.",
-        "en": "Print design for a doctor’s prescription pad and clinic collateral — illustration-led, clean and professional."
+        "en": "Print design for a doctor’s prescription pad and clinic collateral — illustration-led, clean and professional.",
+        "ar": "تصميم مطبوعات لورقة وصفات طبية وأدوات العيادة — رسم توضيحي بأسلوب نظيف واحترافي."
       },
       "image": "assets/projects/medicine-prescription-for-doctor.jpg",
       "ratio": "808/632",
@@ -468,22 +497,26 @@ const SITE_DATA = {
         "likes": 2
       },
       "link": "https://www.behance.net/gallery/197908283/Medicine-Prescription-For-Doctor",
-      "tools": "Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "كامبين مثلث التخلف — صناع الحياة",
-        "en": "Dropout Triangle Campaign — Life Makers"
+        "en": "Dropout Triangle Campaign — Life Makers",
+        "ar": "كامبين مثلث التخلف — صناع الحياة"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "حملة سوشيال ميديا لجمعية صناع الحياة المنوفية ضمن مبادرات مكافحة التخلف — منشورات وإعلانات متكاملة.",
-        "en": "A social media campaign for Life Makers Menofia tackling dropout rates — a full set of posts and ads."
+        "en": "A social media campaign for Life Makers Menofia tackling dropout rates — a full set of posts and ads.",
+        "ar": "حملة سوشيال ميديا لجمعية صناع الحياة المنوفية ضمن مبادرات مكافحة التخلف — منشورات وإعلانات متكاملة."
       },
       "image": "assets/projects/old-project.jpg",
       "ratio": "808/632",
@@ -507,22 +540,26 @@ const SITE_DATA = {
         "likes": 4
       },
       "link": "https://www.behance.net/gallery/188535581/-old-project",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "كامبين دعم للطلبة — صناع الحياة",
-        "en": "Student Support Campaign — Life Makers"
+        "en": "Student Support Campaign — Life Makers",
+        "ar": "كامبين دعم للطلبة — صناع الحياة"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "كامبين مختلفة الأفكار بشكل مختلف وعن بعد.",
-        "en": "A student-support campaign with a different take on the idea, produced remotely."
+        "en": "A student-support campaign with a different take on the idea, produced remotely.",
+        "ar": "كامبين مختلفة الأفكار بشكل مختلف وعن بعد."
       },
       "image": "assets/projects/project-188533477.jpg",
       "ratio": "808/632",
@@ -546,22 +583,26 @@ const SITE_DATA = {
         "likes": 1
       },
       "link": "https://www.behance.net/gallery/188533477/_",
-      "tools": "Adobe Photoshop",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop",
+        "ar": "Adobe Photoshop"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "منشورات حملة «هنوصلك» — صناع الحياة",
-        "en": "“Hanweslik” Campaign Posts — Life Makers"
+        "en": "“Hanweslik” Campaign Posts — Life Makers",
+        "ar": "منشورات حملة «هنوصلك» — صناع الحياة"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "منشورات سوشيال ميديا لحملة صناع الحياة «هنوصلك» — سلسلة تصميمات للحملة الخيرية.",
-        "en": "Social media posts for Life Makers’ “Hanweslik” campaign — a series of designs for the charity drive."
+        "en": "Social media posts for Life Makers’ “Hanweslik” campaign — a series of designs for the charity drive.",
+        "ar": "منشورات سوشيال ميديا لحملة صناع الحياة «هنوصلك» — سلسلة تصميمات للحملة الخيرية."
       },
       "image": "assets/projects/social-media-posts-for-life-makers-campaign.jpg",
       "ratio": "808/632",
@@ -585,22 +626,26 @@ const SITE_DATA = {
         "likes": 1
       },
       "link": "https://www.behance.net/gallery/188530871/SOCIAL-MEDIA-POSTS-FOR-LIFE-MAKERS-CAMPAIGN-",
-      "tools": "Adobe Photoshop",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop",
+        "ar": "Adobe Photoshop"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "شعار جمعية صناع الحياة المنوفية",
-        "en": "Logo for Menofia Life Makers Association"
+        "en": "Logo for Menofia Life Makers Association",
+        "ar": "شعار جمعية صناع الحياة المنوفية"
       },
       "category": "identity",
       "categoryLabel": {
-        "ar": "هوية بصرية",
-        "en": "Visual Identity"
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
       },
       "description": {
-        "ar": "تصميم شعار لجمعية صناع الحياة بالمنوفية — علامة خيرية ودودة برمز واضح وقابل للتطوير.",
-        "en": "Logo design for the Menofia Life Makers Association — a friendly charity mark with a clear, scalable symbol."
+        "en": "Logo design for the Menofia Life Makers Association — a friendly charity mark with a clear, scalable symbol.",
+        "ar": "تصميم شعار لجمعية صناع الحياة بالمنوفية — علامة خيرية ودودة برمز واضح وقابل للتطوير."
       },
       "image": "assets/projects/logo-for-menofia-life-makers-association.jpg",
       "ratio": "808/632",
@@ -624,22 +669,26 @@ const SITE_DATA = {
         "likes": 4
       },
       "link": "https://www.behance.net/gallery/188459805/LOGO-FOR-MENOFIA-LIFE-MAKERS-ASSOCIATION",
-      "tools": "Adobe Illustrator",
-      "featured": true
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": true,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "لوجو سوشيال ميديا — صناع الحياة المنوفية",
-        "en": "Social Media Logo — Menofia Life Makers"
+        "en": "Social Media Logo — Menofia Life Makers",
+        "ar": "لوجو سوشيال ميديا — صناع الحياة المنوفية"
       },
       "category": "identity",
       "categoryLabel": {
-        "ar": "هوية بصرية",
-        "en": "Visual Identity"
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
       },
       "description": {
-        "ar": "نسخة شعار مُهيّأة للسوشيال ميديا لصناع الحياة المنوفية — مصمّمة لتبقى حادة في الأحجام الصغيرة.",
-        "en": "A social-media optimised logo for Menofia Life Makers — built to stay sharp at small avatar sizes."
+        "en": "A social-media optimised logo for Menofia Life Makers — built to stay sharp at small avatar sizes.",
+        "ar": "نسخة شعار مُهيّأة للسوشيال ميديا لصناع الحياة المنوفية — مصمّمة لتبقى حادة في الأحجام الصغيرة."
       },
       "image": "assets/projects/social-media-logo-for-menofia-life-makers.jpg",
       "ratio": "808/632",
@@ -663,22 +712,26 @@ const SITE_DATA = {
         "likes": 4
       },
       "link": "https://www.behance.net/gallery/188202491/social-media-logo-for-Menofia-life-makers",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "شخابيط تايبوجرافي",
-        "en": "Typography Doodles"
+        "en": "Typography Doodles",
+        "ar": "شخابيط تايبوجرافي"
       },
       "category": "print",
       "categoryLabel": {
-        "ar": "طباعي",
-        "en": "Print"
+        "en": "Print",
+        "ar": "طباعي"
       },
       "description": {
-        "ar": "مجموعة شخابيط تايبوجرافي — تجارب خطوط وبوسترات بتركيبات حرفية جريئة.",
-        "en": "Typography doodles — a set of poster experiments with bold lettering compositions."
+        "en": "Typography doodles — a set of poster experiments with bold lettering compositions.",
+        "ar": "مجموعة شخابيط تايبوجرافي — تجارب خطوط وبوسترات بتركيبات حرفية جريئة."
       },
       "image": "assets/projects/project-186282851.jpg",
       "ratio": "808/632",
@@ -702,22 +755,26 @@ const SITE_DATA = {
         "likes": 1
       },
       "link": "https://www.behance.net/gallery/186282851/_",
-      "tools": "",
-      "featured": false
+      "tools": {
+        "en": "",
+        "ar": ""
+      },
+      "featured": false,
+      "status": "published"
     },
     {
       "title": {
-        "ar": "ثيم وإطارات حملة إتجنن ١١",
-        "en": "Etganen 11 Theme and Frame Kit"
+        "en": "Etganen 11 Theme and Frame Kit",
+        "ar": "ثيم وإطارات حملة إتجنن ١١"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "ثيم وإطارات حملة «إتجنن ١١» لصناع المنوفية — نظام بصري موحّد لمنشورات الحملة.",
-        "en": "Theme and frame kit for the “Etganen 11” campaign — a consistent visual system for campaign posts."
+        "en": "Theme and frame kit for the “Etganen 11” campaign — a consistent visual system for campaign posts.",
+        "ar": "ثيم وإطارات حملة «إتجنن ١١» لصناع المنوفية — نظام بصري موحّد لمنشورات الحملة."
       },
       "image": "assets/projects/project-181339369.jpg",
       "ratio": "808/632",
@@ -741,22 +798,26 @@ const SITE_DATA = {
         "likes": 5
       },
       "link": "https://www.behance.net/gallery/181339369/-11-",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "مهرجان التطوع",
-        "en": "Volunteer Festival"
+        "en": "Volunteer Festival",
+        "ar": "مهرجان التطوع"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "تصميمات مهرجان التطوع — هوية ومنشورات لفعالية تطوعية خيرية.",
-        "en": "Volunteer Festival designs — identity and posts for a charity volunteering event."
+        "en": "Volunteer Festival designs — identity and posts for a charity volunteering event.",
+        "ar": "تصميمات مهرجان التطوع — هوية ومنشورات لفعالية تطوعية خيرية."
       },
       "image": "assets/projects/old-project-16.jpg",
       "ratio": "808/632",
@@ -780,22 +841,26 @@ const SITE_DATA = {
         "likes": 3
       },
       "link": "https://www.behance.net/gallery/186282669/old-project-",
-      "tools": "",
-      "featured": false
+      "tools": {
+        "en": "",
+        "ar": ""
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "حملة الأضاحي 2023 — صناع الحياة",
-        "en": "Eid al-Adha 2023 Campaign — Life Makers"
+        "en": "Eid al-Adha 2023 Campaign — Life Makers",
+        "ar": "حملة الأضاحي 2023 — صناع الحياة"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "حملة الأضاحي 2023 لصناع الحياة — تصميمات سوشيال ميديا وبانرات لتبرعات العيد.",
-        "en": "Life Makers’ Eid al-Adha 2023 campaign — social media designs and banners for the donation drive."
+        "en": "Life Makers’ Eid al-Adha 2023 campaign — social media designs and banners for the donation drive.",
+        "ar": "حملة الأضاحي 2023 لصناع الحياة — تصميمات سوشيال ميديا وبانرات لتبرعات العيد."
       },
       "image": "assets/projects/project-181342615.jpg",
       "ratio": "808/632",
@@ -819,22 +884,26 @@ const SITE_DATA = {
         "likes": 5
       },
       "link": "https://www.behance.net/gallery/181342615/-2023-",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": true
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": true,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "صورة بروفايل وكوفر لصفحة سوشيال",
-        "en": "Profile and Cover Art for a Social Page"
+        "en": "Profile and Cover Art for a Social Page",
+        "ar": "صورة بروفايل وكوفر لصفحة سوشيال"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "تصميم صورة بروفايل وكوفر لصفحة سوشيال ميديا — أفاتار، كوفر، وعناصر بصرية متناسقة.",
-        "en": "Profile and cover artwork for a social media page — avatar, cover and matching brand elements."
+        "en": "Profile and cover artwork for a social media page — avatar, cover and matching brand elements.",
+        "ar": "تصميم صورة بروفايل وكوفر لصفحة سوشيال ميديا — أفاتار، كوفر، وعناصر بصرية متناسقة."
       },
       "image": "assets/projects/profile-and-cover-photos-for-social-media-page.jpg",
       "ratio": "808/632",
@@ -858,22 +927,26 @@ const SITE_DATA = {
         "likes": 2
       },
       "link": "https://www.behance.net/gallery/184127781/profile-and-cover-photos-for-social-media-page",
-      "tools": "Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "published"
     },
     {
       "title": {
-        "ar": "بوست وإطار حملة دولاب وكتاب",
-        "en": "Post and Frame — Closet & Book Campaign"
+        "en": "Post and Frame — Closet & Book Campaign",
+        "ar": "بوست وإطار حملة دولاب وكتاب"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "بوست وإطار لحملة «دولاب وكتاب» لصناع الحياة مصر — تصميمات تجمع بين تبرع الملابس والكتب.",
-        "en": "Post and frame for Life Makers Egypt’s “Closet & Book” campaign — designs uniting clothing and book donations."
+        "en": "Post and frame for Life Makers Egypt’s “Closet & Book” campaign — designs uniting clothing and book donations.",
+        "ar": "بوست وإطار لحملة «دولاب وكتاب» لصناع الحياة مصر — تصميمات تجمع بين تبرع الملابس والكتب."
       },
       "image": "assets/projects/project-181976843.jpg",
       "ratio": "808/632",
@@ -897,22 +970,26 @@ const SITE_DATA = {
         "likes": 2
       },
       "link": "https://www.behance.net/gallery/181976843/_",
-      "tools": "Adobe Photoshop, Adobe Illustrator",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "ديزاينات حملة الود موصول",
-        "en": "Al-Wad Al-Mawsoul Campaign Designs"
+        "en": "Al-Wad Al-Mawsoul Campaign Designs",
+        "ar": "ديزاينات حملة الود موصول"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "ديزاينات حملة «الود موصول» لصناع الحياة — سلسلة منشورات وإطارات الحملة.",
-        "en": "Designs for the “Al-Wad Al-Mawsoul” campaign — a series of posts and frames."
+        "en": "Designs for the “Al-Wad Al-Mawsoul” campaign — a series of posts and frames.",
+        "ar": "ديزاينات حملة «الود موصول» لصناع الحياة — سلسلة منشورات وإطارات الحملة."
       },
       "image": "assets/projects/project-181341829.jpg",
       "ratio": "808/632",
@@ -936,22 +1013,26 @@ const SITE_DATA = {
         "likes": 3
       },
       "link": "https://www.behance.net/gallery/181341829/_",
-      "tools": "Adobe Photoshop",
-      "featured": false
+      "tools": {
+        "en": "Adobe Photoshop",
+        "ar": "Adobe Photoshop"
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "حملة إتجنن ١٠ — صناع الحياة المنوفية",
-        "en": "Etganen 10 Campaign — Life Makers Menofia"
+        "en": "Etganen 10 Campaign — Life Makers Menofia",
+        "ar": "حملة إتجنن ١٠ — صناع الحياة المنوفية"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "حملة «إتجنن ١٠» لصناع الحياة المنوفية — تصميمات سوشيال ميديا للنسخة العاشرة.",
-        "en": "“Etganen 10” campaign for Life Makers Menofia — social media designs for the tenth edition."
+        "en": "“Etganen 10” campaign for Life Makers Menofia — social media designs for the tenth edition.",
+        "ar": "حملة «إتجنن ١٠» لصناع الحياة المنوفية — تصميمات سوشيال ميديا للنسخة العاشرة."
       },
       "image": "assets/projects/project-181338297.jpg",
       "ratio": "808/632",
@@ -975,22 +1056,26 @@ const SITE_DATA = {
         "likes": 3
       },
       "link": "https://www.behance.net/gallery/181338297/-10-",
-      "tools": "",
-      "featured": false
+      "tools": {
+        "en": "",
+        "ar": ""
+      },
+      "featured": false,
+      "status": "hidden"
     },
     {
       "title": {
-        "ar": "حملة سوشيال ميديا — صناع الحياة المنوفية",
-        "en": "Social Media Campaign — Life Makers Menofia"
+        "en": "Social Media Campaign — Life Makers Menofia",
+        "ar": "حملة سوشيال ميديا — صناع الحياة المنوفية"
       },
       "category": "social",
       "categoryLabel": {
-        "ar": "سوشيال ميديا",
-        "en": "Social Media"
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
       },
       "description": {
-        "ar": "حملة سوشيال ميديا بتصاميم إنفوجرافيك لصناع الحياة المنوفية.",
-        "en": "A social media campaign with infographic-style visuals for Life Makers Menofia."
+        "en": "A social media campaign with infographic-style visuals for Life Makers Menofia.",
+        "ar": "حملة سوشيال ميديا بتصاميم إنفوجرافيك لصناع الحياة المنوفية."
       },
       "image": "assets/projects/social-media-campaign-for-life-makers-menofia.jpg",
       "ratio": "808/632",
@@ -1014,194 +1099,20 @@ const SITE_DATA = {
         "likes": 4
       },
       "link": "https://www.behance.net/gallery/181284441/Social-Media-Campaign-for-Life-Makers-Menofia",
-      "tools": "",
-      "featured": false
+      "tools": {
+        "en": "",
+        "ar": ""
+      },
+      "featured": false,
+      "status": "hidden"
     }
   ],
-  "services": [
-    {
-      "name": {
-        "ar": "تصميم السوشيال ميديا",
-        "en": "Social Media Design"
-      },
-      "price": {
-        "ar": "ابتداءً من 400",
-        "en": "From 400 EGP"
-      },
-      "features": [
-        {
-          "ar": "تصميم محتوى بصري احترافي ومخصص للسوشيال ميديا",
-          "en": "Professional, tailored visual content for social media"
-        },
-        {
-          "ar": "تصميم Posts وCarousels وStories",
-          "en": "Design of posts, carousels and stories"
-        },
-        {
-          "ar": "دراسة مجانية للصفحة قبل التنفيذ لتحديد نوع وعدد التصميمات المناسبة",
-          "en": "A free page audit before we start to define the right types and number of designs"
-        },
-        {
-          "ar": "تقديم تصور مبدئي للفكرة قبل بدء التنفيذ",
-          "en": "An initial concept for the idea before execution begins"
-        },
-        {
-          "ar": "الالتزام بالهوية البصرية للعلامة التجارية",
-          "en": "Full adherence to the brand’s visual identity"
-        },
-        {
-          "ar": "اختيار ومعالجة الصور المناسبة للمحتوى",
-          "en": "Selecting and retouching images that fit the content"
-        },
-        {
-          "ar": "تصميمات متوافقة مع مختلف منصات التواصل الاجتماعي",
-          "en": "Designs compatible with all social media platforms"
-        },
-        {
-          "ar": "جولتان من التعديلات دون تغيير الفكرة أو الـConcept المتفق عليه",
-          "en": "Two rounds of revisions without changing the agreed concept"
-        },
-        {
-          "ar": "تسليم الملفات النهائية بجودة عالية وجاهزة للنشر",
-          "en": "Final files delivered in high quality, ready to publish"
-        }
-      ],
-      "delivery": {
-        "ar": "مدة التسليم: من 3 لـ 5 أيام",
-        "en": "Delivery: 3 to 5 days"
-      }
-    },
-    {
-      "name": {
-        "ar": "الحملات البصرية",
-        "en": "Campaign Visuals"
-      },
-      "price": {
-        "ar": "ابتداءً من 1500 جنية",
-        "en": "From 1,500 EGP"
-      },
-      "features": [
-        {
-          "ar": "دراسة فكرة الحملة وأهدافها قبل بدء التنفيذ",
-          "en": "Studying the campaign idea and its objectives before we start"
-        },
-        {
-          "ar": "تطوير الـCreative Concept والاتجاه البصري للحملة",
-          "en": "Developing the creative concept and the campaign’s visual direction"
-        },
-        {
-          "ar": "تقديم تصور مبدئي للفكرة والتخيل قبل التنفيذ",
-          "en": "An initial concept and visualisation before execution"
-        },
-        {
-          "ar": "تصميم Key Visual رئيسي يعبر عن فكرة الحملة",
-          "en": "Designing a main key visual that expresses the campaign idea"
-        },
-        {
-          "ar": "بناء نظام بصري متكامل للحملة",
-          "en": "Building a complete visual system for the campaign"
-        },
-        {
-          "ar": "تحديد أسلوب الصور والألوان والتكوينات والعناصر البصرية",
-          "en": "Defining the imagery, colour, composition and visual elements"
-        },
-        {
-          "ar": "تحويل الـKey Visual إلى تصميمات متعددة تناسب الحملة",
-          "en": "Turning the key visual into multiple designs for the campaign"
-        },
-        {
-          "ar": "تصميم Posts وCarousels وStories حسب احتياج الحملة",
-          "en": "Posts, carousels and stories as the campaign requires"
-        },
-        {
-          "ar": "تكييف التصميمات لمختلف منصات التواصل الاجتماعي",
-          "en": "Adapting the designs to all social media platforms"
-        },
-        {
-          "ar": "جولتان من التعديلات دون تغيير الفكرة أو الـConcept المتفق عليه",
-          "en": "Two rounds of revisions without changing the agreed concept"
-        },
-        {
-          "ar": "تسليم الملفات النهائية بجودة عالية وجاهزة للنشر",
-          "en": "Final files delivered in high quality, ready to publish"
-        }
-      ],
-      "delivery": {
-        "ar": "مدة التسليم: تختلف على حسب نوع وعدد التصميمات",
-        "en": "Delivery: varies with the type and number of designs"
-      },
-      "featured": true
-    },
-    {
-      "name": {
-        "ar": "الهوية البصرية",
-        "en": "Visual Identity"
-      },
-      "price": {
-        "ar": "ابتداءً من 1500 جنية",
-        "en": "From 1,500 EGP"
-      },
-      "features": [
-        {
-          "ar": "دراسة طبيعة المشروع والجمهور المستهدف",
-          "en": "Studying the project and its target audience"
-        },
-        {
-          "ar": "تحديد الاتجاه البصري المناسب للعلامة",
-          "en": "Defining a visual direction that fits the brand"
-        },
-        {
-          "ar": "تطوير منظومة ألوان متكاملة",
-          "en": "Developing a complete colour system"
-        },
-        {
-          "ar": "اختيار الخطوط المناسبة للهوية",
-          "en": "Choosing typography that suits the identity"
-        },
-        {
-          "ar": "تصميم العناصر والأنماط البصرية المساندة",
-          "en": "Designing supporting visual elements and patterns"
-        },
-        {
-          "ar": "بناء نظام Layout وتكوينات متناسقة",
-          "en": "Building a layout system with consistent compositions"
-        },
-        {
-          "ar": "تحديد أسلوب استخدام الصور والمعالجة البصرية",
-          "en": "Defining how images are used and treated visually"
-        },
-        {
-          "ar": "تصميم تطبيقات أساسية توضح طريقة استخدام الهوية",
-          "en": "Core applications that demonstrate how to use the identity"
-        },
-        {
-          "ar": "تجهيز الهوية للاستخدام على منصات التواصل الاجتماعي",
-          "en": "Preparing the identity for social media use"
-        },
-        {
-          "ar": "إعداد Mini Visual Guidelines للاستخدام الأساسي",
-          "en": "A mini visual guidelines document for essential use"
-        },
-        {
-          "ar": "جولتان من التعديلات دون تغيير الاتجاه البصري المتفق عليه",
-          "en": "Two rounds of revisions without changing the agreed visual direction"
-        },
-        {
-          "ar": "تسليم الملفات النهائية بشكل منظم وجاهز للاستخدام",
-          "en": "Final files delivered neatly, ready to use"
-        }
-      ],
-      "delivery": {
-        "ar": "مدة التسليم: من 7 لـ 10 أيام",
-        "en": "Delivery: 7 to 10 days"
-      }
-    }
-  ],
+  "services": [],
   "sections": [],
   "seo": {
     "title": "أحمد مهدي | مصمم جرافيك سوشيال ميديا — A.Mahdy",
-    "description": "مصمم جرافيك سوشيال ميديا في مصر — هوية بصرية، تصميم بوسترات، وحملات إعلانية. شاهد أعمالي المختارة وابدأ مشروعك.",
-    "keywords": "مصمم جرافيك سوشيال ميديا, مصمم جرافيك مصر, تصميم سوشيال ميديا, هوية بصرية, Graphic Designer Egypt, Social Media Design, Campaign Visuals, A.Mahdy",
+    "description": "مصمم جرافيك بعقلية تسويقية — هوية بصرية، تصميم بوسترات، وحملات إعلانية. شاهد أعمالي المختارة وابدأ مشروعك.",
+    "keywords": "مثمم،مصمم جرافيك، سوشيال ميديا, مصمم جرافيك، مصر, تصميم سوشيال ميديا, هوية بصرية, Graphic Designer Egypt, Social Media Design, Campaign Visuals, A.Mahdy,مصمم،مصمم جرافيك،مهدي،ديزاين،طباعة،سوشيال،ميديا،تسويق،عقلية",
     "ogImage": ""
   },
   "features": {
@@ -1222,11 +1133,12 @@ const SITE_DATA = {
     "heroStyle": "minimal",
     "sectionGap": "sm",
     "animations": "strong",
-    "font": "almarai",
-    "bgPattern": "dots"
+    "font": "noto",
+    "bgPattern": "lines",
+    "customAccent": "#ff9100"
   },
   "photoUrl": "assets/profile.jpg",
-  "updatedAt": "2026-11-09T01:48:47.808Z"
+  "updatedAt": "2026-11-10T01:56:38.770Z"
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = SITE_DATA;
