@@ -170,6 +170,15 @@ var DataManager = (function () {
         var fb = base.features || {};
         if (!d.features || typeof d.features !== 'object') d.features = JSON.parse(JSON.stringify(fb));
         else Object.keys(fb).forEach(function (k) { if (typeof d.features[k] !== 'boolean') d.features[k] = fb[k]; });
+        /* أغلفة المشاريع المستضافة كلها 808×632 — لو الratio اتغيّر (بيانات قديمة/يدوية،
+           واللوحة مفيهاش حقل ratio) بنرجّعه لمقاس الملف الحقيقي، وإلا background-size: cover
+           هيقصّ الصورة. بيتعمل مع كل load ⇒ العرض والنشر الجاي الاتنين موحّدين. */
+        if (Array.isArray(d.projects)) {
+            d.projects.forEach(function (p) {
+                if (p && typeof p === 'object' && typeof p.image === 'string' &&
+                    p.image.indexOf('assets/projects/') === 0) p.ratio = '808/632';
+            });
+        }
         return d;
     }
 
