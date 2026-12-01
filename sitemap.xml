@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!--
-    الموقع صفحة واحدة (single page) — الأقسام كلها روابط داخلية (#anchor)
-    جوّه الصفحة نفسها، فمفيش URLs تانية قابلة للفهرسة.
-    كل الروابط الداخلية بـ hash intentionally مش مستقلة في الـsitemap.
-  -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ahmedmahdyportofolio.vercel.app/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://ahmedmahdyportofolio.vercel.app/assets/projects/bopi-brand-identity.jpg</image:loc><image:title>بوبي — هوية بصرية</image:title></image:image>
+    <image:image><image:loc>https://ahmedmahdyportofolio.vercel.app/assets/projects/urgent-logo.jpg</image:loc><image:title>لوجو عاجل — الدولية للخدمات البيطرية</image:title></image:image>
+    <image:image><image:loc>https://ahmedmahdyportofolio.vercel.app/assets/projects/project-186282851.jpg</image:loc><image:title>شخابيط تايبوجرافي</image:title></image:image>
+    <image:image><image:loc>https://ahmedmahdyportofolio.vercel.app/assets/projects/profile-and-cover-photos-for-social-media-page.jpg</image:loc><image:title>صورة بروفايل وكوفر لصفحة سوشيال</image:title></image:image>
   </url>
-
 </urlset>

@@ -175,7 +175,7 @@ const SITE_DATA = {
         "ar": "هوية بصرية لعلامة أطعمة ومشروبات ودودة مبنية على لحظات يومية دافئة ومبهجة — نظام الألوان، التايبوجرافي، التغليف، ولمسات تجربة العميل من الاستلام حتى الكاشير."
       },
       "image": "assets/projects/bopi-brand-identity.jpg",
-      "ratio": "808/632",
+      "ratio": "880/632",
       "tags": [
         {
           "ar": "هوية بصرية",
@@ -218,7 +218,7 @@ const SITE_DATA = {
         "ar": "تصميم لوجو لشركة الدولية للخدمات البيطرية — شعار مرن يصلح لجميع الوسائط والإعلام البيطري."
       },
       "image": "assets/projects/urgent-logo.jpg",
-      "ratio": "808/632",
+      "ratio": "1000/1000",
       "tags": [
         {
           "ar": "تصميم شعار",
@@ -261,7 +261,7 @@ const SITE_DATA = {
         "ar": "حملة سنوية من جمعية صناع الحياة بمحافظة المنوفية (فرع مؤسسة صناع الحياة مصر) لتعزيز ودمج طلبة المرحلة الإعدادية والثانوية في المجتمع عبر أنشطة وتدريبات معدّة مسبقًا — من وضع الأفكار والخطة وبناء الثيم حتى التنفيذ على صفحة الجمعية بالهوية البصرية للمؤسسة."
       },
       "image": "assets/projects/project-214396611.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "حملة",
@@ -347,7 +347,7 @@ const SITE_DATA = {
         "ar": "حملة معارض الفرحة أو دولاب الخير أو بلوفر."
       },
       "image": "assets/projects/project-197934215.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "سوشيال ميديا",
@@ -390,7 +390,7 @@ const SITE_DATA = {
         "ar": "تصميم حملة سوشيال ميديا لمبادرة «الود موصول» لصناع الحياة — منشورات وأصول بصرية للحملة الخيرية."
       },
       "image": "assets/projects/social-media-campaign-for-life-makers.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "سوشيال ميديا",
@@ -476,7 +476,7 @@ const SITE_DATA = {
         "ar": "تصميم مطبوعات لورقة وصفات طبية وأدوات العيادة — رسم توضيحي بأسلوب نظيف واحترافي."
       },
       "image": "assets/projects/medicine-prescription-for-doctor.jpg",
-      "ratio": "808/632",
+      "ratio": "848/1200",
       "tags": [
         {
           "ar": "طباعي",
@@ -562,7 +562,7 @@ const SITE_DATA = {
         "ar": "كامبين مختلفة الأفكار بشكل مختلف وعن بعد."
       },
       "image": "assets/projects/project-188533477.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "حملة",
@@ -691,7 +691,7 @@ const SITE_DATA = {
         "ar": "نسخة شعار مُهيّأة للسوشيال ميديا لصناع الحياة المنوفية — مصمّمة لتبقى حادة في الأحجام الصغيرة."
       },
       "image": "assets/projects/social-media-logo-for-menofia-life-makers.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "تصميم شعار",
@@ -734,7 +734,7 @@ const SITE_DATA = {
         "ar": "مجموعة شخابيط تايبوجرافي — تجارب خطوط وبوسترات بتركيبات حرفية جريئة."
       },
       "image": "assets/projects/project-186282851.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/810",
       "tags": [
         {
           "ar": "تايبوجرافي",
@@ -777,7 +777,7 @@ const SITE_DATA = {
         "ar": "ثيم وإطارات حملة «إتجنن ١١» لصناع المنوفية — نظام بصري موحّد لمنشورات الحملة."
       },
       "image": "assets/projects/project-181339369.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "حملة",
@@ -820,7 +820,7 @@ const SITE_DATA = {
         "ar": "تصميمات مهرجان التطوع — هوية ومنشورات لفعالية تطوعية خيرية."
       },
       "image": "assets/projects/old-project-16.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "فعالية",
@@ -863,7 +863,7 @@ const SITE_DATA = {
         "ar": "حملة الأضاحي 2023 لصناع الحياة — تصميمات سوشيال ميديا وبانرات لتبرعات العيد."
       },
       "image": "assets/projects/project-181342615.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "حملة",
@@ -906,7 +906,7 @@ const SITE_DATA = {
         "ar": "تصميم صورة بروفايل وكوفر لصفحة سوشيال ميديا — أفاتار، كوفر، وعناصر بصرية متناسقة."
       },
       "image": "assets/projects/profile-and-cover-photos-for-social-media-page.jpg",
-      "ratio": "808/632",
+      "ratio": "800/800",
       "tags": [
         {
           "ar": "سوشيال ميديا",
@@ -949,7 +949,7 @@ const SITE_DATA = {
         "ar": "بوست وإطار لحملة «دولاب وكتاب» لصناع الحياة مصر — تصميمات تجمع بين تبرع الملابس والكتب."
       },
       "image": "assets/projects/project-181976843.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "حملة",
@@ -992,7 +992,7 @@ const SITE_DATA = {
         "ar": "ديزاينات حملة «الود موصول» لصناع الحياة — سلسلة منشورات وإطارات الحملة."
       },
       "image": "assets/projects/project-181341829.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "منشورات",
@@ -1035,7 +1035,7 @@ const SITE_DATA = {
         "ar": "حملة «إتجنن ١٠» لصناع الحياة المنوفية — تصميمات سوشيال ميديا للنسخة العاشرة."
       },
       "image": "assets/projects/project-181338297.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "حملة",
@@ -1078,7 +1078,7 @@ const SITE_DATA = {
         "ar": "حملة سوشيال ميديا بتصاميم إنفوجرافيك لصناع الحياة المنوفية."
       },
       "image": "assets/projects/social-media-campaign-for-life-makers-menofia.jpg",
-      "ratio": "808/632",
+      "ratio": "1200/1200",
       "tags": [
         {
           "ar": "إنفوجرافيك",
@@ -1110,9 +1110,9 @@ const SITE_DATA = {
   "services": [],
   "sections": [],
   "seo": {
-    "title": "أحمد مهدي | مصمم جرافيك سوشيال ميديا — A.Mahdy",
-    "description": "مصمم جرافيك بعقلية تسويقية — هوية بصرية، تصميم بوسترات، وحملات إعلانية. شاهد أعمالي المختارة وابدأ مشروعك.",
-    "keywords": "مثمم،مصمم جرافيك، سوشيال ميديا, مصمم جرافيك، مصر, تصميم سوشيال ميديا, هوية بصرية, Graphic Designer Egypt, Social Media Design, Campaign Visuals, A.Mahdy,مصمم،مصمم جرافيك،مهدي،ديزاين،طباعة،سوشيال،ميديا،تسويق،عقلية",
+    "title": "أحمد مهدي | مصمم جرافيك وسوشيال ميديا في مصر",
+    "description": "مصمم جرافيك في مصر: هوية بصرية وتصميم سوشيال ميديا وبوسترات وحملات إعلانية لجمعيات وعلامات تجارية، منها حملات في المنوفية. شاهد الأعمال.",
+    "keywords": "مصمم جرافيك مصر, مصمم سوشيال ميديا, تصميم سوشيال ميديا, هوية بصرية, تصميم شعارات, تصميم بوسترات, تصميم حملات إعلانية, مصمم جرافيك المنوفية, Graphic Designer Egypt, Social Media Designer, Brand Identity, Campaign Visuals, A.Mahdy, Ahmed Mahdy",
     "ogImage": ""
   },
   "features": {
@@ -1138,7 +1138,5 @@ const SITE_DATA = {
     "customAccent": "#ff9100"
   },
   "photoUrl": "assets/profile.jpg",
-  "updatedAt": "2026-11-10T01:56:38.770Z"
+  "updatedAt": "2026-12-01T05:38:21.000Z"
 };
-
-if (typeof module !== 'undefined' && module.exports) module.exports = SITE_DATA;

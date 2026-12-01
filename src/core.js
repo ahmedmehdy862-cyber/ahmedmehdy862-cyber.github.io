@@ -1348,15 +1348,15 @@ var SiteControls = (function () {
     }
 
     /* يبني Structured Data (JSON-LD) من بيانات الموقع الحقيقية */
-    function buildStructuredData(d) {
+    function buildStructuredData(d, forceLang) {
         var p = (d && d.profile) || {};
         var s = (d && d.seo) || {};
         /* الحقول بقت ثنائية اللغة {en,ar} — لازم نطلع نص واحد بدل [object Object] */
         function txt(v) {
             if (v == null) return '';
             if (typeof v === 'object' && !Array.isArray(v)) {
-                var lang = (typeof Lang !== 'undefined' && Lang.get) ? Lang.get() : 'en';
-                return String(v[lang] || v.en || v.ar || '');
+                var lang = forceLang || ((typeof Lang !== 'undefined' && Lang.get) ? Lang.get() : 'en');
+                return String(v[lang] || v.ar || v.en || '');
             }
             return String(v);
         }
@@ -1400,23 +1400,31 @@ var SiteControls = (function () {
         if (img) page.image = img;
 
         var graph = [person, website, page];
+        if (img) graph.push({ '@type': 'ImageObject', '@id': base + '/#logo', url: img, caption: CFG.ogImageAlt });
 
         /* قائمة المشاريع كـItemList من CreativeWork — بتتولّد من الداتا الحقيقية */
         var projects = (d && d.projects) || [];
         if (projects.length) {
-            var items = projects.map(function (pr, i) {
-                return {
+            var items = projects.filter(function (pr) { return !pr.status || pr.status === 'published'; }).map(function (pr, i) {
+                var imgAbs = pr.image && isValidImgSrc(pr.image) && !/^data:/i.test(pr.image) ? absoluteUrl(pr.image) : '';
+                var ext = pr.link && /^https:\/\//i.test(String(pr.link)) ? String(pr.link) : '';
+                var work = {
                     '@type': 'CreativeWork',
                     position: i + 1,
                     name: txt(pr.title),
-                    description: txt(pr.desc || pr.description),
+                    description: txt(pr.desc || pr.description) || undefined,
                     url: url + '#project-' + (pr.id != null ? pr.id : i),
+                    sameAs: ext || undefined,
+                    genre: txt(pr.categoryLabel) || undefined,
                     creator: { '@id': base + '/#person' },
+                    inLanguage: 'ar',
                     dateCreated: pr.year ? String(pr.year) : undefined,
                     keywords: Array.isArray(pr.tags) && pr.tags.length
                         ? pr.tags.map(txt).filter(function (x) { return !!x; }).join(', ') || undefined
                         : undefined
                 };
+                if (imgAbs) work.image = { '@type': 'ImageObject', url: imgAbs, name: txt(pr.title), caption: txt(pr.title) };
+                return work;
             });
             graph.push({
                 '@type': 'ItemList', '@id': base + '/#projects',
@@ -1426,6 +1434,21 @@ var SiteControls = (function () {
         }
 
         return { '@context': 'https://schema.org', '@graph': graph };
+    }
+
+    /* نسخة ثابتة من قائمة الأعمال للزواحف اللي مابتشغّلش JavaScript (بتتكتب في index.html مع كل نشر) */
+    function buildStaticFallback(d) {
+        function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        function tx(v) { if (v == null) return ''; if (typeof v === 'object' && !Array.isArray(v)) return String(v.ar || v.en || ''); return String(v); }
+        var p = (d && d.profile) || {};
+        var list = ((d && d.projects) || []).filter(function (pr) { return !pr.status || pr.status === 'published'; });
+        var html = '<noscript><section aria-label="' + esc(tx(p.name)) + '"><h2>' + esc(tx(p.name)) + ' — ' + esc(tx(p.role)) + '</h2><p>' + esc(tx(p.tagline)) + '</p><h2>أعمال مختارة</h2><ul>';
+        list.forEach(function (pr) {
+            var ext = pr.link && /^https:\/\//i.test(String(pr.link)) ? String(pr.link) : '';
+            var t = esc(tx(pr.title));
+            html += '<li>' + (ext ? '<a href="' + esc(ext) + '" rel="noopener">' + t + '</a>' : t) + (tx(pr.categoryLabel) ? ' — ' + esc(tx(pr.categoryLabel)) : '') + '</li>';
+        });
+        return html + '</ul></section></noscript>';
     }
 
     function applyStructuredData(d) {
@@ -1438,7 +1461,7 @@ var SiteControls = (function () {
 
     return {
         features: features, applyFeatures: applyFeatures, applySeo: applySeo,
-        buildStructuredData: buildStructuredData, applyStructuredData: applyStructuredData,
+        buildStructuredData: buildStructuredData, buildStaticFallback: buildStaticFallback, applyStructuredData: applyStructuredData,
         socialLabel: socialLabel, setSocialLabel: setSocialLabel, applySocialLabels: applySocialLabels,
         sectionOrder: sectionOrder, applySectionOrder: applySectionOrder, hiddenSections: hiddenSections,
         BUILTIN_SECTIONS: BUILTIN_SECTIONS,

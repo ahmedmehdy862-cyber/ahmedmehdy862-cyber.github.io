@@ -270,6 +270,15 @@ var Publisher = (function () {
         var img = abs(seo.ogImage) || abs(CFG.ogImage);
         var alt = String(seo.ogImageAlt || CFG.ogImageAlt || '').trim();
         var out = current.html;
+        /* JSON-LD + نسخة ثابتة لقائمة الأعمال: بتتحدّث مع كل نشر عشان الزواحف بدون JS تشوفها */
+        try {
+            if (typeof SiteControls !== 'undefined' && SiteControls.buildStructuredData) {
+                var ld = JSON.stringify(SiteControls.buildStructuredData(payload, 'ar')).replace(/</g, '\\u003c');
+                out = out.replace(/(<script type="application\/ld\+json" id="ldSeo">)[\s\S]*?(<\/script>)/, function (m, a1, a2) { return a1 + ld + a2; });
+                var fb = SiteControls.buildStaticFallback(payload);
+                out = out.replace(/<!--seo-static:start-->[\s\S]*?<!--seo-static:end-->/, function () { return '<!--seo-static:start-->' + fb + '<!--seo-static:end-->'; });
+            }
+        } catch (e) { /* مانوقفش النشر بسبب الـSEO */ }
         out = setTitleTag(out, title);
         out = setTag(out, 'name="description"', desc);
         out = setTag(out, 'property="og:title"', title);
@@ -315,7 +324,9 @@ var Publisher = (function () {
         return JSON.stringify([
             String(s.title || ''), String(s.description || ''), String(s.keywords || ''),
             String(s.ogImage || ''), String(s.ogImageAlt || ''),
-            String(c.defaultTitle || ''), String(c.ogImage || ''), String(c.ogImageAlt || '')
+            String(c.defaultTitle || ''), String(c.ogImage || ''), String(c.ogImageAlt || ''),
+            JSON.stringify(((payload && payload.projects) || []).map(function (p) { return [p.title, p.image, p.link, p.status, p.categoryLabel, p.year]; })),
+            JSON.stringify((payload && payload.profile) || {})
         ]);
     }
 

@@ -40,4 +40,13 @@ html = html.replace(/(href|src)="(?:dist\/(?:styles|core)\.[0-9a-f]+\.(?:css|js)
 const seen = new Set();
 html = html.replace(/<link rel="stylesheet" href="dist\/styles\.[0-9a-f]+\.css">\s*/g, (m) => (seen.size ? '' : (seen.add(1), m)));
 fs.writeFileSync('index.html', html);
+
+// sitemap with image entries (from data.json)
+const data = JSON.parse(fs.readFileSync('data.json', 'utf8'));
+const site = 'https://ahmedmahdyportofolio.vercel.app/';
+const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const imgs = (data.projects || []).filter((p) => (!p.status || p.status === 'published') && p.image && /^assets\//.test(p.image))
+  .map((p) => `    <image:image><image:loc>${x(site + p.image)}</image:loc><image:title>${x((p.title && (p.title.ar || p.title.en)) || '')}</image:title></image:image>`).join('\n');
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url>\n    <loc>${site}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n${imgs}\n  </url>\n</urlset>\n`);
 console.log({ cssName, adminName, coreName, css: cssBuf.length, admin: adminTxt.length, core: coreTxt.length });
