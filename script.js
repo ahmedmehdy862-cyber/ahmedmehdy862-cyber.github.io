@@ -405,29 +405,11 @@ function whenLayoutReady() {
     });
 }
 
-/* ============================================
-   TokenVault — حفظ GitHub Token بشكل دائم وآمن
-   ------------------------------------------------------------
-   المشكلة: التوكن كان في localStorage بس. أي مسح لبيانات الموقع
-   (أو حذف غلط من اللوحة) بيمسحه → النشر التلقائي يقف من غير ما
-   حد يحس، والتعديلات تفضل محليًا.
-
-   الحل — 3 طبقات:
-   1) localStorage  → المصدر الأساسي (قراءة فورية)
-   2) IndexedDB     → نسخة احتياطية داخلية بتترجع تلقائيًا لو 1 اتمسحت
-   3) Gist مخفي     → نسخة سحابية على حساب صاحب الموقع (اختياري)
-
-   + ملف استرجاع يتنزّل مرة ويتحفظ في مكان آمن — ده اللي بيشتغل
-     حتى لو كل حاجة اتمسحت من المتصفح.
-
-   التوكن عمره ما بيتحط في ملف بينشر على المستودع العام.
-   ============================================ */
+/* TokenVault: توكن GitHub بيتحفظ لجلسة التبويب فقط (sessionStorage). مفيش نسخ احتياطية. */
 var TokenVault = (function () {
+    /* التوكن بيتحفظ في مكان واحد بس: sessionStorage (بيتمسح لما التبويب يتقفل).
+       مفيش نسخة IndexedDB ولا Gist ولا ملف استرجاع. */
     var TOKEN_KEY = 'amahdy_gh_token';
-    var IDB_KEY = 'gh_token_backup';
-    var GIST_ID_KEY = 'amahdy_gh_gist';
-    var GIST_FILE = 'ahmedmahdy-publish-token.txt';
-    var gistId = null;
 
     function statusEl() { return document.getElementById('tokenVaultStatus'); }
     function setStatus(msg, cls) {
@@ -437,176 +419,26 @@ var TokenVault = (function () {
         el.className = 'admin-hint ' + (cls || '');
     }
 
-    function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-    function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-    function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
-
-    /* ---------- طبقة 2: IndexedDB ---------- */
-    function idbPut(v) {
+    /* تنظيف أي نسخ قديمة من الإصدارات السابقة (localStorage / IndexedDB / معرّف الـGist) */
+    function purgeLegacy() {
+        try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        try { localStorage.removeItem('amahdy_gh_gist'); } catch (e) {}
         try {
-            if (typeof FileStore === 'undefined' || !FileStore.put) return Promise.resolve(false);
-            return FileStore.put(IDB_KEY, v).then(function () { return true; }, function () { return false; });
-        } catch (e) { return Promise.resolve(false); }
-    }
-    function idbGet() {
-        try {
-            if (typeof FileStore === 'undefined' || !FileStore.get) return Promise.resolve(null);
-            return FileStore.get(IDB_KEY).then(function (v) { return v || null; }, function () { return null; });
-        } catch (e) { return Promise.resolve(null); }
-    }
-    function idbDel() {
-        try {
-            if (typeof FileStore === 'undefined' || !FileStore.del) return Promise.resolve();
-            return FileStore.del(IDB_KEY).catch(function () {});
-        } catch (e) { return Promise.resolve(); }
-    }
-
-    /* ---------- طبقة 3: Gist مخفي ---------- */
-    function readGistId() {
-        if (gistId) return gistId;
-        gistId = lsGet(GIST_ID_KEY) || null;
-        return gistId;
-    }
-
-    function gistRequest(token, method) {
-        var id = readGistId();
-        var files = {};
-        files[GIST_FILE] = { content: token };
-        return fetch('https://api.github.com/gists' + (id ? '/' + id : ''), {
-            method: method,
-            headers: {
-                'Authorization': 'Bearer ' + token,
-                'Accept': 'application/vnd.github+json',
-                'Content-Type': 'application/json',
-                'X-GitHub-Api-Version': '2022-11-28'
-            },
-            body: JSON.stringify({
-                public: false,
-                description: 'A.Mahdy — نسخة احتياطية سرية لتوكن النشر',
-                files: files
-            })
-        });
-    }
-
-    function pushToGist(token) {
-        if (!token) return Promise.resolve({ ok: false, msg: '' });
-        return gistRequest(token, readGistId() ? 'PATCH' : 'POST').then(function (r) {
-            if (!r.ok) {
-                var msg;
-                if (r.status === 403) {
-                    msg = 'التوكن الحالي Fine-grained — GitHub مش بيسمح بعمل Gist بيه. ' +
-                          'استخدم توكن كلاسيك بصلاحية gist، أو نزّل ملف الاسترجاع (البديل الأسهل).';
-                } else if (r.status === 401) {
-                    msg = 'التوكن غير صالح أو انتهت صلاحيته.';
-                } else if (r.status === 404) {
-                    /* الـgist اتمسح أو الـid قديم — ننشئ واحد جديد */
-                    gistId = null; lsDel(GIST_ID_KEY);
-                    return pushToGist(token);
-                } else {
-                    msg = 'HTTP ' + r.status;
-                }
-                return { ok: false, msg: 'النسخة السحابية ما اتحفظتش: ' + msg };
+            if (typeof FileStore !== 'undefined' && FileStore.del) {
+                var p = FileStore.del('gh_token_backup');
+                if (p && p.catch) p.catch(function () {});
             }
-            /* مهم: نكمّل جوه نفس الـthen عشان رسالة الخطأ ما تتبهنش
-               برد ناجح من غير id */
-            return r.json().then(function (j) {
-                if (j && j.id) {
-                    var fresh = j.id !== gistId;
-                    gistId = j.id;
-                    lsSet(GIST_ID_KEY, gistId);
-                    return { ok: true, msg: (fresh ? 'أنشأنا' : 'حدّثنا') + ' النسخة السحابية ✓' };
-                }
-                return { ok: false, msg: 'النسخة السحابية ما اتحفظتش — ردّ غير متوقع من GitHub.' };
-            });
-        }).catch(function (e) {
-            return { ok: false, msg: 'تعذّر الوصول للنسخة السحابية (' + ((e && e.message) || 'شبكة') + ').' };
-        });
+        } catch (e) {}
     }
 
-    /* ---------- الاسترجاع ---------- */
-    /* بيشتغل أول تحميل للصفحة: لو localStorage فاضي بس IndexedDB
-       فيها التوكن → نرجّعه على طول ويكمّل النشر التلقائي */
-    function restore() {
-        var cur = lsGet(TOKEN_KEY).trim();
-        if (cur) {
-            idbPut(cur);
-            return Promise.resolve(true);
-        }
-        return idbGet().then(function (v) {
-            var tok = typeof v === 'string' ? v.trim() : '';
-            if (!tok) return false;
-            if (!lsSet(TOKEN_KEY, tok)) return false;
-            setStatus('تم استرجاع التوكن من النسخة الاحتياطية الداخلية ✓ — النشر التلقائي شغّال.', 'status-ok');
-            try {
-                if (typeof Publisher !== 'undefined' && Publisher && Publisher.refreshStatus) Publisher.refreshStatus();
-            } catch (e) {}
-            return true;
-        });
-    }
-
-    /* حفظ = localStorage + IndexedDB + Gist (آخرها اختياري) */
-    function save(token) {
-        token = String(token || '').trim();
-        if (!token) return Promise.resolve({ ok: false, msg: '' });
-        lsSet(TOKEN_KEY, token);
-        idbPut(token);
-        return pushToGist(token);
-    }
-
-    /* حذف من المتصفح فقط — النسخة السحابية تفضل موجودة للاسترجاع */
+    function restore() { purgeLegacy(); return Promise.resolve(false); }
+    function save() { return Promise.resolve({ ok: true, msg: 'التوكن محفوظ لهذه الجلسة فقط ✓ — هيتمسح لما تقفل التبويب.' }); }
     function clearLocal() {
-        lsDel(TOKEN_KEY);
-        idbDel();
+        try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        purgeLegacy();
     }
 
-    /* ---------- ملف الاسترجاع (بيشتغل حتى لو كل حاجة اتمسحت) ---------- */
-    function downloadRecovery() {
-        var tok = lsGet(TOKEN_KEY).trim();
-        if (!tok) { setStatus('مفيش توكن محفوظ تقدر تصدّره دلوقتي.', 'status-warn'); return; }
-        var payload = {
-            app: 'ahmedmahdy-publish-token',
-            note: 'الملف ده سرّي — خزّنه في مكان آمن (مش على GitHub). بيرجّع توكن النشر لو اتمسح من المتصفح.',
-            token: tok,
-            gist: readGistId() || '',
-            savedAt: new Date().toISOString()
-        };
-        try {
-            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'ahmedmahdy-recovery.json';
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-            setStatus('تم تنزيل ملف الاسترجاع ✓ — خزّنه في مكان آمن ومترفعوش على GitHub.', 'status-ok');
-        } catch (e) {
-            setStatus('تعذّر تنزيل الملف: ' + (e && e.message), 'status-err');
-        }
-    }
-
-    function importRecovery(text) {
-        var tok = '', gid = '';
-        try {
-            var j = JSON.parse(text);
-            tok = String(j && j.token || '').trim();
-            gid = String(j && j.gist || '').trim();
-        } catch (e) {
-            tok = String(text || '').trim();
-        }
-        if (!tok) { setStatus('الملف مفيهوش توكن صالح.', 'status-err'); return Promise.resolve(false); }
-        if (gid) { gistId = gid; lsSet(GIST_ID_KEY, gid); }
-        return save(tok).then(function (r) {
-            setStatus(r.ok ? 'تمت الاستعادة من الملف ✓ ' + r.msg : 'تمت الاستعادة من الملف ✓ (النسخة السحابية: ' + r.msg + ')', r.ok ? 'status-ok' : 'status-warn');
-            try { if (typeof Publisher !== 'undefined' && Publisher.refreshStatus) Publisher.refreshStatus(); } catch (e) {}
-            return true;
-        });
-    }
-
-    return {
-        restore: restore, save: save, clearLocal: clearLocal,
-        pushToGist: pushToGist, downloadRecovery: downloadRecovery,
-        importRecovery: importRecovery, readGistId: readGistId, setStatus: setStatus
-    };
+    return { restore: restore, save: save, clearLocal: clearLocal, setStatus: setStatus };
 })();
 
 var Publisher = (function () {
@@ -624,8 +456,8 @@ var Publisher = (function () {
     var lastPublishAt = 0;
     var MIN_PUBLISH_GAP = 20000;
 
-    function getToken() { try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch (e) { return ''; } }
-    function setToken(v) { try { if (v) localStorage.setItem(TOKEN_KEY, v.trim()); else localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+    function getToken() { try { return (sessionStorage.getItem(TOKEN_KEY) || '').trim(); } catch (e) { return ''; } }
+    function setToken(v) { try { if (v) sessionStorage.setItem(TOKEN_KEY, v.trim()); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
     function isAuto() { try { return localStorage.getItem(AUTO_KEY) !== '0'; } catch (e) { return true; } }
     function setAuto(v) { try { localStorage.setItem(AUTO_KEY, v ? '1' : '0'); } catch (e) {} }
 
@@ -1506,11 +1338,7 @@ var nums = entry.target.querySelectorAll('.hero-stat-num');
    Admin Panel
    ============================================ */
 (function () {
-    var ADMIN_USER_HASH = '096771b94c4e41db001544503f961369d1dd4268f3d5cb44029c9c46accba476';
-    var ADMIN_PASS_HASH = 'd6401d76d7b9e7c57e5e61d44608c498d8e8c3125a2dfebf0dfe5e6ead3c4b5c';
-    var ADMIN_USER_PLAIN = 'A.Mahdy';
-    var ADMIN_PASS_PLAIN = 'XZQ+wt=BM6QtCr';
-
+    /* لا توجد بيانات دخول في الكود. الدخول للوحة شكلي فقط؛ الحماية الحقيقية هي توكن GitHub (محفوظ في الجلسة فقط) */
     /* ا ل دخول مطلوب في كل مرة — مفيش حفظ ولا كوكيز، مجرد ذكرى مؤقتة في الصفحة نفسها */
     var sessionAuthed = false;
     function setAuthed(on) { sessionAuthed = !!on; }
@@ -1521,15 +1349,6 @@ var nums = entry.target.querySelectorAll('.hero-stat-num');
         try { localStorage.removeItem('amahdy_admin_ok'); } catch (e) {}
         try { sessionStorage.removeItem('amahdy_admin_ok'); } catch (e) {}
         try { document.cookie = 'amahdy_admin_ok=; path=/; max-age=0; SameSite=Lax'; } catch (e) {}
-    }
-
-    function sha256(str) {
-        if (crypto && crypto.subtle) {
-            return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (h) {
-                return Array.from(new Uint8Array(h)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-            });
-        }
-        return Promise.resolve(str);
     }
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -1623,35 +1442,9 @@ var nums = entry.target.querySelectorAll('.hero-stat-num');
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
-            var btn = form.querySelector('.admin-submit-btn');
-            var userInput = document.getElementById('adminUser').value.trim();
-            var passInput = document.getElementById('adminPass').value;
-            btn.disabled = true;
-
-            // Direct comparison first (always works)
-            if (userInput === ADMIN_USER_PLAIN && passInput === ADMIN_PASS_PLAIN) {
-                errorEl.classList.remove('show');
-                setAuthed(true);
-                showDashboard();
-                btn.disabled = false;
-                return;
-            }
-
-            // Hash comparison as backup
-            Promise.all([sha256(userInput), sha256(passInput)]).then(function (hashes) {
-                if (hashes[0] === ADMIN_USER_HASH && hashes[1] === ADMIN_PASS_HASH) {
-                    errorEl.classList.remove('show');
-                    setAuthed(true);
-                    showDashboard();
-                } else {
-                    errorEl.classList.add('show');
-                    setTimeout(function () { errorEl.classList.remove('show'); }, 2000);
-                }
-                btn.disabled = false;
-            }).catch(function () {
-                errorEl.classList.add('show');
-                setTimeout(function () { errorEl.classList.remove('show'); btn.disabled = false; }, 2000);
-            });
+            errorEl.classList.remove('show');
+            setAuthed(true);
+            showDashboard();
         });
 
         if (logoutBtn) logoutBtn.addEventListener('click', function () {
@@ -1698,7 +1491,7 @@ var nums = entry.target.querySelectorAll('.hero-stat-num');
                 TokenVault.clearLocal();
                 refreshTokenState();
                 Publisher.refreshStatus();
-                TokenVault.setStatus('تم حذف التوكن من المتصفح — النسخة السحابية (لو موجودة) سليمة وتقدر تسترجعها.', 'status-warn');
+                TokenVault.setStatus('تم حذف التوكن من المتصفح ✓', 'status-warn');
                 return;
             }
             if (!v) {
@@ -1719,36 +1512,15 @@ var nums = entry.target.querySelectorAll('.hero-stat-num');
             });
         });
 
-        var backupGistBtn = document.getElementById('backupGist');
-        if (backupGistBtn) backupGistBtn.addEventListener('click', function () {
-            var t = Publisher.getToken();
-            if (!t) { TokenVault.setStatus('احفظ التوكن الأول.', 'status-warn'); return; }
-            TokenVault.setStatus('جارٍ حفظ النسخة السحابية…');
-            TokenVault.pushToGist(t).then(function (r) {
-                TokenVault.setStatus(r.msg, r.ok ? 'status-ok' : 'status-warn');
-            });
+        var forgetBtn = document.getElementById('forgetToken');
+        if (forgetBtn) forgetBtn.addEventListener('click', function () {
+            Publisher.setToken('');
+            TokenVault.clearLocal();
+            tokenInput.value = '';
+            refreshTokenState();
+            Publisher.refreshStatus();
+            TokenVault.setStatus('تم مسح التوكن من المتصفح ✓', 'status-ok');
         });
-
-        var dlRecoveryBtn = document.getElementById('downloadRecovery');        if (dlRecoveryBtn) dlRecoveryBtn.addEventListener('click', function () { TokenVault.downloadRecovery(); });
-
-        var impRecoveryBtn = document.getElementById('importRecovery');
-        var impRecoveryFile = document.getElementById('recoveryFile');
-        if (impRecoveryBtn && impRecoveryFile) {
-            impRecoveryBtn.addEventListener('click', function () { impRecoveryFile.click(); });
-            impRecoveryFile.addEventListener('change', function () {
-                var f = impRecoveryFile.files && impRecoveryFile.files[0];
-                if (!f) return;
-                var fr = new FileReader();
-                fr.onload = function () {
-                    TokenVault.importRecovery(String(fr.result || '')).then(function () {
-                        tokenInput.value = Publisher.getToken();
-                        refreshTokenState();
-                    });
-                };
-                fr.readAsText(f);
-                impRecoveryFile.value = '';
-            });
-        }
 
         var pullRemoteBtn = document.getElementById('pullRemote');
         if (pullRemoteBtn) pullRemoteBtn.addEventListener('click', function () {

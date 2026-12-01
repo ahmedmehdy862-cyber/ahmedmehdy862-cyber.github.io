@@ -341,8 +341,7 @@
             <div id="adminLoginSection">
                 <p class="admin-login-hint">سجّل الدخول للوصول للوحة التحكم</p>
                 <form class="admin-form" id="adminForm">
-                    <input type="text" id="adminUser" class="admin-input" placeholder="اسم المستخدم" autocomplete="username" dir="ltr">
-                    <input type="password" id="adminPass" class="admin-input" placeholder="كلمة السر" autocomplete="current-password" dir="ltr">
+                    <p class="admin-hint">الحماية الحقيقية هي توكن GitHub: من غيره مفيش نشر.</p>
                     <button type="submit" class="admin-submit-btn">تسجيل الدخول</button>
                 </form>
                 <p class="admin-error" id="adminError">اسم المستخدم أو كلمة السر غير صحيحة</p>
@@ -580,7 +579,7 @@
                             <span class="admin-warn-ico">🔒</span>
                             <div>
                                 <strong>التوكن سرّي — ما بيتحطش في أي ملف بيننشر على المستودع.</strong>
-                                بنحفظه تلقائيًا في 3 طبقات: المتصفح + نسخة احتياطية داخلية (IndexedDB) + نسخة سحابية مخفية (Gist) — عشان ما يضيعش لو مسحت بيانات الموقع.
+                                بيتحفظ لجلسة التبويب دي بس (مفيش نسخ احتياطية)، وهتلصقه من جديد كل مرة.
                                 لو تسرب يومًا: اسحب الصلاحية من <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">GitHub Tokens</a>.
                             </div>
                         </div>
@@ -604,10 +603,7 @@
                             <button class="admin-save-btn admin-save-btn--secondary" id="publishNowBtn">انشر الآن</button>
                         </div>
                         <div class="admin-token-actions">
-                            <button type="button" class="admin-save-btn admin-save-btn--secondary" id="backupGist">نسخة سحابية (Gist)</button>
-                            <button type="button" class="admin-save-btn admin-save-btn--secondary" id="downloadRecovery">تنزيل ملف الاسترجاع</button>
-                            <button type="button" class="admin-save-btn admin-save-btn--secondary" id="importRecovery">استرجاع من ملف</button>
-                            <input type="file" id="recoveryFile" accept=".json,.txt" hidden>
+                            <button type="button" class="admin-save-btn admin-save-btn--secondary" id="forgetToken">نسيان التوكن</button>
                         </div>
                         <div class="admin-token-actions">
                             <button type="button" class="admin-save-btn admin-save-btn--secondary" id="pullRemote">تحديث من النسخة المنشورة</button>
@@ -616,8 +612,7 @@
                         <p class="admin-hint" id="publishStatus"></p>
                         <p class="admin-hint" id="tokenVaultStatus"></p>
                         <p class="admin-hint">لإنشاء التوكن: GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained token ← اختر المستودع ده ومنحه صلاحية <strong>Contents: Read and write</strong>.</p>
-                        <p class="admin-hint">ملاحظة: النسخة السحابية (Gist) محتاجة توكن <strong>كلاسيك</strong> بصلاحية <code>gist</code> — التوكن Fine-grained مش بيدعمها. لو مش عايز توكن تاني، استخدم «تنزيل ملف الاسترجاع» (البديل الأسهل).</p>
-                    </div>
+                        </div>
                     <div class="admin-section-block">
                         <h3>تصدير البيانات (طريقة يدوية)</h3>
                         <p class="admin-hint">بديل لو النشر التلقائي متوقف — حمّل ملف data.js المحدّث وارفعه على GitHub يدويًا</p>
