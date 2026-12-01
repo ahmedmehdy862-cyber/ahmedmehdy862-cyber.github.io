@@ -65,5 +65,19 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/en/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
+      "source": "/en/dist/:path*",
+      "destination": "/dist/:path*"
+    },
+    {
+      "source": "/en/:f(data\\.json|data\\.js|config\\.js)",
+      "destination": "/:f"
+    }
   ]
 }

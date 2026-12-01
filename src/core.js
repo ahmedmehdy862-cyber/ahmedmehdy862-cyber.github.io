@@ -796,7 +796,9 @@ function hydratePhoto() {
 var Lang = (function () {
     var KEY = 'amahdy_lang';
     var cur = (typeof CFG !== 'undefined' && (CFG.defaultLang === 'en' || CFG.defaultLang === 'ar')) ? CFG.defaultLang : 'ar';
-    try { var sv = localStorage.getItem(KEY); if (sv === 'en' || sv === 'ar') cur = sv; } catch (e) {}
+    var FORCED = (typeof document !== 'undefined' && document.documentElement.getAttribute('data-force-lang')) || '';
+    if (FORCED === 'en' || FORCED === 'ar') cur = FORCED;
+    else { try { var sv = localStorage.getItem(KEY); if (sv === 'en' || sv === 'ar') cur = sv; } catch (e) {} }
 
     function get() { return cur; }
     function isRTL() { return cur === 'ar'; }
@@ -873,7 +875,12 @@ var Lang = (function () {
             sw.__bound = 1;
             sw.addEventListener('click', function (e) {
                 var b = e.target.closest('.lang-btn');
-                if (b) setLang(b.getAttribute('data-lang'));
+                if (!b) return;
+                var want = b.getAttribute('data-lang');
+                /* صفحة إنجليزية حقيقية /en/ (للـSEO) بدل تبديل جافاسكربت على نفس الرابط */
+                if (want === 'en' && !FORCED) { try { localStorage.setItem(KEY, 'en'); } catch (er) {} location.href = '/en/' + location.hash; return; }
+                if (want === 'ar' && FORCED === 'en') { try { localStorage.setItem(KEY, 'ar'); } catch (er) {} location.href = '/' + location.hash; return; }
+                setLang(want);
             });
         }
     }
@@ -1291,9 +1298,10 @@ var SiteControls = (function () {
 
     function applySeo(d) {
         var s = (d && d.seo) || {};
-        var title = String(s.title || '').trim();
-        var desc = String(s.description || '').trim();
-        var keys = String(s.keywords || '').trim();
+        var en = document.documentElement.getAttribute('data-force-lang') === 'en';
+        var title = String((en && s.titleEn) || s.title || '').trim();
+        var desc = String((en && s.descriptionEn) || s.description || '').trim();
+        var keys = String((en && s.keywordsEn) || s.keywords || '').trim();
         var img = absoluteUrl(usableImage(s.ogImage) || CFG.ogImage);
         var isDefault = !usableImage(s.ogImage);
         if (title) document.title = title;
@@ -1312,8 +1320,9 @@ var SiteControls = (function () {
         meta('twDesc', desc);
         meta('twImage', img);
         /* canonical + og:url دايمًا على الدومين الحقيقي */
-        setAttr('link[rel="canonical"]', 'href', CFG.siteUrl);
-        setAttr('meta[property="og:url"]', 'content', CFG.siteUrl);
+        var pageUrl = en ? String(CFG.siteUrl).replace(/\/?$/, '/') + 'en/' : CFG.siteUrl;
+        setAttr('link[rel="canonical"]', 'href', pageUrl);
+        setAttr('meta[property="og:url"]', 'content', pageUrl);
     }
 
     function socialLabel(key) { return SOCIAL_LABELS[key] || key.charAt(0).toUpperCase() + key.slice(1); }
@@ -1361,10 +1370,11 @@ var SiteControls = (function () {
             return String(v);
         }
         var base = String(CFG.siteUrl || '').replace(/\/$/, '');
-        var url = CFG.siteUrl;
+        var en = forceLang === 'en' && document.documentElement.getAttribute('data-force-lang') === 'en';
+        var url = en ? base + '/en/' : CFG.siteUrl;
         var name = txt(p.name || CFG.author || '').trim();
-        var desc = String(s.description || CFG.defaultDescription || '').trim();
-        var title = String(s.title || document.title || '').trim();
+        var desc = String((en && s.descriptionEn) || s.description || CFG.defaultDescription || '').trim();
+        var title = String((en && s.titleEn) || s.title || document.title || '').trim();
         var img = absoluteUrl(usableImage(s.ogImage) || CFG.ogImage);
 
         var sameAs = socialUrls(p);
@@ -1437,12 +1447,13 @@ var SiteControls = (function () {
     }
 
     /* نسخة ثابتة من قائمة الأعمال للزواحف اللي مابتشغّلش JavaScript (بتتكتب في index.html مع كل نشر) */
-    function buildStaticFallback(d) {
+    function buildStaticFallback(d, lang) {
         function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-        function tx(v) { if (v == null) return ''; if (typeof v === 'object' && !Array.isArray(v)) return String(v.ar || v.en || ''); return String(v); }
+        var EN = lang === 'en';
+        function tx(v) { if (v == null) return ''; if (typeof v === 'object' && !Array.isArray(v)) return String(EN ? (v.en || v.ar || '') : (v.ar || v.en || '')); return String(v); }
         var p = (d && d.profile) || {};
         var list = ((d && d.projects) || []).filter(function (pr) { return !pr.status || pr.status === 'published'; });
-        var html = '<noscript><section aria-label="' + esc(tx(p.name)) + '"><h2>' + esc(tx(p.name)) + ' — ' + esc(tx(p.role)) + '</h2><p>' + esc(tx(p.tagline)) + '</p><h2>أعمال مختارة</h2><ul>';
+        var html = '<noscript><section aria-label="' + esc(tx(p.name)) + '"><h2>' + esc(tx(p.name)) + ' — ' + esc(tx(p.role)) + '</h2><p>' + esc(tx(p.tagline)) + '</p><h2>' + (EN ? 'Selected work' : 'أعمال مختارة') + '</h2><ul>';
         list.forEach(function (pr) {
             var ext = pr.link && /^https:\/\//i.test(String(pr.link)) ? String(pr.link) : '';
             var t = esc(tx(pr.title));

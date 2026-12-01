@@ -1698,7 +1698,9 @@ var Publisher = (function () {
 
         document.getElementById('saveSeo').addEventListener('click', function () {
             var d = DataManager.load();
+            var oldSeo = d.seo || {};
             d.seo = {
+                titleEn: oldSeo.titleEn, descriptionEn: oldSeo.descriptionEn, keywordsEn: oldSeo.keywordsEn,
                 title: getVal('seoTitle'),
                 description: getVal('seoDescription'),
                 keywords: getVal('seoKeywords'),
