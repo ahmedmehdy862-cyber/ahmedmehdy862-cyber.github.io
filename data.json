@@ -1101,7 +1101,60 @@
       "status": "hidden"
     }
   ],
-  "services": [],
+  "services": [
+    {
+      "id": "svc-1",
+      "kind": "core",
+      "status": "published",
+      "name": {
+        "ar": "هوية بصرية",
+        "en": "Visual Identity"
+      },
+      "description": {
+        "ar": "شعار وألوان وخطوط ونظام بصري متّسق يخلّي علامتك تتعرف من أول نظرة.",
+        "en": "A logo, colours, type and a consistent system that makes your brand recognisable at a glance."
+      }
+    },
+    {
+      "id": "svc-2",
+      "kind": "core",
+      "status": "published",
+      "name": {
+        "ar": "تصميم سوشيال ميديا",
+        "en": "Social Media Design"
+      },
+      "description": {
+        "ar": "تصاميم بوستات وستوريز وأغلفة بهوية موحّدة تناسب كل منصة وتبني حضور ثابت.",
+        "en": "Posts, stories and covers in one visual language, tuned to each platform."
+      }
+    },
+    {
+      "id": "svc-3",
+      "kind": "core",
+      "status": "published",
+      "name": {
+        "ar": "بوسترات وإعلانات",
+        "en": "Posters & Ads"
+      },
+      "description": {
+        "ar": "بوسترات وإعلانات مطبوعة ورقمية بفكرة واضحة وتسلسل بصري يوصّل الرسالة بسرعة.",
+        "en": "Print and digital posters and ads with a clear idea and hierarchy."
+      }
+    },
+    {
+      "id": "svc-4",
+      "kind": "core",
+      "status": "published",
+      "name": {
+        "ar": "حملات وفعاليات",
+        "en": "Campaigns & Events"
+      },
+      "description": {
+        "ar": "هوية بصرية كاملة للحملات والفعاليات، من الفكرة لحد الملفات الجاهزة للطباعة والنشر.",
+        "en": "Full visual direction for campaigns and events, from concept to print- and publish-ready files."
+      }
+    }
+  ],
   "sections": [],
   "seo": {
     "title": "أحمد مهدي | مصمم جرافيك وسوشيال ميديا في مصر",

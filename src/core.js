@@ -2195,3 +2195,44 @@ function isValidImgSrc(str) {
     if (/^https?:\/\//i.test(str)) return isValidURL(str);
     return /^(?:\.\/|\/)?assets\//.test(str);
 }
+
+/* ---- Depth effects: loaded on idle, fine pointers only, skipped for reduced motion ---- */
+(function () {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || calm) return;
+    var run = function () {
+        var raf = 0, card = null, px = 0, py = 0;
+        var grid = document.getElementById('projectsGrid');
+        if (grid) {
+            grid.addEventListener('pointermove', function (e) {
+                var c = e.target.closest && e.target.closest('.project-card');
+                if (card && card !== c) card.classList.remove('is-tilting');
+                card = c; px = e.clientX; py = e.clientY;
+                if (!c || raf) return;
+                raf = requestAnimationFrame(function () {
+                    raf = 0; if (!card) return;
+                    var r = card.getBoundingClientRect();
+                    var x = (px - r.left) / r.width, y = (py - r.top) / r.height;
+                    card.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+                    card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+                    card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+                    card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+                    card.classList.add('is-tilting');
+                });
+            });
+            grid.addEventListener('pointerleave', function () { if (card) card.classList.remove('is-tilting'); card = null; });
+        }
+        var hero = document.getElementById('hero'), name = document.getElementById('heroName'), hr = 0;
+        if (hero && name) hero.addEventListener('pointermove', function (e) {
+            if (hr) return;
+            hr = requestAnimationFrame(function () {
+                hr = 0; var r = hero.getBoundingClientRect();
+                name.style.setProperty('--hx', (((e.clientX - r.left) / r.width - 0.5) * -3).toFixed(2));
+                name.style.setProperty('--hy', (2.2 + ((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(2));
+            });
+        });
+    };
+    (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(run);
+})();

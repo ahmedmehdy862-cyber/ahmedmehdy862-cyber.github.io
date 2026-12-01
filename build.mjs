@@ -9,7 +9,7 @@ fs.mkdirSync('dist', { recursive: true });
 for (const f of fs.readdirSync('dist')) fs.unlinkSync('dist/' + f);
 
 // CSS: fonts + base + theme, Cairo/Tajawal mapped to the two self-hosted families
-let css = ['fonts.css', 'src/styles.css', 'src/theme-mix.css'].map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+let css = ['fonts.css', 'src/styles.css', 'src/theme-mix.css', 'src/design.css'].map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 css = css.replace(/'Cairo'/g, "'Almarai'").replace(/'Tajawal'/g, "'Almarai'");
 fs.writeFileSync('/tmp/_all.css', css);
 const cssOut = await build({ entryPoints: ['/tmp/_all.css'], minify: true, write: false, loader: { '.css': 'css' }, outfile: 'x.css' });
