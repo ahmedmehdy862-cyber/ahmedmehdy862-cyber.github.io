@@ -217,3 +217,57 @@ html, body { overflow-x: clip; }
 [data-theme] input[type=text], [data-theme] input:not([type]), [data-theme] textarea { border: 1px solid rgba(255,255,255,.34); min-height: 48px; font-size: 1rem; }
 /* motion: respect reduced-motion */
 @media (prefers-reduced-motion: reduce) { [data-theme] *, [data-theme] *::before, [data-theme] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* ============================================================
+   UI/UX Pro Max pass 2 — bolder, visible at first glance.
+   Hierarchy (big accent-ruled headers), rhythm (taller sections, alternating panels),
+   cards (raised surface, accent top edge, large tap areas), section transitions.
+   ============================================================ */
+:root[data-theme] { --d-card: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); --d-radius: 24px; }
+
+/* sections: more air, alternating panels, glowing hairline between sections */
+[data-theme] .section { padding-block: clamp(72px, 11vw, 140px); position: relative; }
+[data-theme] #about, [data-theme] #services, [data-theme] #comments { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); }
+[data-theme] .section + .section::before { content: ""; position: absolute; top: 0; inset-inline: 8%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .55; }
+
+/* headers: huge solid title, accent bar, readable description */
+[data-theme] .section-header { position: relative; padding-inline-start: 22px; border-inline-start: 5px solid var(--accent); margin-bottom: clamp(40px, 7vw, 80px); }
+[data-theme] .section-title { font-size: clamp(2.8rem, 9vw, 5rem); margin: 6px 0 12px; }
+[data-theme] .section-desc { font-size: clamp(1.05rem, 2.6vw, 1.3rem); color: #dfe3dc; line-height: 1.9; }
+[data-theme] .section-number { font-size: clamp(2.6rem, 8vw, 4.6rem); -webkit-text-stroke-width: 2px; -webkit-text-stroke-color: var(--accent); opacity: .9; }
+
+/* cards: services and contact share one strong card language */
+[data-theme] .services-grid > *, [data-theme] .contact-card { background: var(--d-card); border: 1px solid rgba(255,255,255,.2); border-top: 4px solid var(--accent); border-radius: var(--d-radius); padding: clamp(24px, 4vw, 36px); box-shadow: 0 18px 40px rgba(0,0,0,.35); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+[data-theme] .services-grid > *:hover, [data-theme] .contact-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 26px 54px rgba(0,0,0,.5), 0 0 0 1px var(--accent); }
+[data-theme] .services-grid { gap: clamp(16px, 3vw, 28px); }
+[data-theme] .services-grid h3 { font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.5; }
+[data-theme] .services-grid p { font-size: 1.02rem; color: #dfe3dc; line-height: 1.95; }
+
+/* contact: big filled icon, big readable value */
+[data-theme] .contact-grid { gap: clamp(16px, 3vw, 28px); }
+[data-theme] .contact-icon { width: 60px; height: 60px; border-radius: 18px; background: var(--accent); color: #0b0b0b; font-size: 1.6rem; font-weight: 900; display: grid; place-items: center; border: 0; margin-bottom: 18px; }
+[data-theme] .contact-card h3 { font-size: clamp(1.25rem, 3.4vw, 1.5rem); margin-bottom: 8px; }
+[data-theme] .contact-card p, [data-theme] .contact-card a { font-size: clamp(1.05rem, 3vw, 1.2rem); font-weight: 700; }
+[data-theme] .contact-card a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; display: inline-block; min-height: 44px; padding-block: 8px; }
+
+/* comments: form as one raised card */
+[data-theme] .comments-form-wrapper { background: var(--d-card); border: 1px solid rgba(255,255,255,.2); border-top: 4px solid var(--accent); border-radius: var(--d-radius); padding: clamp(20px, 4vw, 36px); }
+[data-theme] .comments-form .btn { width: 100%; justify-content: center; }
+@media (min-width: 700px) { [data-theme] .comments-form .btn { width: auto; } }
+
+/* projects: larger titles, clearer meta */
+[data-theme] .project-title, [data-theme] .project-card h3 { font-size: clamp(1.25rem, 3.4vw, 1.6rem); }
+
+/* mobile: single column cards, full-width hero buttons, bigger body */
+@media (max-width: 640px) {
+  [data-theme] body { font-size: 1.05rem; }
+  [data-theme] .hero-cta .btn { width: 100%; justify-content: center; }
+  [data-theme] .section-header { padding-inline-start: 16px; }
+}
+[data-theme] .services-grid { border-top: 0 !important; }
+[data-theme] .services-grid .service-card { background: var(--d-card) !important; border: 1px solid rgba(255,255,255,.2) !important; border-top: 4px solid var(--accent) !important; border-radius: var(--d-radius) !important; box-shadow: 0 18px 40px rgba(0,0,0,.35) !important; padding: clamp(24px, 4vw, 36px) !important; }
+[data-theme] .services-grid .service-card:hover { background: var(--d-card) !important; border-color: var(--accent) !important; }
+[data-theme] .service-index { font-size: 1.15rem; color: var(--accent); }
+[data-theme] .service-name { font-size: clamp(1.3rem, 3.6vw, 1.65rem); }
+[data-theme] .service-desc { color: #dfe3dc; font-size: 1.02rem; }
+[data-theme] .contact-icon { margin-inline-end: auto; margin-inline-start: 0; }
