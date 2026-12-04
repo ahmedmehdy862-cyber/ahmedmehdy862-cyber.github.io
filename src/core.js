@@ -2304,3 +2304,32 @@ function isValidImgSrc(str) {
         }
     } catch (e) { }
 })();
+;(function(){
+  try{
+    var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // section crosshair divider
+    var secs=[].slice.call(document.querySelectorAll('section.section'));
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('p4-in');io.unobserve(e.target);}});},{threshold:.05});
+      secs.forEach(function(s){io.observe(s);});
+    } else secs.forEach(function(s){s.classList.add('p4-in');});
+    // hero spotlight follows pointer (desktop) 
+    var hero=document.getElementById('hero');
+    if(hero&&!rm&&matchMedia('(hover:hover)').matches){
+      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
+    }
+    // project index chips + mobile swipe hint/progress
+    var grid=document.getElementById('projectsGrid');
+    if(grid){
+      var tag=function(){var n=0;[].forEach.call(grid.children,function(c){if(c.classList&&c.classList.contains('project-card')){n++;var sp=c.querySelector('.p4-idx');if(!sp){sp=document.createElement('span');sp.className='p4-idx';sp.setAttribute('aria-hidden','true');c.insertBefore(sp,c.firstChild);}sp.textContent=(n<10?'0':'')+n;}});};
+      new MutationObserver(tag).observe(grid,{childList:true});tag();
+      var hint=document.createElement('div');hint.className='p4-hint';hint.setAttribute('aria-hidden','true');
+      hint.innerHTML='<span></span><i><b></b></i>';
+      var lbl=function(){var ar=(document.documentElement.lang||'ar').indexOf('ar')===0;hint.firstChild.textContent=ar?'اسحب لمشاهدة الأعمال':'Swipe through the work';};
+      lbl();new MutationObserver(lbl).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+      grid.parentNode.insertBefore(hint,grid);
+      var bar=hint.querySelector('b');
+      grid.addEventListener('scroll',function(){var m=grid.scrollWidth-grid.clientWidth;if(m<=0)return;var p=Math.abs(grid.scrollLeft)/m;bar.style.setProperty('--p4x',(p*300)+'%');bar.style.transform='translateX('+((document.dir==='rtl'||document.documentElement.dir==='rtl')?-1:1)*p*300+'%)';},{passive:true});
+    }
+  }catch(e){}
+})();
