@@ -187,3 +187,33 @@ html, body { overflow-x: clip; }
     [data-theme] .hero-content::before, [data-theme] .hero-content::after { animation: none; }
     [data-theme] .project-card, [data-theme] .services-grid .service-card { transition: none; }
 }
+
+/* ============================================================
+   UI/UX Pro Max pass (Dec 4, 2026) — design guidance only.
+   Priorities used: accessibility (contrast, focus, targets), Arabic type, layout rhythm, motion.
+   ============================================================ */
+:root[data-theme] { --d-muted: #cdd2cb; --d-line: rgba(255, 255, 255, 0.16); }
+/* contrast: secondary text >= 7:1 on the dark surface, nothing under 0.85rem */
+[data-theme] .hero-role, [data-theme] .section-sub, [data-theme] .hero-stat-label { color: var(--d-muted); }
+[data-theme] .hero-stat-label { font-size: .95rem; }
+[data-theme] .hero-stat-num { font-variant-numeric: lining-nums tabular-nums; }
+[data-theme] .project-tag, [data-theme] .project-year { font-size: .88rem; }
+/* Arabic body: comfortable measure and line height */
+[data-theme] p { max-width: 68ch; line-height: 1.95; }
+[data-theme] h2, [data-theme] h3 { line-height: 1.5; text-wrap: balance; }
+/* keyboard focus is always visible */
+[data-theme] a:focus-visible, [data-theme] button:focus-visible, [data-theme] input:focus-visible, [data-theme] textarea:focus-visible, [data-theme] [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+/* touch targets >= 44px */
+[data-theme] .nav-link, [data-theme] .filter-btn, [data-theme] .lang-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+[data-theme] .nav-toggle { min-height: 44px; min-width: 44px; }
+[data-theme] .filter-btn { padding-inline: 20px; }
+/* contact: aligned cards, readable Latin text inside RTL, clear separation */
+[data-theme] .contact-grid { gap: 20px; }
+[data-theme] .contact-card { text-align: start; padding: 24px; border: 1px solid var(--d-line); border-radius: 18px; background: rgba(255,255,255,.025); }
+[data-theme] .contact-card a, [data-theme] .contact-card p, [data-theme] .contact-card span { unicode-bidi: plaintext; text-align: start; overflow-wrap: anywhere; color: var(--text); }
+/* services: visible card edges so the grid reads as cards, not floating text */
+[data-theme] .services-grid > * { border: 1px solid var(--d-line); border-radius: 18px; padding: 24px; background: rgba(255,255,255,.02); }
+/* comment form fields: visible borders (3:1) and 48px height */
+[data-theme] input[type=text], [data-theme] input:not([type]), [data-theme] textarea { border: 1px solid rgba(255,255,255,.34); min-height: 48px; font-size: 1rem; }
+/* motion: respect reduced-motion */
+@media (prefers-reduced-motion: reduce) { [data-theme] *, [data-theme] *::before, [data-theme] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
