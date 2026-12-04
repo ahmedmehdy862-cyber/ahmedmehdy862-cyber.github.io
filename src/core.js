@@ -2247,3 +2247,60 @@ function isValidImgSrc(str) {
     };
     (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(run);
 })();
+
+/* ---- design pass 3: mobile bottom bar, active section, stat count-up, service numerals ---- */
+(function () {
+    try {
+        var links = Array.prototype.slice.call(document.querySelectorAll('#navLinks .nav-link'));
+        if (links.length && !document.querySelector('.m-bar')) {
+            var ico = {
+                hero: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+                about: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+                projects: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+                services: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+                contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
+            };
+            var bar = document.createElement('nav');
+            bar.className = 'm-bar';
+            bar.setAttribute('aria-label', 'Sections');
+            links.forEach(function (a) {
+                var k = a.getAttribute('data-section');
+                var b = document.createElement('a');
+                b.href = a.getAttribute('href');
+                b.setAttribute('data-section', k);
+                b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ico[k] || ico.hero) + '</svg><span></span>';
+                b.lastChild.textContent = a.textContent;
+                bar.appendChild(b);
+            });
+            document.body.appendChild(bar);
+            var setOn = function () {
+                var cur = (document.querySelector('#navLinks .nav-link.active') || {}).getAttribute && document.querySelector('#navLinks .nav-link.active').getAttribute('data-section');
+                Array.prototype.forEach.call(bar.children, function (b, i) {
+                    b.classList.toggle('on', b.getAttribute('data-section') === cur);
+                    var src = links[i]; if (src && b.lastChild.textContent !== src.textContent) b.lastChild.textContent = src.textContent;
+                });
+            };
+            new MutationObserver(setOn).observe(document.getElementById('navLinks'), { attributes: true, subtree: true, childList: true, characterData: true });
+            window.addEventListener('scroll', setOn, { passive: true });
+            setOn();
+        }
+        var n = 0;
+        var tagSv = function () { document.querySelectorAll('.services-grid .service-card:not([data-n])').forEach(function (c) { n++; c.setAttribute('data-n', ('0' + n).slice(-2)); }); };
+        new MutationObserver(function () { n = 0; document.querySelectorAll('.services-grid .service-card').forEach(function (c) { n++; c.setAttribute('data-n', ('0' + n).slice(-2)); }); }).observe(document.body, { childList: true, subtree: true });
+        tagSv();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+            var done = false;
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (!e.isIntersecting || done) return; done = true; io.disconnect();
+                    e.target.querySelectorAll('.hero-stat-num').forEach(function (el) {
+                        var raw = el.getAttribute('data-value') || el.textContent; var m = raw.match(/^(\D*)(\d+)(\D*)$/); if (!m) return;
+                        var to = +m[2], t0 = performance.now();
+                        (function step(t) { var p = Math.min(1, (t - t0) / 1200); el.textContent = m[1] + Math.round(to * (1 - Math.pow(1 - p, 3))) + m[3]; if (p < 1) requestAnimationFrame(step); })(t0);
+                    });
+                });
+            }, { threshold: 0.4 });
+            var hs = document.getElementById('heroStats'); if (hs) io.observe(hs);
+        }
+    } catch (e) { }
+})();
