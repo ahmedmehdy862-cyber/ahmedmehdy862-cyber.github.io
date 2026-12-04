@@ -2370,3 +2370,8 @@ function isValidImgSrc(str) {
     }
   }catch(e){}
 })();
+;(function(){try{
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+  var go=function(id){var s=document.getElementById(id);if(!s)return;setTimeout(function(){s.classList.remove('p4-focus');void s.offsetWidth;s.classList.add('p4-focus');setTimeout(function(){s.classList.remove('p4-focus');},1300);},450);};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(id)go(id);});
+}catch(e){}})();
