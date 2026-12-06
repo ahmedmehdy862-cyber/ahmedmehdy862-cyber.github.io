@@ -1,7 +1,22 @@
 User-agent: *
 Allow: /
 
-# صفحات لوحة التحكم مش صفحات منفصلة (بتشتغل جوه الصفحة نفسها)
-# فمفيش مسار خاص نمنعه — كل الصفحة العامة مسموح بفهرستها.
+# AI answer engines and search crawlers are welcome to read the public portfolio
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://ahmedmahdyportofolio.vercel.app/sitemap.xml

@@ -31,7 +31,7 @@ const SITE_DATA = {
     "socials": {
       "github": "",
       "behance": "https://www.behance.net/ahmed2mahdi",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/%D8%A3%D8%AD%D9%85%D8%AF-%D9%85%D9%87%D8%AF%D9%8A-2393972a3",
       "instagram": "",
       "facebook": "https://www.facebook.com/share/1LiEkr2pNC/",
       "whatsapp": "https://wa.me/+201110200193"
@@ -1163,13 +1163,13 @@ const SITE_DATA = {
   ],
   "sections": [],
   "seo": {
-    "titleEn": "Ahmed Mahdy | Graphic & Social Media Designer in Egypt",
-    "descriptionEn": "Egypt-based graphic designer: brand identity, social media design, posters and ad campaigns for NGOs and brands, incl. Menoufia. See the work.",
-    "keywordsEn": "graphic designer Egypt, social media designer Egypt, brand identity designer, logo design, poster design, campaign visuals, Menoufia graphic designer, Ahmed Mahdy",
-    "title": "أحمد مهدي | مصمم جرافيك وسوشيال ميديا في مصر",
-    "description": "مصمم جرافيك في مصر: هوية بصرية وتصميم سوشيال ميديا وبوسترات وحملات إعلانية لجمعيات وعلامات تجارية، منها حملات في المنوفية. شاهد الأعمال.",
-    "keywords": "مصمم جرافيك مصر, مصمم سوشيال ميديا, تصميم سوشيال ميديا, هوية بصرية, تصميم شعارات, تصميم بوسترات, تصميم حملات إعلانية, مصمم جرافيك المنوفية, Graphic Designer Egypt, Social Media Designer, Brand Identity, Campaign Visuals, A.Mahdy, Ahmed Mahdy",
-    "ogImage": ""
+    "title": "أحمد مهدي | جرافيك ديزاينر ومصمم سوشيال ميديا في مصر",
+    "description": "أحمد مهدي (أحمد محمود مهدي)، جرافيك ديزاينر ومصمم جرافيك في مصر: هوية بصرية وتصميم سوشيال ميديا وبوسترات وحملات إعلانية لجمعيات وعلامات تجارية. شاهد الأعمال.",
+    "keywords": "أحمد مهدي, أحمد مهدي جرافيك ديزاينر, أحمد محمود مهدي, جرافيك ديزاينر, مصمم جرافيك مصر, مصمم سوشيال ميديا, تصميم سوشيال ميديا, هوية بصرية, تصميم شعارات, تصميم بوسترات, تصميم حملات إعلانية, مصمم جرافيك المنوفية, Graphic Designer Egypt, Social Media Designer, Brand Identity, Campaign Visuals, A.Mahdy, Ahmed Mahdy",
+    "ogImage": "",
+    "titleEn": "Ahmed Mahdy | Graphic Designer in Egypt: Social Media & Brand Identity",
+    "descriptionEn": "Ahmed Mahdy (Ahmed Mahmoud Mahdy) is a graphic designer in Egypt: brand identity, social media design, posters and ad campaigns for NGOs and brands, incl. Menoufia. See the work.",
+    "keywordsEn": "Ahmed Mahdy, Ahmed Mahdy graphic designer, Ahmed Mahmoud Mahdy, graphic designer Egypt, social media designer Egypt, brand identity designer, logo design, poster design, campaign visuals, Menoufia graphic designer"
   },
   "features": {
     "ticker": true,
@@ -1194,5 +1194,5 @@ const SITE_DATA = {
     "customAccent": "#ff9100"
   },
   "photoUrl": "assets/profile.jpg",
-  "updatedAt": "2026-12-01T05:38:21.000Z"
+  "updatedAt": "2026-12-06T02:04:14.000Z"
 };
