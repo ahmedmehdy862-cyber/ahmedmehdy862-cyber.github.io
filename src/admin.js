@@ -56,7 +56,7 @@ var Publisher = (function () {
             ok: ['status-ok', 'تم النشر ✓ — الموقع هيتحدث خلال دقيقة تقريبًا.'],
             idleReady: ['status-ok', 'النشر التلقائي مفعّل — أي تعديل تحفظه هيتنشر تلقائيًا.'],
             photoPending: ['status-warn', 'صورتك لسه محليًا بس — اضغط «انشر الآن» عشان تظهر للزوار في كل الأجهزة.'],
-            error: ['status-err', 'فشل النشر: ' + (extra || 'خطأ غير معروف')],
+            error: ['status-err', 'فشل النشر: ' + (/not accessible|forbidden|Bad credentials|Not Found/i.test(String(extra || '')) ? 'التوكن مش مسموح له يكتب على الريبو (Contents = Read and write) أو منتهي. (' + extra + ')' : (extra || 'خطأ غير معروف'))],
             checking: ['', 'جاري التحقق من وصول التحديث إلى الموقع الحي…'],
             liveOk: ['status-ok', 'تم التحديث للجمهور ✓ — الزوار شايفين أحدث نسخة من الموقع.'],
             livePending: ['status-warn', 'تم النشر — Vercel بياخد دقيقة تقريبًا لبناء التحديث، جرّب تحديث الصفحة بعد شوية.'],
@@ -754,8 +754,19 @@ var Publisher = (function () {
                 if (r.status === 403 || r.status === 404) return { ok: false, msg: 'التوكن مش واصل للريبو ahmedmehdy862-cyber.github.io. اختر الريبو ده في Repository access.' };
                 if (!r.ok) return { ok: false, msg: 'تعذر التحقق الآن (رد GitHub ' + r.status + '). جرّب بعد قليل.' };
                 return r.json().then(function (j) {
-                    if (j && j.permissions && j.permissions.push === true) return { ok: true };
-                    return { ok: false, msg: 'التوكن يقرأ الريبو بس مش يكتب. اجعل Contents = Read and write.' };
+                    var noWrite = { ok: false, msg: 'التوكن يقرأ الريبو بس مش يكتب. اجعل Contents = Read and write.' };
+                    if (!(j && j.permissions && j.permissions.push === true)) return noWrite;
+                    /* GitHub بيرجع push=true حسب صلاحية صاحب الحساب مش التوكن. فنجرّب كتابة بـsha غلط:
+                       التوكن اللي يكتب بيرد 409 (من غير أي تعديل)، واللي للقراءة بس بيرد 403/404. */
+                    return fetch('https://api.github.com/repos/' + LOGIN_REPO + '/contents/data.json', {
+                        method: 'PUT',
+                        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: 'access check', content: 'e30=', sha: '0000000000000000000000000000000000000000', branch: 'main' })
+                    }).then(function (w) {
+                        if (w.status === 409 || w.status === 422) return { ok: true };
+                        if (w.status === 403 || w.status === 404) return noWrite;
+                        return { ok: false, msg: 'تعذر التأكد من صلاحية الكتابة (رد GitHub ' + w.status + ').' };
+                    });
                 });
             }).catch(function () { return { ok: false, msg: 'تعذر الاتصال بـ GitHub. تأكد من الإنترنت وجرّب تاني.' }; });
         }
