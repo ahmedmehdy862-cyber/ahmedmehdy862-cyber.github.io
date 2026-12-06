@@ -1348,6 +1348,7 @@ var SiteControls = (function () {
         }
         if (typeof s === 'object') {
             Object.keys(s).forEach(function (k) {
+                if (k === 'whatsapp') return; /* wa.me is a contact link, not a profile */
                 var v = s[k];
                 var url = (v && typeof v === 'object') ? v.url : v;
                 if (url && /^https?:\/\//i.test(String(url))) out.push(String(url));
@@ -1389,20 +1390,27 @@ var SiteControls = (function () {
             image: img, description: desc,
             knowsAbout: skillText.length ? skillText.slice(0, 12) : undefined,
             knowsLanguage: ['ar', 'en'],
-            sameAs: sameAs.length ? sameAs : undefined
+            sameAs: sameAs.length ? sameAs : undefined,
+            alternateName: ['Ahmed Mahdy', 'Ahmed Mahmoud Mahdy', 'أحمد مهدي', 'أحمد محمود مهدي', 'A.Mahdy'].filter(function (n) { return n !== name; }),
+            givenName: en ? 'Ahmed' : 'أحمد',
+            familyName: en ? 'Mahdy' : 'مهدي',
+            nationality: { '@type': 'Country', name: 'Egypt' },
+            hasOccupation: { '@type': 'Occupation', name: en ? 'Graphic Designer' : 'جرافيك ديزاينر (مصمم جرافيك)', occupationLocation: { '@type': 'Country', name: 'Egypt' }, skills: skillText.length ? skillText.slice(0, 12).join(', ') : undefined },
+            mainEntityOfPage: { '@id': base + '/#webpage' }
         };
         if (p.email) person.email = 'mailto:' + String(p.email).replace(/^mailto:/, '');
         if (p.location) person.address = { '@type': 'PostalAddress', addressLocality: txt(p.location), addressCountry: 'EG' };
 
         var website = {
             '@type': 'WebSite', '@id': base + '/#website',
-            url: url, name: CFG.siteName, description: desc, inLanguage: CFG.lang || 'ar',
+            url: url, name: CFG.siteName, alternateName: name, description: desc, inLanguage: en ? 'en' : (CFG.lang || 'ar'),
             publisher: { '@id': base + '/#person' }
         };
 
         var page = {
             '@type': 'ProfilePage', '@id': base + '/#webpage',
-            url: url, name: title, description: desc, inLanguage: CFG.lang || 'ar',
+            url: url, name: title, description: desc, inLanguage: en ? 'en' : (CFG.lang || 'ar'),
+            dateModified: d && d.updatedAt ? String(d.updatedAt) : undefined,
             isPartOf: { '@id': base + '/#website' }, about: { '@id': base + '/#person' },
             mainEntity: { '@id': base + '/#person' },
             primaryImageOfPage: img ? { '@id': base + '/#logo' } : undefined
@@ -1459,6 +1467,12 @@ var SiteControls = (function () {
             var t = esc(tx(pr.title));
             html += '<li>' + (ext ? '<a href="' + esc(ext) + '" rel="noopener">' + t + '</a>' : t) + (tx(pr.categoryLabel) ? ' — ' + esc(tx(pr.categoryLabel)) : '') + '</li>';
         });
+        var so = p.socials || {}, links = ['behance', 'linkedin', 'facebook', 'instagram', 'github'].filter(function (k) { return /^https?:\/\//i.test(String(so[k] || '')); });
+        html += '</ul><h2>' + (EN ? 'About' : 'نبذة سريعة') + '</h2><ul>';
+        html += EN
+            ? '<li>Name: Ahmed Mahdy (full name Ahmed Mahmoud Mahdy)</li><li>Profession: graphic designer (social media design, brand identity, posters, ad campaigns)</li><li>Location: Egypt</li><li>Languages: Arabic, English</li>'
+            : '<li>الاسم: أحمد مهدي (الاسم الكامل أحمد محمود مهدي)</li><li>المهنة: جرافيك ديزاينر (مصمم جرافيك): تصميم سوشيال ميديا، هوية بصرية، بوسترات، حملات إعلانية</li><li>المكان: مصر</li><li>اللغات: العربية والإنجليزية</li>';
+        links.forEach(function (k) { html += '<li><a href="' + esc(so[k]) + '" rel="me noopener">' + k.charAt(0).toUpperCase() + k.slice(1) + '</a></li>'; });
         return html + '</ul></section></noscript>';
     }
 
