@@ -743,11 +743,38 @@ var Publisher = (function () {
         closeBtn.addEventListener('click', closePanel);
         overlay.addEventListener('click', function (e) { if (e.target === overlay) closePanel(); });
 
+        /* دخول حقيقي: التوكن لازم يتحقق منه GitHub ويملك صلاحية النشر على الريبو */
+        var loginFails = 0, lockedUntil = 0;
+        function verifyToken(token) {
+            return fetch('https://api.github.com/repos/' + REPO, {
+                headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+            }).then(function (r) {
+                if (!r.ok) return false;
+                return r.json().then(function (j) { return !!(j && j.permissions && j.permissions.push); });
+            }).catch(function () { return false; });
+        }
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             errorEl.classList.remove('show');
-            setAuthed(true);
-            showDashboard();
+            var input = document.getElementById('adminTokenLogin');
+            var token = input ? (input.value || '').trim() : '';
+            if (Date.now() < lockedUntil) { errorEl.textContent = 'محاولات كثيرة. انتظر نصف دقيقة وجرّب تاني.'; errorEl.classList.add('show'); return; }
+            if (!token) { errorEl.classList.add('show'); return; }
+            verifyToken(token).then(function (ok) {
+                if (!ok) {
+                    loginFails += 1;
+                    if (loginFails >= 3) { lockedUntil = Date.now() + 30000; loginFails = 0; }
+                    errorEl.textContent = 'التوكن غير صحيح أو لا يملك صلاحية النشر على هذا الموقع';
+                    errorEl.classList.add('show');
+                    return;
+                }
+                loginFails = 0;
+                Publisher.setToken(token);
+                if (input) input.value = '';
+                if (tokenInput) tokenInput.value = token;
+                setAuthed(true);
+                showDashboard();
+            });
         });
 
         if (logoutBtn) logoutBtn.addEventListener('click', function () {
