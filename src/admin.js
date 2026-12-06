@@ -749,22 +749,27 @@ var Publisher = (function () {
             return fetch('https://api.github.com/repos/' + REPO, {
                 headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
             }).then(function (r) {
-                if (!r.ok) return false;
-                return r.json().then(function (j) { return !!(j && j.permissions && j.permissions.push); });
-            }).catch(function () { return false; });
+                if (r.status === 401) return { ok: false, msg: 'GitHub رفض التوكن (غير صحيح أو منتهي). تأكد إنك نسخته كاملًا.' };
+                if (r.status === 403 || r.status === 404) return { ok: false, msg: 'التوكن مش واصل للريبو ahmedmehdy862-cyber.github.io. اختر الريبو ده في Repository access.' };
+                if (!r.ok) return { ok: false, msg: 'تعذر التحقق الآن (رد GitHub ' + r.status + '). جرّب بعد قليل.' };
+                return r.json().then(function (j) {
+                    if (j && j.permissions && j.permissions.push === true) return { ok: true };
+                    return { ok: false, msg: 'التوكن يقرأ الريبو بس مش يكتب. اجعل Contents = Read and write.' };
+                });
+            }).catch(function () { return { ok: false, msg: 'تعذر الاتصال بـ GitHub. تأكد من الإنترنت وجرّب تاني.' }; });
         }
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             errorEl.classList.remove('show');
             var input = document.getElementById('adminTokenLogin');
-            var token = input ? (input.value || '').trim() : '';
+            var token = input ? (input.value || '').replace(/[^\x21-\x7E]/g, '') : '';
             if (Date.now() < lockedUntil) { errorEl.textContent = 'محاولات كثيرة. انتظر نصف دقيقة وجرّب تاني.'; errorEl.classList.add('show'); return; }
             if (!token) { errorEl.classList.add('show'); return; }
-            verifyToken(token).then(function (ok) {
-                if (!ok) {
+            verifyToken(token).then(function (res) {
+                if (!res.ok) {
                     loginFails += 1;
                     if (loginFails >= 3) { lockedUntil = Date.now() + 30000; loginFails = 0; }
-                    errorEl.textContent = 'التوكن غير صحيح أو لا يملك صلاحية النشر على هذا الموقع';
+                    errorEl.textContent = res.msg;
                     errorEl.classList.add('show');
                     return;
                 }
