@@ -62,7 +62,7 @@
     <!-- defer: يُفرّغ الرسم من الانتظار، ويتناول السكربتات بنفس ترتيبها بعد اكتمال الـDOM -->
     <script src="config.js?v=24" defer></script>
     <script src="data.js?v=26" defer></script>
-    <script src="dist/core.b8bd823e18.js" defer></script>
+    <script src="dist/core.5485ac9537.js" defer></script>
     <!-- Prefetch المحتوى المنشور + صورة الهيرو فوق الطية -->
 <link rel="preload" href="assets/Asset-1-1.png" as="image" fetchpriority="high">
     <link rel="preload" href="assets/Asset-1.png" as="image">
@@ -339,10 +339,11 @@
             <div id="adminLoginSection">
                 <p class="admin-login-hint">سجّل الدخول للوصول للوحة التحكم</p>
                 <form class="admin-form" id="adminForm">
-                    <p class="admin-hint">الحماية الحقيقية هي توكن GitHub: من غيره مفيش نشر.</p>
-                    <button type="submit" class="admin-submit-btn">تسجيل الدخول</button>
+                    <p class="admin-hint">الدخول بتوكن GitHub الخاص بك فقط. لا توجد كلمة سر في الموقع. التوكن يتحقق منه GitHub ويُحفظ لهذه الجلسة فقط.</p>
+                    <input type="password" id="adminTokenLogin" class="admin-input" placeholder="توكن GitHub" autocomplete="off" spellcheck="false" dir="ltr" required>
+                    <button type="submit" class="admin-submit-btn" id="adminLoginBtn">تسجيل الدخول</button>
                 </form>
-                <p class="admin-error" id="adminError">اسم المستخدم أو كلمة السر غير صحيحة</p>
+                <p class="admin-error" id="adminError">التوكن غير صحيح أو لا يملك صلاحية النشر على هذا الموقع</p>
             </div>
 
             <!-- Dashboard -->
