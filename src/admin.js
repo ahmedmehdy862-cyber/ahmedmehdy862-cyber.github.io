@@ -745,8 +745,9 @@ var Publisher = (function () {
 
         /* دخول حقيقي: التوكن لازم يتحقق منه GitHub ويملك صلاحية النشر على الريبو */
         var loginFails = 0, lockedUntil = 0;
+        var LOGIN_REPO = 'ahmedmehdy862-cyber/ahmedmehdy862-cyber.github.io';
         function verifyToken(token) {
-            return fetch('https://api.github.com/repos/' + REPO, {
+            return fetch('https://api.github.com/repos/' + LOGIN_REPO, {
                 headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
             }).then(function (r) {
                 if (r.status === 401) return { ok: false, msg: 'GitHub رفض التوكن (غير صحيح أو منتهي). تأكد إنك نسخته كاملًا.' };
