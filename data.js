@@ -1166,7 +1166,7 @@ const SITE_DATA = {
   "seo": {
     "title": "أحمد مهدي | جرافيك ديزاينر ومصمم سوشيال ميديا في مصر",
     "description": "أحمد مهدي (أحمد محمود مهدي)، جرافيك ديزاينر ومصمم جرافيك في مصر: هوية بصرية وتصميم سوشيال ميديا وبوسترات وحملات إعلانية لجمعيات وعلامات تجارية. شاهد الأعمال.",
-    "keywords": "أحمد مهدي, أحمد مهدي جرافيك ديزاينر, أحمد محمود مهدي, جرافيك ديزاينر, مصمم جرافيك مصر, مصمم سوشيال ميديا, تصميم سوشيال ميديا, هوية بصرية, تصميم شعارات, تصميم بوسترات, تصميم حملات إعلانية, مصمم جرافيك المنوفية, Graphic Designer Egypt, Social Media Designer, Brand Identity, Campaign Visuals, A.Mahdy, Ahmed Mahdy | اختبار مؤقت",
+    "keywords": "أحمد مهدي, أحمد مهدي جرافيك ديزاينر, أحمد محمود مهدي, جرافيك ديزاينر, مصمم جرافيك مصر, مصمم سوشيال ميديا, تصميم سوشيال ميديا, هوية بصرية, تصميم شعارات, تصميم بوسترات, تصميم حملات إعلانية, مصمم جرافيك المنوفية, Graphic Designer Egypt, Social Media Designer, Brand Identity, Campaign Visuals, A.Mahdy, Ahmed Mahdy",
     "ogImage": "",
     "titleEn": "Ahmed Mahdy | Graphic Designer in Egypt: Social Media & Brand Identity",
     "descriptionEn": "Ahmed Mahdy (Ahmed Mahmoud Mahdy) is a graphic designer in Egypt: brand identity, social media design, posters and ad campaigns for NGOs and brands, incl. Menoufia. See the work.",
@@ -1182,7 +1182,11 @@ const SITE_DATA = {
   },
   "contactNote": {
     "ar": "الأسعار والاتفاق يُحدّدان حسب نطاق المشروع بعد مناقشة مباشرة، والأسعار أعلاه مرجع مبدئي لبدء التواصل.",
-    "en": "Pricing and scope are agreed after a direct discussion; the prices above are a starting reference to get in touch."
+    "en": "Pricing and scope are agreed after a direct discussion; the prices above are a starting reference to get in touch.",
+    "contactNote": {
+      "ar": "الأسعار والاتفاق يُحدّدان حسب نطاق المشروع بعد مناقشة مباشرة، والأسعار أعلاه مرجع مبدئي لبدء التواصل. (اختبار مؤقت)",
+      "en": "Pricing and scope are agreed after a direct discussion; the prices above are a starting reference to get in touch."
+    }
   },
   "theme": "mix",
   "layout": {
