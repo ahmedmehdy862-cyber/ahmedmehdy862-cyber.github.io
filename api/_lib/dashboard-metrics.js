@@ -22,12 +22,12 @@ async function safeCache(key, ttl, get) {
 }
 async function traffic() {
   const token=process.env.VERCEL_ANALYTICS_TOKEN;
-  const projectId=process.env.VERCEL_ANALYTICS_PROJECT_ID;
-  const teamId=process.env.VERCEL_ANALYTICS_TEAM_ID;
+  const projectId=process.env.VERCEL_ANALYTICS_PROJECT_ID || 'prj_44oi0FW1FA9BUawG4ZWrOinvKfV7';
+  const teamId=process.env.VERCEL_ANALYTICS_TEAM_ID || 'team_hp56lCU2rNic3nZSTybxbHQf';
   if (!token || !projectId) return {connected:false,reason:'missing'};
   return safeCache('dashboard:vercel:v1',300,async()=>{
     const now = Date.now();
-    const params = {projectId,since:iso(now-29*DAY),until:new Date(now).toISOString()};
+    const params = {projectId,since:iso(now-29*DAY),until:iso(now+DAY)};
     if (teamId) params.teamId = teamId;
     const fetchReport = (kind,extra={}) => json('https://api.vercel.com/v1/query/web-analytics/visits/'+kind+'?'+new URLSearchParams({...params,...extra}),{headers:{Authorization:'Bearer '+token}});
     const [totals,paths] = await Promise.all([fetchReport('count'),fetchReport('aggregate',{by:'requestPath',limit:'5'})]);
@@ -50,7 +50,7 @@ async function accessToken(credentials) {
 }
 async function search() {
   const raw=process.env.GSC_SERVICE_ACCOUNT_JSON;
-  const site=process.env.GSC_SITE_URL;
+  const site=process.env.GSC_SITE_URL || 'https://ahmedmahdyportofolio.vercel.app/';
   if (!raw || !site) return {connected:false,reason:'missing'};
   return safeCache('dashboard:gsc:v1',3600,async()=>{
     const token = await accessToken(JSON.parse(raw));
