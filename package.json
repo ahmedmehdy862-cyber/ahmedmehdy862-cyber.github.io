@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-admin-preview",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/functions": "4.0.0",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

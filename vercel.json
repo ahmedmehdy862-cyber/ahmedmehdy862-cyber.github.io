@@ -64,6 +64,19 @@
           "value": "public, max-age=60, stale-while-revalidate=600"
         }
       ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -78,6 +91,15 @@
     {
       "source": "/en/:f(data\\.json|data\\.js|config\\.js)",
       "destination": "/:f"
+    },
+    {
+      "source": "/api/_lib/(.*)",
+      "destination": "/404"
     }
-  ]
+  ],
+  "functions": {
+    "api/private-panel.js": {
+      "includeFiles": "ui/private/**"
+    }
+  }
 }

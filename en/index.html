@@ -58,11 +58,11 @@
     <!-- خطوط مستضافة محليًا (Noto Kufi Arabic + Almarai) -->
     <link rel="preload" href="assets/fonts/noto-kufi-arabic-arabic-400-900.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/almarai-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="dist/styles.53d1c2fb83.css">
+    <link rel="stylesheet" href="dist/styles.9bceebbc19.css">
     <!-- defer: يُفرّغ الرسم من الانتظار، ويتناول السكربتات بنفس ترتيبها بعد اكتمال الـDOM -->
     <script src="config.js?v=24" defer></script>
     <script src="data.js?v=26" defer></script>
-    <script src="dist/core.956dac15f5.js" defer></script>
+    <script src="dist/core.6c629e1988.js" defer></script>
     <!-- Prefetch المحتوى المنشور + صورة الهيرو فوق الطية -->
 <link rel="preload" href="assets/Asset-1-1.png" as="image" fetchpriority="high">
     <link rel="preload" href="assets/Asset-1.png" as="image">
@@ -92,7 +92,6 @@
 
     <!-- Navigation -->
     <a class="skip-link" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
-    <p class="admin-tap-hint" id="adminTapHint" aria-hidden="true">لمسة أخري تفتح لوحة التحكم</p>
 
     <header class="site-header">
     <nav class="nav" id="mainNav" aria-label="Main navigation" data-ar-label="التنقل الرئيسي">
@@ -272,21 +271,34 @@
         <div class="container">
             <div class="section-header reveal section-header--start">
                 <span class="section-number">05</span>
-                <h2 class="section-title" id="commentsTitle" data-en="Comments" data-ar="تعليقات الزوار">Comments</h2>
-                <p class="section-desc" id="commentsDesc" data-en="Share your thought or leave a kind word" data-ar="شاركنا رأيك أو اكتب كلمة حلوة">Share your thought or leave a kind word</p>
+                <h2 class="section-title" id="commentsTitle" data-en="Testimonials" data-ar="آراء الناس">Testimonials</h2>
+                <p class="section-desc" id="commentsDesc" data-en="Feedback from clients, collaborators, and people who follow my work." data-ar="آراء العملاء واللي اشتغلت معاهم والناس اللي بتتابع شغلي.">Feedback from clients, collaborators, and people who follow my work.</p>
             </div>
             <div class="comments-form-wrapper">
-                <form class="comments-form" id="commentForm">
+                <form class="comments-form" id="commentForm" method="post" action="/api/comments">
                     <div class="comments-form-row">
                         <label class="sr-only" for="commentName" data-en="Your name" data-ar="اسمك">Your name</label>
-                        <input type="text" id="commentName" class="admin-input" name="name" placeholder="Your name" data-ph-en="Your name" data-ph-ar="اسمك" autocomplete="name" required>
+                        <input type="text" id="commentName" maxlength="80" class="admin-input" name="name" placeholder="Your name" data-ph-en="Your name" data-ph-ar="اسمك" autocomplete="name" required>
                     </div>
+                    <div class="testimonial-fields">
+                        <label><span data-en="Your role" data-ar="مجالك أو وظيفتك">Your role</span><input class="admin-input" id="commentRole" maxlength="80" data-ph-en="e.g. Brand owner" data-ph-ar="مثلاً: صاحب علامة تجارية" required></label>
+                        <label><span data-en="How do we know each other?" data-ar="تعرف أحمد منين؟">How do we know each other?</span><select class="admin-input" id="commentRelation" required>
+                            <option value="" disabled selected data-en="Choose one" data-ar="اختار واحدة">Choose one</option>
+                            <option value="client" data-en="Client" data-ar="عميل">Client</option>
+                            <option value="collaborator" data-en="Worked together" data-ar="اشتغلنا سوا">Worked together</option>
+                            <option value="friend" data-en="Friend" data-ar="صديق">Friend</option>
+                            <option value="supporter" data-en="Supporter" data-ar="متابع وداعم">Supporter</option>
+                        </select></label>
+                    </div>
+                    <label class="testimonial-photo"><span data-en="Photo (optional, visible to everyone)" data-ar="صورة (اختيارية وبتظهر للكل)">Photo (optional, visible to everyone)</span><input type="file" id="commentPhoto" accept="image/jpeg,image/png,image/webp"><img id="commentPhotoPreview" width="48" height="48" alt="" hidden></label>
                     <label class="sr-only" for="commentText" data-en="Your comment" data-ar="تعليقك">Your comment</label>
-                    <textarea id="commentText" class="admin-input" name="comment" rows="3" placeholder="Write your comment here..." data-ph-en="Write your comment here..." data-ph-ar="اكتب تعليقك هنا..." required></textarea>
-                    <button type="submit" class="btn btn-primary" data-en="Post comment" data-ar="أرسل التعليق">Post comment</button>
+                    <textarea id="commentText" maxlength="1000" class="admin-input" name="comment" rows="3" placeholder="Write your comment here..." data-ph-en="Write your comment here..." data-ph-ar="اكتب تعليقك هنا..." required></textarea>
+                    <button type="submit" class="btn btn-primary" data-en="Post feedback" data-ar="انشر رأيك">Post feedback</button>
                 </form>
             </div>
+            <p id="commentStatus" role="status" aria-live="polite"></p>
             <div class="comments-list" id="commentsList"></div>
+            <button type="button" class="btn" id="commentsMore" data-en="More comments" data-ar="تعليقات أكتر" hidden>More comments</button>
         </div>
     </section>
 
@@ -316,482 +328,6 @@
                     <a class="btn btn-primary lb-link hidden" id="lbLink" target="_blank" rel="noopener" data-en="View project ↗" data-ar="زيارة المشروع ↗">View project ↗</a>
             </figcaption>
         </figure>
-    </div>
-
-    <!-- ============================================
-         Admin Panel (لوحة تحكم صاحب الحساب)
-         ============================================ -->
-    <div class="admin-overlay hidden" id="adminOverlay">
-        <div class="admin-panel">
-            <div class="admin-header">
-                <h2>لوحة التحكم</h2>
-                <div class="admin-header-actions">
-                    <div class="admin-lang" id="adminLangSwitch" role="group" aria-label="لغة المحتوى">
-                        <span class="admin-lang-label">المحتوى</span>
-                        <button type="button" class="lang-btn" data-lang="en">English</button>
-                        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
-                    </div>
-                    <button class="admin-close" id="adminClose">✕</button>
-                </div>
-            </div>
-
-            <!-- Login -->
-            <div id="adminLoginSection">
-                <p class="admin-login-hint">سجّل الدخول للوصول للوحة التحكم</p>
-                <form class="admin-form" id="adminForm">
-                    <p class="admin-hint">الدخول بتوكن GitHub الخاص بك فقط. لا توجد كلمة سر في الموقع. التوكن يتحقق منه GitHub ويُحفظ لهذه الجلسة فقط.</p>
-                    <input type="password" id="adminTokenLogin" class="admin-input" placeholder="توكن GitHub" autocomplete="off" spellcheck="false" dir="ltr" required>
-                    <button type="submit" class="admin-submit-btn" id="adminLoginBtn">تسجيل الدخول</button>
-                </form>
-                <p class="admin-error" id="adminError">التوكن غير صحيح أو لا يملك صلاحية النشر على هذا الموقع</p>
-            </div>
-
-            <!-- Dashboard -->
-            <div class="admin-dashboard hidden" id="adminDashboard">
-                <!-- Sidebar (تنقل الموقع) -->
-                <aside class="admin-sidebar" id="adminSidebar">
-                    <div class="admin-sidebar-head">
-                        <span class="admin-sidebar-title">التصفح</span>
-                        <span class="admin-sidebar-sub" id="adminSidebarSub">اختار القسم اللي عايز تعدّله</span>
-                    </div>
-                    <nav class="admin-side-nav">
-                        <span class="admin-nav-group">المحتوى</span>
-                        <button class="admin-tab active" data-tab="profile"><span class="admin-ico">👤</span> الملف الشخصي</button>
-                        <button class="admin-tab" data-tab="stats"><span class="admin-ico">🔢</span> الأرقام</button>
-                        <button class="admin-tab" data-tab="skills"><span class="admin-ico">🎨</span> المهارات</button>
-                        <button class="admin-tab" data-tab="projects"><span class="admin-ico">🖼</span> المشاريع</button>
-                        <button class="admin-tab" data-tab="services"><span class="admin-ico">💼</span> الخدمات</button>
-                        <button class="admin-tab" data-tab="sections"><span class="admin-ico">📑</span> الأقسام</button>
-                        <span class="admin-nav-group">الشكل</span>
-                        <button class="admin-tab" data-tab="appearance"><span class="admin-ico">🎭</span> المظهر والثيمات</button>
-                        <button class="admin-tab" data-tab="features"><span class="admin-ico">⚙️</span> مزايا الموقع</button>
-                        <button class="admin-tab" data-tab="content"><span class="admin-ico">✏️</span> نصوص الموقع</button>
-                        <button class="admin-tab" data-tab="seo"><span class="admin-ico">🔍</span> SEO ومشاركة</button>
-                        <span class="admin-nav-group">الجمهور</span>
-                        <button class="admin-tab" data-tab="comments"><span class="admin-ico">💬</span> التعليقات</button>
-                    </nav>
-                    <button class="admin-logout-btn" id="adminLogout">تسجيل الخروج</button>
-                </aside>
-
-                <!-- Main content -->
-                <div class="admin-main">
-                    <div class="admin-stats" id="adminStats"></div>
-                    <div class="admin-quick">
-                        <button class="admin-save-btn" id="quickPublish">انشر الآن</button>
-                        <button class="admin-save-btn admin-save-btn--secondary" id="quickExport">نسخة احتياطية</button>
-                        <button class="admin-save-btn admin-save-btn--secondary" id="quickImport">استيراد ملف</button>
-                        <input type="file" id="importDataInput" accept="application/json,.json" hidden>
-                        <span class="admin-publish-badge" id="adminPublishBadge">جاهز للنشر</span>
-                    </div>
-
-                <!-- Tab: الملف الشخصي -->
-                <div class="admin-tab-panel active" data-panel="profile">
-                    <div class="admin-field">
-                        <label>الاسم الكامل</label>
-                        <input type="text" id="editName" class="admin-input" placeholder="مثال: أحمد مهدي">
-                    </div>
-                    <div class="admin-field">
-                        <label>المسمى الوظيفي</label>
-                        <input type="text" id="editRole" class="admin-input" placeholder="مثال: جرافيك ديزاينر">
-                    </div>
-                    <div class="admin-field">
-                        <label>الوصف المختصر</label>
-                        <textarea id="editTagline" class="admin-input" rows="2" placeholder="جملة قصيرة تلخص شغفك"></textarea>
-                    </div>
-                    <div class="admin-field">
-                        <label>النبذة التعريفية</label>
-                        <textarea id="editBio" class="admin-input" rows="4" placeholder="وصف تفصيلي عن خبراتك وماقدمه"></textarea>
-                    </div>
-                    <div class="admin-field-row">
-                        <div class="admin-field">
-                            <label>الموقع</label>
-                            <input type="text" id="editLocation" class="admin-input" placeholder="مثال: مصر">
-                        </div>
-                        <div class="admin-field">
-                            <label>البريد الإلكتروني</label>
-                            <input type="email" id="editEmail" class="admin-input" dir="ltr" placeholder="email@example.com">
-                        </div>
-                    </div>
-                    <div class="admin-field">
-                        <label>GitHub</label>
-                        <input type="url" id="editGithub" class="admin-input" dir="ltr" placeholder="https://github.com/username">
-                    </div>
-                    <div class="admin-field">
-                        <label>Behance</label>
-                        <input type="url" id="editBehance" class="admin-input" dir="ltr" placeholder="https://www.behance.net/username">
-                    </div>
-                    <div class="admin-field">
-                        <label>Instagram</label>
-                        <input type="url" id="editInstagram" class="admin-input" dir="ltr" placeholder="https://instagram.com/username">
-                    </div>
-                    <div class="admin-field">
-                        <label>LinkedIn</label>
-                        <input type="url" id="editLinkedin" class="admin-input" dir="ltr" placeholder="https://linkedin.com/in/username">
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>فيسبوك وواتساب</h3>
-                        <div class="admin-field-row">
-                            <div class="admin-field">
-                                <label>فيسبوك</label>
-                                <input type="url" id="editFacebook" class="admin-input" dir="ltr" placeholder="https://facebook.com/username">
-                            </div>
-                            <div class="admin-field">
-                                <label>واتساب</label>
-                                <input type="text" id="editWhatsapp" class="admin-input" dir="ltr" placeholder="https://wa.me/201xxxxxxxxx">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>روابط تانية للزوار</h3>
-                        <p class="admin-hint">اكتب اسم المنصة ورابطها — بتظهر في الموقع تلقائيًا، واللي فاضي بيتشال</p>
-                        <div class="admin-social-list" id="adminSocialList"></div>
-                    </div>
-                    <button class="admin-save-btn" id="saveProfile">حفظ الملف الشخصي</button>
-                </div>
-
-                <!-- Tab: الأرقام -->
-                <div class="admin-tab-panel" data-panel="stats">
-                    <p class="admin-hint">الأرقام والإحصائيات المعروضة في الواجهة الرئيسية</p>
-                    <div class="admin-dynamic-list" id="statsList"></div>
-                    <button class="admin-add-btn" id="addStat">+ إضافة رقم</button>
-                    <button class="admin-save-btn" id="saveStats">حفظ التغييرات</button>
-                </div>
-
-                <!-- Tab: المهارات -->
-                <div class="admin-tab-panel" data-panel="skills">
-                    <p class="admin-hint">المهارات المعروضة في قسم "عني"</p>
-                    <div class="admin-dynamic-list" id="skillsList"></div>
-                    <button class="admin-add-btn" id="addSkill">+ إضافة مهارة</button>
-                    <button class="admin-save-btn" id="saveSkills">حفظ التغييرات</button>
-                </div>
-
-                <!-- Tab: المشاريع -->
-                <div class="admin-tab-panel" data-panel="projects">
-                    <p class="admin-hint">المشاريع المعروضة في معرض الأعمال</p>
-                    <div class="admin-dynamic-list" id="projectsList"></div>
-                    <button class="admin-add-btn" id="addProject">+ إضافة مشروع</button>
-                    <button class="admin-save-btn" id="saveProjects">حفظ التغييرات</button>
-                </div>
-
-                <!-- Tab: الخدمات -->
-                <div class="admin-tab-panel" data-panel="services">
-                    <p class="admin-hint">الخدمات والباقات المعروضة</p>
-                    <div class="admin-dynamic-list" id="servicesList"></div>
-                    <button class="admin-add-btn" id="addService">+ إضافة خدمة</button>
-                    <button class="admin-save-btn" id="saveServices">حفظ التغييرات</button>
-                </div>
-
-                <!-- Tab: المظهر -->
-                <div class="admin-tab-panel" data-panel="appearance">
-                    <div class="admin-section-block">
-                        <h3>الثيم (11 ثيمات)</h3>
-                        <p class="admin-hint">اختار الثيم اللي يعجبك — بيتحفظ تلقائي</p>
-                        <div class="admin-themes-grid" id="adminThemes">
-                            <button class="admin-theme-btn" data-theme="mix"><span class="admin-theme-color" style="background:linear-gradient(135deg,#a3e635,#2dd4bf)"></span><span>ميكس</span></button>
-                            <button class="admin-theme-btn" data-theme="neon"><span class="admin-theme-color" style="background:#8b5cf6"></span><span>نيون</span></button>
-                            <button class="admin-theme-btn" data-theme="light"><span class="admin-theme-color" style="background:#f59e0b"></span><span>مشمس</span></button>
-                            <button class="admin-theme-btn" data-theme="forest"><span class="admin-theme-color" style="background:#10b981"></span><span>غابة</span></button>
-                            <button class="admin-theme-btn" data-theme="royal"><span class="admin-theme-color" style="background:#d4af37"></span><span>ملكي</span></button>
-                            <button class="admin-theme-btn" data-theme="ocean"><span class="admin-theme-color" style="background:#0ea5e9"></span><span>محيطي</span></button>
-                            <button class="admin-theme-btn" data-theme="sunset"><span class="admin-theme-color" style="background:#f43f5e"></span><span>غروب</span></button>
-                            <button class="admin-theme-btn" data-theme="midnight"><span class="admin-theme-color" style="background:#6366f1"></span><span>منتصف الليل</span></button>
-                            <button class="admin-theme-btn" data-theme="rose"><span class="admin-theme-color" style="background:#ec4899"></span><span>وردي</span></button>
-                            <button class="admin-theme-btn" data-theme="mint"><span class="admin-theme-color" style="background:#14b8a6"></span><span>نعناع</span></button>
-                            <button class="admin-theme-btn" data-theme="lavender"><span class="admin-theme-color" style="background:#a855f7"></span><span>لافندر</span></button>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>لون Accent مخصص</h3>
-                        <p class="admin-hint">اختار لون مخصصك — بيغيّر لون كل العناصر المميزة</p>
-                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-                            <input type="color" id="customAccent" value="#8b5cf6" style="width:50px;height:40px;border:none;cursor:pointer;border-radius:8px;">
-                            <button class="admin-save-btn" id="applyAccent" style="margin:0;">تطبيق اللون</button>
-                            <button class="admin-save-btn admin-save-btn--secondary" id="resetAccent" style="margin:0;">إرجاع الثيم الأصلي</button>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>الخط</h3>
-                        <p class="admin-hint">اختار الخط اللي يعجبك</p>
-                        <div class="admin-layout-choices" data-layout-key="font">
-                            <button class="admin-layout-btn active" data-value="cairo">Cairo</button>
-                            <button class="admin-layout-btn" data-value="noto">Noto Kufi</button>
-                            <button class="admin-layout-btn" data-value="tajawal">Tajawal</button>
-                            <button class="admin-layout-btn" data-value="almarai">Almarai</button>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>نمط الخلفية</h3>
-                        <p class="admin-hint">اختار نمط يظهر خلف الأقسام</p>
-                        <div class="admin-layout-choices" data-layout-key="bgPattern">
-                            <button class="admin-layout-btn active" data-value="none">بدون</button>
-                            <button class="admin-layout-btn" data-value="dots">نقاط</button>
-                            <button class="admin-layout-btn" data-value="lines">خطوط</button>
-                            <button class="admin-layout-btn" data-value="grid">شبكة</button>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>شكل الموقع</h3>
-                        <p class="admin-hint">غيّر شكل وأسلوب الموقع من هنا</p>
-                        <div class="admin-layout-group">
-                            <label>الهيرو</label>
-                            <div class="admin-layout-choices" data-layout-key="heroStyle">
-                                <button class="admin-layout-btn active" data-value="split">مقسوم</button>
-                                <button class="admin-layout-btn" data-value="center">وسط</button>
-                                <button class="admin-layout-btn" data-value="minimal">بسيط بدون صورة</button>
-                            </div>
-                        </div>
-                        <div class="admin-layout-group">
-                            <label>فجوة الأقسام</label>
-                            <div class="admin-layout-choices" data-layout-key="sectionGap">
-                                <button class="admin-layout-btn" data-value="sm">صغيرة</button>
-                                <button class="admin-layout-btn active" data-value="md">متوسطة</button>
-                                <button class="admin-layout-btn" data-value="lg">كبيرة</button>
-                            </div>
-                        </div>
-                        <div class="admin-layout-group">
-                            <label>التأثيرات والحركة</label>
-                            <div class="admin-layout-choices" data-layout-key="animations">
-                                <button class="admin-layout-btn" data-value="none">بدون</button>
-                                <button class="admin-layout-btn active" data-value="subtle">خفيفة</button>
-                                <button class="admin-layout-btn" data-value="strong">قوية</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>الصورة الشخصية</h3>
-                        <div class="admin-logo-area">
-                            <div class="admin-logo-preview" id="adminLogoPreview"><span>A.M</span></div>
-                            <label class="admin-upload-btn" for="logoUpload">رفع صورتي</label>
-                            <input type="file" accept="image/*" id="logoUpload" hidden>
-                            <div class="admin-upload-progress hidden" id="logoProgress">
-                                <div class="admin-progress-bar"><div class="admin-progress-fill" id="logoProgressFill"></div></div>
-                                <span class="admin-progress-text" id="logoProgressText">جاري الرفع...</span>
-                            </div>
-                            <p class="admin-hint">ارفع صورة شخصية — أي حجم (بتدعم IndexedDB)</p>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>النشر التلقائي على الموقع</h3>
-                        <p class="admin-hint">اربط GitHub Token مرة واحدة — وبعدها أي تعديل تحفظه في اللوحة يتنشر للجمهور تلقائيًا خلال دقيقة.</p>
-
-                        <div class="admin-warn-box">
-                            <span class="admin-warn-ico">🔒</span>
-                            <div>
-                                <strong>التوكن سرّي — ما بيتحطش في أي ملف بيننشر على المستودع.</strong>
-                                بيتحفظ لجلسة التبويب دي بس (مفيش نسخ احتياطية)، وهتلصقه من جديد كل مرة.
-                                لو تسرب يومًا: اسحب الصلاحية من <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">GitHub Tokens</a>.
-                            </div>
-                        </div>
-
-                        <div class="admin-field">
-                            <label>GitHub Personal Access Token</label>
-                            <input type="password" id="ghTokenInput" class="admin-input" dir="ltr" placeholder="ghp_..." autocomplete="off">
-                            <div class="admin-token-row">
-                                <span class="admin-token-state" id="tokenState">لم يُحفظ بعد</span>
-                                <button type="button" class="admin-link" id="toggleTokenShow">إظهار</button>
-                            </div>
-                        </div>
-                        <div class="admin-field">
-                            <label class="admin-check-label">
-                                <input type="checkbox" id="autoPublishChk">
-                                نشر تلقائي بعد كل تعديل
-                            </label>
-                        </div>
-                        <div class="admin-token-actions">
-                            <button class="admin-save-btn" id="saveGhToken">حفظ التوكن</button>
-                            <button class="admin-save-btn admin-save-btn--secondary" id="publishNowBtn">انشر الآن</button>
-                        </div>
-                        <div class="admin-token-actions">
-                            <button type="button" class="admin-save-btn admin-save-btn--secondary" id="forgetToken">نسيان التوكن</button>
-                        </div>
-                        <div class="admin-token-actions">
-                            <button type="button" class="admin-save-btn admin-save-btn--secondary" id="pullRemote">تحديث من النسخة المنشورة</button>
-                        </div>
-                        <p class="admin-hint">استخدم «تحديث من النسخة المنشورة» لو حسيت إن اللوحة بتعمل عرض بمحتوى قديم — بيجيب أحدث نسخة من الموقع ويجعل أي تعديل جديد يبني عليها.</p>
-                        <p class="admin-hint" id="publishStatus"></p>
-                        <p class="admin-hint" id="tokenVaultStatus"></p>
-                        <p class="admin-hint">لإنشاء التوكن: GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained token ← اختر المستودع ده ومنحه صلاحية <strong>Contents: Read and write</strong>.</p>
-                        </div>
-                    <div class="admin-section-block">
-                        <h3>تصدير البيانات (طريقة يدوية)</h3>
-                        <p class="admin-hint">بديل لو النشر التلقائي متوقف — حمّل ملف data.js المحدّث وارفعه على GitHub يدويًا</p>
-                        <button class="admin-save-btn" id="downloadDataJS">تحميل data.js</button>
-                        <button class="admin-save-btn admin-save-btn--secondary" id="resetAllData">إعادة تعيين البيانات</button>
-                    </div>
-                </div>
-
-                <!-- Tab: مزايا الموقع -->
-                <div class="admin-tab-panel" data-panel="features">
-                    <p class="admin-hint">تحكم في أجزاء الموقع — أي ميزة تقدر تقفلها أو تفتحها لكل الزوار</p>
-                    <div class="admin-section-block">
-                        <h3>مزايا العرض</h3>
-                        <label class="admin-check-label"><input type="checkbox" data-feature="lightbox"> لايت بوكس المشاريع (كليك على الكارت يفتحه)</label>
-                        <label class="admin-check-label"><input type="checkbox" data-feature="ticker"> شريط المهارات المتحرك (ماركيه)</label>
-                        <label class="admin-check-label"><input type="checkbox" data-feature="cursor"> الكيرسور المخصص</label>
-                        <label class="admin-check-label"><input type="checkbox" data-feature="scrollProgress"> شريط تقدم التمرير</label>
-                        <label class="admin-check-label"><input type="checkbox" data-feature="backToTop"> زر العودة لأعلى</label>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>إظهار/إخفاء وترتيب الأقسام</h3>
-                        <p class="admin-hint">شغّل أو قفل أي قسم، ورتّبه بأسهم ↑ ↓ — الترتيب بيتبعه الصفحة والقائمة الرئيسية مع بعض. القسم المقفول بيختفي من الاتنين.</p>
-                        <div id="sectionOrderList"></div>
-                        <p class="admin-hint">ملحوظة: إخفاء الواجهة (الهيرو) بيختفي معها العنوان الرئيسي للصفحة (H1) — استخدمها بوعي.</p>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>إعادة الضبط</h3>
-                        <p class="admin-hint">رجّع كل المزايا لحالتها الافتراضية (مفعّلة)</p>
-                        <button class="admin-save-btn admin-save-btn--secondary" id="resetFeatures">إعادة ضبط المزايا</button>
-                    </div>
-                    <button class="admin-save-btn" id="saveFeatures">حفظ المزايا</button>
-                </div>
-
-                <!-- Tab: SEO ومشاركة -->
-                <div class="admin-tab-panel" data-panel="seo">
-                    <p class="admin-hint">البيانات اللي بتظهر لما حد يشارك الموقع على واتساب أو سوشيال ميديا أو في جوجل</p>
-                    <div class="admin-section-block">
-                        <h3>العنوان والوصف</h3>
-                        <div class="admin-field">
-                            <label>عنوان الصفحة (Title)</label>
-                            <input type="text" id="seoTitle" class="admin-input" placeholder="A.Mahdy — معرض أعمالي">
-                        </div>
-                        <div class="admin-field">
-                            <label>وصف الصفحة (Description)</label>
-                            <textarea id="seoDescription" class="admin-input" rows="3" placeholder="وصف مختصر يظهر في نتائج البحث والمشاركة"></textarea>
-                        </div>
-                        <div class="admin-field">
-                            <label>الكلمات المفتاحية (Keywords) — افصلها بفاصلة</label>
-                            <input type="text" id="seoKeywords" class="admin-input" placeholder="تصميم, هوية بصرية, سوشيال ميديا">
-                        </div>
-                        <div class="admin-field">
-                            <label>صورة المشاركة (OG Image) — رابط صورة</label>
-                            <input type="text" id="seoOgImage" class="admin-input" dir="ltr" placeholder="https://... أو assets/Asset-1.png">
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>معاينة النتيجة</h3>
-                        <div class="admin-seo-preview" id="seoPreview"></div>
-                    </div>
-                    <button class="admin-save-btn" id="saveSeo">حفظ SEO</button>
-                </div>
-
-                <!-- Tab: الأقسام -->
-                <div class="admin-tab-panel" data-panel="sections">
-                    <p class="admin-hint">أضف أقسامًا جديدة كاملة للموقع — هتظهر في القائمة الرئيسية وفي نهاية الصفحة. كل قسم تقدر تضيف له أجزاء وتسميها بنفسك.</p>
-                    <p class="admin-hint">لإظهار/إخفاء أي قسم أو تغيير ترتيبه في الصفحة: تبويب «مزايا الموقع» ← «إظهار/إخفاء وترتيب الأقسام».</p>
-                    <div id="sectionsList"></div>
-                    <button class="admin-add-btn" id="addSection">+ إضافة قسم جديد</button>
-                    <button class="admin-save-btn" id="saveSections">حفظ الأقسام</button>
-                </div>
-
-                <!-- Tab: المحتوى -->
-                <div class="admin-tab-panel" data-panel="content">
-                    <div class="admin-section-block">
-                        <h3>الواجهة الرئيسية</h3>
-                        <div class="admin-field">
-                            <label>الشارة (العنوان الصغير فوق الاسم)</label>
-                            <input type="text" id="editBadge" class="admin-input" placeholder="معرض أعمالي">
-                        </div>
-                        <div class="admin-field-row">
-                            <div class="admin-field">
-                                <label>زرار أساسي</label>
-                                <input type="text" id="editHeroBtn1" class="admin-input" placeholder="شاهد أعمالي">
-                            </div>
-                            <div class="admin-field">
-                                <label>زرار ثانوي</label>
-                                <input type="text" id="editHeroBtn2" class="admin-input" placeholder="تواصل معي">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>عناوين الأقسام</h3>
-                        <div class="admin-field-row">
-                            <div class="admin-field">
-                                <label>قسم "عني"</label>
-                                <input type="text" id="editAboutTitle" class="admin-input" placeholder="عني">
-                            </div>
-                            <div class="admin-field">
-                                <label>وصف قسم "عني"</label>
-                                <input type="text" id="editAboutDesc" class="admin-input" placeholder="قصة شغفي">
-                            </div>
-                        </div>
-                        <div class="admin-field-row">
-                            <div class="admin-field">
-                                <label>قسم "أعمالي"</label>
-                                <input type="text" id="editProjectsTitle" class="admin-input" placeholder="أعمالي">
-                            </div>
-                            <div class="admin-field">
-                                <label>وصف قسم "أعمالي"</label>
-                                <input type="text" id="editProjectsDesc" class="admin-input" placeholder="مجموعة مختارة">
-                            </div>
-                        </div>
-                        <div class="admin-field-row">
-                            <div class="admin-field">
-                                <label>قسم "الخدمات"</label>
-                                <input type="text" id="editServicesTitle" class="admin-input" placeholder="الخدمات">
-                            </div>
-                            <div class="admin-field">
-                                <label>وصف قسم "الخدمات"</label>
-                                <input type="text" id="editServicesDesc" class="admin-input" placeholder="ما أقدمه">
-                            </div>
-                        </div>
-                        <div class="admin-field-row">
-                            <div class="admin-field">
-                                <label>قسم "تواصل معي"</label>
-                                <input type="text" id="editContactTitle" class="admin-input" placeholder="تواصل معي">
-                            </div>
-                            <div class="admin-field">
-                                <label>وصف قسم "تواصل معي"</label>
-                                <input type="text" id="editContactDesc" class="admin-input" placeholder="جاهز لنبدأ مشروعك؟">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>بطاقات التواصل</h3>
-                        <div class="admin-field-row">
-                            <div class="admin-field">
-                                <label>عنوان البطاقة الأولى</label>
-                                <input type="text" id="editContactCard1" class="admin-input" placeholder="البريد الإلكتروني">
-                            </div>
-                            <div class="admin-field">
-                                <label>عنوان البطاقة الثانية</label>
-                                <input type="text" id="editContactCard2" class="admin-input" placeholder="سوشيال ميديا">
-                            </div>
-                        </div>
-                        <div class="admin-field">
-                            <label>عنوان البطاقة الثالثة</label>
-                            <input type="text" id="editContactCard3" class="admin-input" placeholder="الموقع">
-                        </div>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>نبذة ومنهجية العمل <span class="admin-section-sub">قسم "My Approach"</span></h3>
-                        <div class="admin-field">
-                            <label>الفقرة التعريفية (فوق الخطوات)</label>
-                            <textarea id="editAboutLead" class="admin-input" rows="3" placeholder="ابدأ بفهم هدف المشروع..."></textarea>
-                        </div>
-                        <label class="admin-field-label">خطوات التفكير والتصميم</label>
-                        <div class="admin-dynamic-list" id="aboutStepsList"></div>
-                        <button class="admin-mini-btn" id="addAboutStep">＋ إضافة خطوة</button>
-                    </div>
-                    <div class="admin-section-block">
-                        <h3>الفوتر</h3>
-                        <div class="admin-field">
-                            <label>نص الفوتر</label>
-                            <input type="text" id="editFooterText" class="admin-input" placeholder="صمم بمحبة">
-                        </div>
-                    </div>
-                    <button class="admin-save-btn" id="saveContent">حفظ المحتوى</button>
-                </div>
-
-                <!-- Tab: التعليقات -->
-                <div class="admin-tab-panel" data-panel="comments">
-                    <p class="admin-hint">تعليقات الزوار على الموقع — تقدر تحذف أي تعليق</p>
-                    <div class="admin-dynamic-list" id="adminCommentsList"></div>
-                    <button class="admin-save-btn admin-save-btn--secondary" id="clearAllComments">حذف كل التعليقات</button>
-                </div>
-
-                </div>
-            </div>
-        </div>
     </div>
 
     <button class="back-to-top" id="backToTop" aria-label="Back to top" data-en-label="Back to top" data-ar-label="العودة لأعلى">↑</button>
