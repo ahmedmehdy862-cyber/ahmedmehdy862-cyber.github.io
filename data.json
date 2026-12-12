@@ -1099,6 +1099,35 @@
       },
       "featured": false,
       "status": "hidden"
+    },
+    {
+      "title": {
+        "ar": "مشروع جديد",
+        "en": "New project"
+      },
+      "category": "social",
+      "categoryLabel": {
+        "ar": "سوشيال ميديا",
+        "en": "Social Media"
+      },
+      "description": {
+        "ar": "",
+        "en": ""
+      },
+      "image": "",
+      "tags": [],
+      "year": "2026",
+      "tools": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "",
+      "featured": false,
+      "status": "hidden",
+      "stats": {
+        "views": 0,
+        "likes": 0
+      }
     }
   ],
   "services": [
