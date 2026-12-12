@@ -6,7 +6,7 @@ const { send } = require('../http');
 const { kv } = require('../store');
 const gh = require('../github');
 const dataset = require('../dataset');
-const analyticsLib = require('../analytics');
+const metrics = require('../dashboard-metrics');
 const seoAudit = require('../seo-audit');
 const backup = require('../backup');
 const behance = require('../behance');
@@ -48,13 +48,14 @@ module.exports = async function handler(req, res) {
   try { const d = await dataset.loadEdit(); data = d.data; version = d.head; } catch (e) { dataError = e.message; }
 
   const results = await Promise.all([
-    analyticsLib.load(30),
+    metrics.traffic(),
     audit(),
     backup.listSnapshots().catch(function () { return []; }),
     listSessions(email).catch(function () { return []; }),
     log.list(50).catch(function () { return []; }),
     log.failedSince(startOfToday()).catch(function () { return 0; }),
-    behance.list().catch(function () { return null; })
+    behance.list().catch(function () { return null; }),
+    metrics.search()
   ]);
   const analytics = results[0], auditRes = results[1], snaps = results[2], sessions = results[3];
   const logins = results[4], failedToday = results[5], bh = results[6];
@@ -67,18 +68,12 @@ module.exports = async function handler(req, res) {
   const lockState = await rl.state(email, s.sess.ipShort).catch(function () { return { locked: false, attempts: 0, max: 5 }; });
   const recoveryLeft = await recoveryLeftOf(email).catch(function () { return null; });
 
-  const overviewAnalytics = Object.assign({}, analytics);
-  if (!overviewAnalytics.topProjects || !overviewAnalytics.topProjects.length) {
-    overviewAnalytics.topProjects = dataset.topProjects(data, 4);
-    overviewAnalytics.topProjectsSource = 'data.json';
-  }
-
   return send(res, 200, {
     version: version,
     site: { url: siteUrl, host: host, repo: repoCfg.repo, branch: repoCfg.base, workBranch: repoCfg.work },
     overview: {
       range: '30d',
-      analytics: overviewAnalytics,
+      analytics: analytics,
       search: { connected: false, impressions: null, clicks: null, position: null, queries: [] },
       seo: { score: auditRes ? auditRes.score : null, issues: dataset.issues(data) },
       security: {

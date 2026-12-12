@@ -126,55 +126,24 @@
   function viewOverview() {
     var o = state.data.overview, a = o.analytics, s = o.search, sec = o.security;
     var h = '';
-    if (!a.connected) h += notConnected('مصدر الأرقام (Plausible)');
-
-    h += '<div class="card hot"><div class="sec"><h3>آخر ٣٠ يوم</h3><span class="more">تغيير الفترة</span></div>';
-    h += '<div class="kpis">' +
-      '<div class="kpi"><div class="n">' + num(a.totals.visits) + '</div><div class="l">زيارة</div>' + delta(a.deltas.visits) + '</div>' +
-      '<div class="kpi"><div class="n">' + num(a.totals.visitors) + '</div><div class="l">زائر</div>' + delta(a.deltas.visitors) + '</div>' +
-      '<div class="kpi"><div class="n">' + num(a.totals.contacts) + '</div><div class="l">ضغطة تواصل</div>' +
-        '<div class="d">' + num(a.contacts.whatsapp) + ' واتساب + ' + num(a.contacts.email) + ' إيميل</div></div>' +
-      '<div class="kpi"><div class="n">' + pct(a.totals.projectsViewed) + '</div><div class="l">شافوا الأعمال</div>' + delta(a.deltas.projectsViewed) + '</div>' +
-      '</div>';
-    if (a.series && a.series.length) h += chart(a.series); else h += '<div class="hint">مفيش بيانات يومية لسه.</div>';
-    h += '<div class="axis"><span>١٥ نوف</span><span>٢٢ نوف</span><span>٢٩ نوف</span><span>٦ ديس</span><span>١٢ ديس</span></div></div>';
-
-    h += '<div class="card"><div class="sec"><h3>أكثر المشاريع فتحًا</h3><span class="more">كل الأعمال</span></div>' +
-      bars(a.topProjects, 'name', 'views') + '</div>';
-
-    h += '<div class="card"><div class="sec"><h3>من فين جالك الزوار</h3><span class="more plain">٣٠ يوم</span></div>' +
-      bars(a.sources, 'name', 'count') + '</div>';
-
-    h += '<div class="card"><div class="sec"><h3>إلى فين وصلوا في الصفحة</h3></div>' +
-      a.depth.map(function (d) {
-        return '<div class="row"><div class="nm">' + esc(d.label) + '</div><div class="bar"><b style="width:' + d.pct + '%"></b></div>' +
-          '<div class="v">' + d.pct + '%</div></div>';
-      }).join('') + '</div>';
-
-    h += '<div class="two">' +
-      '<div class="mini"><h4>الأجهزة</h4><div class="dev"><div class="donut"><span>' + a.devices.mobile + '%</span></div>' +
-      '<div class="leg"><div><i style="background:#f59e0b"></i>موبايل</div><div><i style="background:#8b5cf6"></i>ديسكتوب</div>' +
-      '<div><i style="background:#3f3f55"></i>تابلت</div></div></div></div>' +
-      '<div class="mini"><h4>ضغطات التواصل</h4><div class="leg" style="font-size:11px;line-height:2.1">' +
-      '<div>واتساب <b style="float:left;color:#f59e0b">' + num(a.contacts.whatsapp) + '</b></div>' +
-      '<div>إيميل <b style="float:left;color:#f59e0b">' + num(a.contacts.email) + '</b></div>' +
-      '<div>فورم <b style="float:left;color:#f59e0b">' + num(a.contacts.form) + '</b></div></div></div></div>';
+    if (a.connected) {
+      h += '<div class="card hot"><div class="sec"><h3>زيارات الموقع</h3><span class="more plain">آخر ٣٠ يوم · Vercel</span></div><div class="kpis">' +
+        '<div class="kpi"><div class="n">' + num(a.visitors) + '</div><div class="l">زوار</div></div>' +
+        '<div class="kpi"><div class="n">' + num(a.pageviews) + '</div><div class="l">مشاهدات الصفحات</div></div></div></div>' +
+        '<div class="card"><div class="sec"><h3>أكثر الصفحات مشاهدة</h3></div>' +
+        ((a.pages || []).length ? bars(a.pages, 'path','pageviews') : '<div class="hint">مفيش صفحات اتسجلت لسه.</div>') + '</div>';
+    } else h += '<div class="card"><h3>زيارات الموقع</h3><p class="hint">' + (a.reason === 'unavailable' ? 'بيانات Vercel مش متاحة مؤقتًا.' : 'لوحة التحكم لسه مش متصلة بتقارير Vercel.') + '</p></div>';
 
     if (s.connected) {
-      h += '<div class="card" style="margin-top:11px"><div class="sec"><h3>من جوجل سيرش كونسول</h3><span class="more plain">٢٨ يوم</span></div>' +
-        '<div style="display:flex;justify-content:space-between;text-align:center;padding:2px 0 4px">' +
-        '<div><div style="font-family:var(--display);font-size:19px;font-weight:800">' + num(s.impressions) + '</div><div style="font-size:9.5px;color:var(--dim)">ظهور</div></div>' +
-        '<div><div style="font-family:var(--display);font-size:19px;font-weight:800;color:#f59e0b">' + num(s.clicks) + '</div><div style="font-size:9.5px;color:var(--dim)">نقرة</div></div>' +
-        '<div><div style="font-family:var(--display);font-size:19px;font-weight:800">' + s.position + '</div><div style="font-size:9.5px;color:var(--dim)">متوسط الترتيب</div></div>' +
-        '</div></div>';
-    } else { h += '<div style="margin-top:11px">' + notConnected('جوجل سيرش كونسول') + '</div>'; }
+      h += '<div class="card"><div class="sec"><h3>أداء بحث جوجل</h3><span class="more plain">٢٨ يوم · بيانات نهائية</span></div><div class="kpis">' +
+        [['نقرات',num(s.clicks)],['مرات الظهور',num(s.impressions)],['نسبة النقر',s.ctr == null ? '—' : (s.ctr*100).toFixed(1)+'%'],['متوسط الترتيب',s.position == null ? '—' : s.position.toFixed(1)]].map(function(metric){
+          return '<div class="kpi"><div class="n">'+metric[1]+'</div><div class="l">'+metric[0]+'</div></div>';
+        }).join('') + '</div></div>';
+    } else h += '<div class="card"><h3>أداء بحث جوجل</h3><p class="hint">' + (s.reason === 'unavailable' ? 'بيانات Search Console مش متاحة دلوقتي. اتأكد من الإذن والربط.' : 'محتاج صلاحية قراءة من Search Console عشان الأرقام تظهر هنا.') + '</p></div>';
 
     h += '<div class="card"><div class="sec"><h3>صحة السيو</h3><span class="more" data-go="seo">افتح القسم</span></div>' +
       '<div class="score"><div class="ring"><b>' + (o.seo.score == null ? '—' : o.seo.score) + '</b></div><div class="check">' +
       o.seo.issues.map(function (i) { return '<div><s>✕</s> ' + esc(i) + '</div>'; }).join('') + '</div></div></div>';
-
-    h += '<div class="card" style="border-color:rgba(245,158,11,.3)"><div style="display:flex;gap:9px;align-items:flex-start">' +
-      '<div style="font-size:15px;color:#f59e0b;line-height:1.2">✦</div><div class="hint">٤٤٪ بس بيكمّلوا نص الصفحة. جرّب تقصّر أول قسم أو تحطّ مشروعين قدام.</div></div></div>';
 
     h += '<div class="qa"><button class="pri" data-go="projects">+ مشروع جديد</button>' +
       '<button data-go="seo">تعديل السيو</button><button data-act="backup">نسخة احتياطية</button></div>';
@@ -478,7 +447,7 @@
       '<div class="pg"><div class="t"><b>فرع التعديلات</b><span dir="ltr">' + esc(s.workBranch) + '</span></div><div class="tag neutral">مش على main</div></div></div>';
 
     h += '<div class="card"><div class="sec"><h3>الأرقام</h3><div class="tag warn">محتاج ربط</div></div>' +
-      '<div class="hint">Plausible — من غير كوكيز، فمش محتاج بانر موافقة.<br>الخطوة: حساب Plausible → أضف الدومين → انسخ الـAPI key في متغيرات Vercel.</div>' +
+      '<div class="hint">بيانات الزيارات من Vercel، وبيانات البحث من Google Search Console. مفاتيح الربط محفوظة على السيرفر بس.</div>' +
       '<div class="qa"><button data-act="connect-analytics">خطوات الربط</button></div></div>';
 
     h += '<div class="card"><div class="sec"><h3>الباك أب</h3><div class="tag ok">شغّال</div></div>' +
