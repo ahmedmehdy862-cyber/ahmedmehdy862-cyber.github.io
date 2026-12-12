@@ -156,19 +156,19 @@
   "projects": [
     {
       "title": {
-        "en": "BOPI — Brand Identity",
-        "ar": "بوبي — هوية بصرية"
+        "ar": "بوبي — هوية بصرية",
+        "en": "BOPI — Brand Identity"
       },
       "category": "identity",
       "categoryLabel": {
-        "en": "Visual Identity",
-        "ar": "هوية بصرية"
+        "ar": "هوية بصرية",
+        "en": "Visual Identity"
       },
       "description": {
-        "en": "A welcoming food & beverage brand identity built around joyful everyday moments — colour system, typography, packaging and customer touchpoints from delivery to dine-in.",
-        "ar": "هوية بصرية لعلامة أطعمة ومشروبات ودودة مبنية على لحظات يومية دافئة ومبهجة — نظام الألوان، التايبوجرافي، التغليف، ولمسات تجربة العميل من الاستلام حتى الكاشير."
+        "ar": "هوية بصرية لعلامة أطعمة ومشروبات ودودة مبنية على لحظات يومية دافئة ومبهجة — نظام الألوان، التايبوجرافي، التغليف، ولمسات تجربة العميل من الاستلام حتى الكاشير.",
+        "en": "A welcoming food & beverage brand identity built around joyful everyday moments — colour system, typography, packaging and customer touchpoints from delivery to dine-in."
       },
-      "image": "assets/projects/bopi-brand-identity.jpg",
+      "image": "assets/projects/upload-4b4fa278d8150c47fc6d40d2ec37fb2d.webp",
       "ratio": "808/632",
       "tags": [
         {
@@ -184,15 +184,15 @@
           "en": "Branding"
         }
       ],
-      "year": "2026",
+      "year": 2026,
       "stats": {
         "views": 2,
         "likes": 0
       },
       "link": "https://www.behance.net/gallery/258220541/BOPI-Brand-Identity",
       "tools": {
-        "en": "Adobe Photoshop, Adobe Illustrator",
-        "ar": "Adobe Photoshop, Adobe Illustrator"
+        "ar": "Adobe Photoshop, Adobe Illustrator",
+        "en": "Adobe Photoshop, Adobe Illustrator"
       },
       "featured": true,
       "status": "published"
