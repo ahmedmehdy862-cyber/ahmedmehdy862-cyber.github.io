@@ -1,75 +1,3 @@
-﻿/* ============================================
-   CommentStore — IndexedDB التعليقات
-   ============================================ */
-var CommentStore = (function () {
-    var DB_NAME = 'amahdy_comments';
-    var STORE_NAME = 'comments';
-    var DB_VERSION = 1;
-    var db = null;
-
-    function open() {
-        if (db) return Promise.resolve(db);
-        return new Promise(function (resolve, reject) {
-            var req = indexedDB.open(DB_NAME, DB_VERSION);
-            req.onupgradeneeded = function (e) {
-                var d = e.target.result;
-                if (!d.objectStoreNames.contains(STORE_NAME)) {
-                    var store = d.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
-                    store.createIndex('by_date', 'date');
-                }
-            };
-            req.onsuccess = function (e) { db = e.target.result; resolve(db); };
-            req.onerror = function (e) { reject(e.target.error); };
-        });
-    }
-
-    function add(name, text) {
-        return open().then(function (d) {
-            return new Promise(function (resolve, reject) {
-                var tx = d.transaction(STORE_NAME, 'readwrite');
-                tx.objectStore(STORE_NAME).add({ name: name, text: text, date: new Date().toISOString() });
-                tx.oncomplete = function () { resolve(); };
-                tx.onerror = function (e) { reject(e.target.error); };
-            });
-        });
-    }
-
-    function getAll() {
-        return open().then(function (d) {
-            return new Promise(function (resolve, reject) {
-                var tx = d.transaction(STORE_NAME, 'readonly');
-                var req = tx.objectStore(STORE_NAME).index('by_date').getAll();
-                req.onsuccess = function (e) { resolve((e.target.result || []).reverse()); };
-                req.onerror = function (e) { reject(e.target.error); };
-            });
-        });
-    }
-
-    function remove(id) {
-        return open().then(function (d) {
-            return new Promise(function (resolve, reject) {
-                var tx = d.transaction(STORE_NAME, 'readwrite');
-                tx.objectStore(STORE_NAME).delete(id);
-                tx.oncomplete = function () { resolve(); };
-                tx.onerror = function (e) { reject(e.target.error); };
-            });
-        });
-    }
-
-    function clear() {
-        return open().then(function (d) {
-            return new Promise(function (resolve, reject) {
-                var tx = d.transaction(STORE_NAME, 'readwrite');
-                tx.objectStore(STORE_NAME).clear();
-                tx.oncomplete = function () { resolve(); };
-                tx.onerror = function (e) { reject(e.target.error); };
-            });
-        });
-    }
-
-    return { add: add, getAll: getAll, remove: remove, clear: clear };
-})();
-
 /* ============================================
    FileStore — IndexedDB لتخزين الملفات الكبيرة
    ============================================ */
@@ -708,47 +636,6 @@ var nums = entry.target.querySelectorAll('.hero-stat-num');
 
     return { init: init };
 })();
-
-/* تحميل لوحة التحكم عند الطلب (كتابة amahdy أو 3 لمسات على اللوجو) */
-(function () {
-    var loading = false, loaded = false, typed = '', taps = [], hintTimer = null;
-    function open() { if (window.__openAdmin) window.__openAdmin(); }
-    function load() {
-        if (loaded) { open(); return; }
-        if (loading) return;
-        loading = true;
-        var s = document.createElement('script');
-        s.src = '__ADMIN_SRC__';
-        s.onload = function () { loaded = true; detach(); open(); };
-        s.onerror = function () { loading = false; };
-        document.head.appendChild(s);
-    }
-    function onKey(e) {
-        var t = e.target;
-        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-        var k = (e.key || '').toLowerCase();
-        if (k.length === 1) {
-            typed = (typed + k).slice(-6);
-            if (typed === 'amahdy') { typed = ''; load(); }
-        }
-    }
-    function onClick(e) {
-        var logo = e.target.closest && e.target.closest('.nav-logo, .hero-logo');
-        if (!logo) return;
-        var now = Date.now();
-        taps.push(now);
-        while (taps.length && now - taps[0] > 3000) taps.shift();
-        if (taps.length >= 3) { taps = []; load(); }
-        else if (taps.length === 1) {
-            var hint = document.getElementById('adminTapHint');
-            if (hint) { hint.classList.add('show'); clearTimeout(hintTimer); hintTimer = setTimeout(function () { hint.classList.remove('show'); }, 2600); }
-        }
-    }
-    function detach() { document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); }
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('click', onClick);
-})();
-
 
 /* ============================================
    Render Site (من البيانات المحفوظة)
@@ -2153,42 +2040,107 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }, { passive: true });
 
-    // Comment form
-    var commentForm = document.getElementById('commentForm');
-    if (commentForm) {
-        commentForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var name = document.getElementById('commentName').value.trim();
-            var text = document.getElementById('commentText').value.trim();
-            if (!name || !text) return;
-            CommentStore.add(name, text).then(function () {
-                document.getElementById('commentName').value = '';
-                document.getElementById('commentText').value = '';
-                renderComments();
-            });
+    var form = document.getElementById('commentForm');
+    var photoInput = document.getElementById('commentPhoto');
+    if (photoInput) photoInput.addEventListener('change', function () {
+        var selected = photoInput.files[0];
+        commentPhoto = null;
+        var preview = document.getElementById('commentPhotoPreview');
+        preview.hidden = true; preview.removeAttribute('src');
+        if (!selected) return;
+        photoInput.setCustomValidity(t({en:'Preparing photo…',ar:'بنجهز الصورة…'}));
+        makeCommentPhoto(selected).then(function (value) {
+            if (photoInput.files[0] !== selected) return;
+            commentPhoto = value; preview.src = 'data:image/webp;base64,' + value; preview.hidden = false;
+            photoInput.setCustomValidity('');
+        }).catch(function () {
+            if (photoInput.files[0] !== selected) return;
+            photoInput.value = ''; photoInput.setCustomValidity('');
+            commentNotice(t({en:'Could not read the photo. Use JPG, PNG or WebP, up to 10 MB.',ar:'مقدرناش نقرأ الصورة. اختار JPG أو PNG أو WebP لحد ١٠ ميجابايت.'}));
         });
-    }
-
+    });
+    if (form) form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var name = document.getElementById('commentName');
+        var text = document.getElementById('commentText');
+        var button = form.querySelector('button[type=submit]');
+        if (!name.value.trim() || !text.value.trim()) return;
+        button.disabled = true;
+        try {
+            var response = await fetch('/api/comments', { method: 'POST', headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ name: name.value, role: document.getElementById('commentRole').value, relation: document.getElementById('commentRelation').value, photo: commentPhoto, text: text.value }) });
+            if (response.status === 429) {
+                commentNotice(t({ en: 'Too many comments. Please try later.', ar: 'تعليقات كتير. جرّب تاني بعد شوية.' })); return;
+            }
+            if (response.status === 400) { commentNotice(t({en:'Use plain text without links and fill the required fields.',ar:'كمّل الخانات المطلوبة واكتب من غير روابط.'})); return; }
+            if (!response.ok) throw new Error('post failed');
+            form.reset(); commentPhoto = null;
+            var preview = document.getElementById('commentPhotoPreview'); preview.hidden = true; preview.removeAttribute('src');
+            commentNotice(t({ en: 'Comment posted.', ar: 'تم نشر التعليق.' }));
+            renderComments();
+        } catch (e) { commentNotice(t({ en: 'Could not post your comment. Try again later.', ar: 'مقدرناش ننشر التعليق. جرّب تاني بعد شوية.' })); }
+        finally { button.disabled = false; }
+    });
+    var more = document.getElementById('commentsMore');
+    if (more) more.addEventListener('click', function () { if (commentOffset !== null) renderComments(commentOffset); });
     renderComments();
 });
 
-    function renderComments() {
-        var list = document.getElementById('commentsList');
-        if (!list) return;
-        CommentStore.getAll().then(function (comments) {
-            if (!comments || comments.length === 0) {
-                list.innerHTML = '<div class="comments-empty">' + escHtml(t({ en: 'No comments yet — be the first to leave one!', ar: 'لا توجد تعليقات بعد — كن أول من يعلّق!' })) + '</div>';
-                return;
-            }
-            var loc = t({ en: 'en-GB', ar: 'ar-EG' });
-            list.innerHTML = comments.map(function (c) {
-                var initial = (c.name || '?')[0];
-                var d = new Date(c.date);
-                var dateStr = d.toLocaleDateString(loc, { year: 'numeric', month: 'short', day: 'numeric' });
-                return '<div class="comment-card"><div class="comment-header"><div class="comment-avatar">' + initial + '</div><div class="comment-name">' + escHtml(c.name) + '</div><div class="comment-date">' + escHtml(dateStr) + '</div></div><div class="comment-text">' + escHtml(c.text) + '</div></div>';
-            }).join('');
-        });
+var commentOffset = null, commentRequest = 0, commentPhoto = null;
+var commentRelations = {
+    client: {en:'Client', ar:'عميل'}, collaborator: {en:'Worked together', ar:'اشتغلنا سوا'},
+    friend: {en:'Friend', ar:'صديق'}, supporter: {en:'Supporter', ar:'متابع وداعم'}
+};
+async function makeCommentPhoto(file) {
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) throw new Error('photo type or size');
+    var url = URL.createObjectURL(file);
+    try {
+        var im = new Image();
+        await new Promise(function (yes,no) { im.onload = yes; im.onerror = no; im.src = url; });
+        var edge = Math.min(im.naturalWidth,im.naturalHeight);
+        if (!edge || im.naturalWidth * im.naturalHeight > 40 * 1024 * 1024) throw new Error('photo dimensions');
+        var c = document.createElement('canvas'); c.width = c.height = Math.min(edge, 192);
+        c.getContext('2d').drawImage(im,(im.naturalWidth-edge)/2,(im.naturalHeight-edge)/2,edge,edge,0,0,c.width,c.height);
+        var data = c.toDataURL('image/webp',0.78);
+        if (!data.startsWith('data:image/webp;base64,') || data.length > 98304) throw new Error('photo conversion');
+        return data.split(',')[1];
+    } finally { URL.revokeObjectURL(url); }
+}
+function commentNotice(message) {
+    var status = document.getElementById('commentStatus');
+    if (status) status.textContent = message;
+}
+async function renderComments(offset) {
+    var list = document.getElementById('commentsList');
+    if (!list) return;
+    var more = document.getElementById('commentsMore');
+    var id = ++commentRequest;
+    if (more) more.disabled = true;
+    try {
+        var response = await fetch('/api/comments?offset=' + (offset || 0), { cache: 'no-store' });
+        if (!response.ok) throw new Error('list failed');
+        var page = await response.json();
+        if (id !== commentRequest) return;
+        var comments = page.items || [];
+        commentOffset = page.next == null ? null : page.next;
+        if (more) { more.hidden = commentOffset === null; more.disabled = false; }
+        var loc = t({ en: 'en-GB', ar: 'ar-EG' });
+        var html = comments.map(function (c) {
+            var initial = (c.name || '?')[0];
+            var dateStr = new Date(c.date).toLocaleDateString(loc, { year: 'numeric', month: 'short', day: 'numeric' });
+            var safePhoto = typeof c.photo === 'string' && /^[a-zA-Z0-9+/]+={0,2}$/.test(c.photo) && c.photo.length < 22000;
+            var avatar = safePhoto ? '<img width="48" height="48" decoding="async" loading="lazy" alt="" src="data:image/webp;base64,' + c.photo + '">' : escHtml(initial);
+            var relation = Object.prototype.hasOwnProperty.call(commentRelations,c.relation) ? '<span class="testimonial-relation">' + escHtml(t(commentRelations[c.relation])) + '</span>' : '';
+            return '<article class="comment-card testimonial-card"><div class="testimonial-mark" aria-hidden="true">❝</div><blockquote class="comment-text" dir="auto">' + escHtml(c.text) + '</blockquote><div class="comment-header"><div class="comment-avatar">' + avatar + '</div><div class="testimonial-person"><b class="comment-name" dir="auto">' + escHtml(c.name) + '</b><span dir="auto">' + escHtml(c.role || '') + '</span></div>' + relation + '</div><time class="comment-date" datetime="' + escAttr(c.date) + '">' + escHtml(dateStr) + '</time></article>';
+        }).join('');
+        if (offset) list.insertAdjacentHTML('beforeend', html);
+        else list.innerHTML = html || '<div class="comments-empty">' + escHtml(t({ en: 'No comments yet. Be the first to leave one!', ar: 'لا توجد تعليقات بعد. كن أول من يعلّق!' })) + '</div>';
+    } catch (e) {
+        if (id !== commentRequest) return;
+        if (more) more.disabled = false;
+        if (!offset) list.textContent = t({ en: 'Comments are temporarily unavailable.', ar: 'التعليقات مش متاحة مؤقتاً.' });
     }
+}
 
 function escHtml(s) {
     var div = document.createElement('div');
