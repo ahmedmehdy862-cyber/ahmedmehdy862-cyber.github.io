@@ -125,7 +125,7 @@
   }
 
   /* ---------- زيارات الموقع (Vercel Web Analytics) ---------- */
-  var RANGES = [{ d: 7, label: '٧ أيام' }, { d: 14, label: '١٤ يوم' }, { d: 30, label: '٣٠ يوم' }];
+  var RANGES = [{ d: 7, label: '٧ أيام' }, { d: 30, label: '٣٠ يوم' }, { d: 60, label: '٦٠ يوم' }, { d: 90, label: '٩٠ يوم' }];
   var GROUPS = [['day', 'يومي'], ['week', 'أسبوعي'], ['month', 'شهري']];
   var GROUP_AR = { day: 'يومي', week: 'أسبوعي', month: 'شهري' };
 
@@ -163,7 +163,8 @@
     h += '<div class="chips tight sm">' + GROUPS.map(function (g) {
       return '<button class="chip' + (r.group === g[0] ? ' on' : '') + '" data-act="group" data-group="' + g[0] + '">' + g[1] + '</button>';
     }).join('') + '</div>';
-    h += '<div class="kpis"><div class="kpi"><div class="n">' + num(a.visitors) + '</div><div class="l">زوار</div></div>' +
+    h += '<div class="kpis"><div class="kpi"><div class="n">' + num(a.visitors) + '</div><div class="l">' +
+      (a.visitorsAreDailySum ? 'زوار (مجموع يومي)' : 'زوار') + '</div></div>' +
       '<div class="kpi"><div class="n">' + num(a.pageviews) + '</div><div class="l">مشاهدات الصفحات</div></div></div>';
     if (state.metricsBusy) h += '<div class="hint">بحدّث الأرقام…</div>';
     else if (state.metricsErr) h += '<div class="hint">مش قادر أجيب الفترة دي: ' + esc(state.metricsErr) + '</div>';
@@ -171,7 +172,7 @@
     if (series.length) {
       h += chart(series) + '<div class="axis"><span>' + shortDay(w.since || (a.series[0] || {}).t) + '</span><span>' + shortDay(w.lastDay || (a.series[a.series.length - 1] || {}).t) + '</span></div>';
     } else h += '<div class="hint">مفيش زيارات متسجلة في الفترة دي.</div>';
-    h += '<div class="hint">' + trafficWindow(w) + ' · خطة Hobby بتغطي آخر ٣١ يوم بس' + (w.clamped ? ' — الفترة اتقصّت' : '') + '</div></div>';
+    h += '<div class="hint">' + trafficWindow(w) + (w.clamped ? ' · الفترة اتقصّت' : '') + '</div>' + coverageLine(a.coverage) + '</div>';
 
     var pages = (a.pages || []);
     h += '<div class="card"><div class="sec"><h3>أكثر الصفحات مشاهدة</h3><span class="more plain">مشاهدات</span></div>' +
@@ -180,6 +181,24 @@
     var src = (a.sources || []).map(function (x) { return { name: x.source || 'مباشر', visitors: x.visitors }; });
     h += '<div class="card"><div class="sec"><h3>مصادر الزيارات</h3><span class="more plain">زوار</span></div>' +
       (src.length ? bars(src, 'name', 'visitors') : '<div class="hint">مفيش مصادر متسجلة في الفترة دي.</div>') + '</div>';
+    return h;
+  }
+
+  /* بندقق منين كل يوم جه: مخزننا ولا الـAPI، وبندكر الأيام الناقصة بدل ما نكتب صفر */
+  function coverageLine(c) {
+    if (!c) return '';
+    var bits = [];
+    if (c.stored) bits.push('من مخزننا ' + arNum(c.stored) + ' يوم');
+    if (c.live) bits.push('مباشر من Vercel ' + arNum(c.live) + ' يوم');
+    var h = '<div class="hint">' + bits.join(' · ') + '</div>';
+    if (c.missing && c.missing.length) {
+      var list = c.missing.slice(0, 4).map(shortDay).join('، ');
+      if (c.missing.length > 4) list += ' وغيرها';
+      h += '<div class="banner info"><div>!</div><div><b>أيام ناقصة من مخزننا: ' + arNum(c.missing.length) + '.</b> ' +
+        list + ' — الأرقام دي مش صفر، هي مش متسجلة عندنا. لقطات الأيام بتبدأ من يوم تشغيل الكرون.</div></div>';
+    }
+    if (c.liveError) h += '<div class="hint">قراءة الـAPI المباشرة فشلت دلوقتي؛ المعروض من المخزن بس.</div>';
+    if (c.oldestStored) h += '<div class="hint">أقدم يوم في المخزن: ' + c.oldestStored + '</div>';
     return h;
   }
 

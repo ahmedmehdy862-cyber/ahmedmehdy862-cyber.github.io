@@ -48,7 +48,7 @@ module.exports = async function handler(req, res) {
   try { const d = await dataset.loadEdit(); data = d.data; version = d.head; } catch (e) { dataError = e.message; }
 
   const results = await Promise.all([
-    metrics.traffic(),
+    metrics.trafficRange({ days: 30 }),
     audit(),
     backup.listSnapshots().catch(function () { return []; }),
     listSessions(email).catch(function () { return []; }),
