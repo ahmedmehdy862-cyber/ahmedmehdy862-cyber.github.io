@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 import puppeteer from 'puppeteer-core';
 const site = 'https://ahmedmahdyportofolio.vercel.app/';
+const OG_EN = site + 'assets/og-image-en.png';
+const OG_ALT_EN = 'Ahmed Mahdy — Graphic Designer, Social Media & Visual Identity';
 const d = JSON.parse(fs.readFileSync('data.json', 'utf8'));
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
 const pg = await b.newPage();
@@ -35,6 +37,11 @@ e = e.replace('<html lang="ar" dir="rtl" data-theme="mix">', '<html lang="en" di
   .replace(/(<meta name="twitter:title" id="twTitle" content=")[^"]*"/, `$1${esc(s.titleEn)}"`)
   .replace(/(<meta name="twitter:description" id="twDesc" content=")[^"]*"/, `$1${esc(s.descriptionEn)}"`)
   .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${site}en/"`)
+  .replace(/(<meta property="og:image" id="ogImage" content=")[^"]*"/, `$1${OG_EN}"`)
+  .replace(/(<meta property="og:image:secure_url" content=")[^"]*"/, `$1${OG_EN}"`)
+  .replace(/(<meta name="twitter:image" id="twImage" content=")[^"]*"/, `$1${OG_EN}"`)
+  .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${esc(OG_ALT_EN)}"`)
+  .replace(/(<meta name="twitter:image:alt" content=")[^"]*"/, `$1${esc(OG_ALT_EN)}"`)
   .replace('content="ar_AR"', 'content="en_US"').replace('<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale:alternate" content="ar_AR">')
   .replace(/(id="heroName">)[^<]*</, `$1${esc(p.name.en)}<`)
   .replace(/(id="heroRole">)[^<]*</, `$1${esc(p.role.en)}<`);
