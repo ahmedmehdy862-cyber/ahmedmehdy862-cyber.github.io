@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
   let url;
   try { url = new URL(req.url || '/', 'http://local'); } catch (e) { url = new URL('http://local/'); }
   const q = url.searchParams;
-  const data = await metrics.traffic({
+  const data = await metrics.trafficRange({
     days: q.get('days'),
     since: q.get('since'),
     until: q.get('until'),

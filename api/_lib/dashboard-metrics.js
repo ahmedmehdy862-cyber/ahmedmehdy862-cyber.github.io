@@ -28,11 +28,12 @@ const GROUPS = ['day', 'week', 'month'];
 const dayFloor = ms => { const d = new Date(ms); d.setUTCHours(0, 0, 0, 0); return d.getTime(); };
 const validDay = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && Number.isFinite(Date.parse(v + 'T00:00:00Z'));
 
-function windowFor(opts) {
+function windowFor(opts, maxDays) {
   const o = opts || {};
+  const cap = maxDays || HOBBY_DAYS;
   const today = dayFloor(Date.now());
   const latest = today + DAY;                 /* بنشمل النهارده */
-  const earliest = today - (HOBBY_DAYS - 1) * DAY;
+  const earliest = today - (cap - 1) * DAY;
   let since, until, days, clamped = false;
   if (validDay(o.since) && validDay(o.until)) {
     since = Date.parse(o.since + 'T00:00:00Z');
@@ -42,13 +43,13 @@ function windowFor(opts) {
     if (until > latest) { until = latest; clamped = true; }
   } else {
     const asked = Number(o.days);
-    days = [7, 14, 30].includes(asked) ? asked : 30;
-    if (asked > HOBBY_DAYS) clamped = true;
+    days = [7, 14, 30, 60, 90].includes(asked) ? asked : 30;
+    if (asked > cap) clamped = true;
     since = today - (days - 1) * DAY;
     until = latest;
   }
   const span = Math.round((until - since) / DAY);
-  if (span > HOBBY_DAYS) { since = until - HOBBY_DAYS * DAY; clamped = true; }
+  if (span > cap) { since = until - cap * DAY; clamped = true; }
   const group = GROUPS.includes(o.group) ? o.group : 'day';
   return { since, until, lastDay: until - DAY, days: span, group, clamped };
 }
@@ -114,4 +115,130 @@ async function search() {
     return {connected:true,startDate,endDate,clicks:a?finite(a.clicks):0,impressions:a?finite(a.impressions):0,ctr:a?finite(a.ctr):null,position:a?finite(a.position):null};
   });
 }
-module.exports={traffic,search};
+/* ===== لقطة يوم واحد من Vercel (تتخزن عندنا) ===== */
+function ids() {
+  return {
+    projectId: process.env.VERCEL_ANALYTICS_PROJECT_ID || 'prj_44oi0FW1FA9BUawG4ZWrOinvKfV7',
+    teamId: process.env.VERCEL_ANALYTICS_TEAM_ID || 'team_hp56lCU2rNic3nZSTybxbHQf'
+  };
+}
+async function daySnapshot(day) {
+  const token = process.env.VERCEL_ANALYTICS_TOKEN;
+  if (!token) return { connected: false, reason: 'missing' };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(day || ''))) return { connected: false, reason: 'bad_day' };
+  const base = Object.assign({}, ids(), { since: day, until: day });
+  const fetchReport = (kind, extra) => json('https://api.vercel.com/v1/query/web-analytics/visits/' + kind + '?' + new URLSearchParams(Object.assign({}, base, extra || {})), { headers: { Authorization: 'Bearer ' + token } });
+  const [totals, paths, sources] = await Promise.all([
+    fetchReport('count'),
+    fetchReport('aggregate', { by: 'requestPath', limit: '8' }),
+    fetchReport('aggregate', { by: 'referrerHostname', limit: '8' })
+  ]);
+  const visitors = finite(totals.data?.visitors), pageviews = finite(totals.data?.pageviews);
+  if (visitors === null || pageviews === null) return { connected: false, reason: 'unavailable' };
+  return {
+    connected: true, day, visitors, pageviews,
+    pages: (paths.data || []).filter((p) => typeof p.requestPath === 'string' && p.requestPath.startsWith('/'))
+      .map((p) => ({ path: p.requestPath.slice(0, 240), pageviews: finite(p.pageviews) || 0, visitors: finite(p.visitors) || 0 }))
+      .sort((a, b) => b.pageviews - a.pageviews).slice(0, 8),
+    sources: (sources.data || []).map((r) => ({ source: typeof r.referrerHostname === 'string' ? r.referrerHostname.slice(0, 80) : '', visitors: finite(r.visitors) || 0, pageviews: finite(r.pageviews) || 0 }))
+      .sort((a, b) => b.visitors - a.visitors).slice(0, 8)
+  };
+}
+
+/* ===== نطاق طويل: من مخزننا + آخر أيام من الـAPI ===== */
+function dayList(since, lastDay) {
+  const out = [];
+  for (let t = Date.parse(since + 'T00:00:00Z'); t <= Date.parse(lastDay + 'T00:00:00Z'); t += DAY) out.push(new Date(t).toISOString().slice(0, 10));
+  return out;
+}
+function bucketOf(day, group) {
+  const d = new Date(day + 'T00:00:00Z');
+  if (group === 'month') return day.slice(0, 7) + '-01';
+  if (group === 'week') { const dow = (d.getUTCDay() + 6) % 7; return new Date(d.getTime() - dow * DAY).toISOString().slice(0, 10); }
+  return day;
+}
+async function trafficRange(opts) {
+  const snapshots = require('./snapshots');
+  const token = process.env.VERCEL_ANALYTICS_TOKEN;
+  if (!token) return { connected: false, reason: 'missing' };
+  const win = windowFor(opts, 90);
+  if (!win) return { connected: false, reason: 'bad_range' };
+  const days = dayList(iso(win.since), iso(win.lastDay));
+  const store = await snapshots.range('vercel', iso(win.since), iso(win.lastDay));
+
+  const liveFloor = iso(dayFloor(Date.now()) - (HOBBY_DAYS - 1) * DAY);
+  const liveDays = days.filter((d) => d >= liveFloor && !store.rows[d]);
+  const live = { byDay: {}, pages: [], sources: [] };
+  let liveError = null;
+  if (liveDays.length) {
+    const base = Object.assign({}, ids(), { since: liveDays[0], until: liveDays[liveDays.length - 1] });
+    const fetchReport = (kind, extra) => json('https://api.vercel.com/v1/query/web-analytics/visits/' + kind + '?' + new URLSearchParams(Object.assign({}, base, extra || {})), { headers: { Authorization: 'Bearer ' + token } });
+    try {
+      const [series, paths, sources] = await Promise.all([
+        fetchReport('aggregate', { by: 'day' }),
+        fetchReport('aggregate', { by: 'requestPath', limit: '8' }),
+        fetchReport('aggregate', { by: 'referrerHostname', limit: '8' })
+      ]);
+      (series.data || []).forEach((r) => { if (typeof r.timestamp === 'string') live.byDay[r.timestamp.slice(0, 10)] = { visitors: finite(r.visitors) || 0, pageviews: finite(r.pageviews) || 0 }; });
+      live.pages = (paths.data || []).filter((p) => typeof p.requestPath === 'string' && p.requestPath.startsWith('/')).map((p) => ({ path: p.requestPath.slice(0, 240), pageviews: finite(p.pageviews) || 0, visitors: finite(p.visitors) || 0 }));
+      live.sources = (sources.data || []).map((r) => ({ source: typeof r.referrerHostname === 'string' ? r.referrerHostname.slice(0, 80) : '', visitors: finite(r.visitors) || 0, pageviews: finite(r.pageviews) || 0 }));
+    } catch (e) { liveError = 'live_unavailable'; }
+  }
+
+  let visitors = 0, pageviews = 0;
+  const rows = [], missing = [];
+  const pages = new Map(), sources = new Map();
+  const addPage = (p) => { const cur = pages.get(p.path) || { path: p.path, pageviews: 0, visitors: 0 }; cur.pageviews += p.pageviews || 0; cur.visitors += p.visitors || 0; pages.set(p.path, cur); };
+  const addSource = (p) => { const k = p.source || ''; const cur = sources.get(k) || { source: k, visitors: 0, pageviews: 0 }; cur.visitors += p.visitors || 0; cur.pageviews += p.pageviews || 0; sources.set(k, cur); };
+
+  for (const day of days) {
+    let row = store.rows[day], from = 'store';
+    if (!row && live.byDay[day]) { row = { visitors: live.byDay[day].visitors, pageviews: live.byDay[day].pageviews, pages: [], sources: [] }; from = 'live'; }
+    if (!row) { missing.push(day); continue; }
+    rows.push({ day, from, visitors: row.visitors || 0, pageviews: row.pageviews || 0 });
+    visitors += row.visitors || 0;
+    pageviews += row.pageviews || 0;
+    (row.pages || []).forEach(addPage);
+    (row.sources || []).forEach(addSource);
+  }
+  live.pages.forEach(addPage);
+  live.sources.forEach(addSource);
+
+  const buckets = new Map();
+  rows.forEach((r) => { const b = bucketOf(r.day, win.group); const cur = buckets.get(b) || { t: b, visitors: 0, pageviews: 0 }; cur.visitors += r.visitors; cur.pageviews += r.pageviews; buckets.set(b, cur); });
+  const series = Array.from(buckets.values()).sort((a, b) => (a.t < b.t ? -1 : 1));
+  const storedDays = await snapshots.days('vercel').catch(() => []);
+
+  return {
+    connected: true, visitors, pageviews, visitorsAreDailySum: true,
+    pages: Array.from(pages.values()).sort((a, b) => b.pageviews - a.pageviews).slice(0, 6),
+    sources: Array.from(sources.values()).sort((a, b) => b.visitors - a.visitors).slice(0, 6),
+    series,
+    window: { since: iso(win.since), until: iso(win.until), lastDay: iso(win.lastDay), days: win.days, group: win.group, clamped: win.clamped },
+    coverage: {
+      stored: rows.filter((r) => r.from === 'store').length,
+      live: rows.filter((r) => r.from === 'live').length,
+      missing,
+      liveError,
+      oldestStored: storedDays[0] || null,
+      newestStored: storedDays[storedDays.length - 1] || null
+    }
+  };
+}
+
+/* ===== لقطة يوم Search Console (تتخزن عندنا) ===== */
+async function searchDay(day) {
+  const raw = process.env.GSC_SERVICE_ACCOUNT_JSON;
+  const site = process.env.GSC_SITE_URL || 'https://ahmedmahdyportofolio.vercel.app/';
+  if (!raw) return { connected: false, reason: 'missing' };
+  const token = await accessToken(JSON.parse(raw));
+  const res = await json('https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(site) + '/searchAnalytics/query', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ startDate: day, endDate: day, type: 'web', dataState: 'final', rowLimit: 1 })
+  });
+  const a = res.rows && res.rows[0];
+  return { connected: true, day, clicks: a ? finite(a.clicks) : 0, impressions: a ? finite(a.impressions) : 0, ctr: a ? finite(a.ctr) : null, position: a ? finite(a.position) : null };
+}
+
+module.exports = { traffic, trafficRange, daySnapshot, searchDay, search, windowFor };
+

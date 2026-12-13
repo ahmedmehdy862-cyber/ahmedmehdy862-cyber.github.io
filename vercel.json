@@ -101,5 +101,11 @@
     "api/private-panel.js": {
       "includeFiles": "ui/private/**"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/snapshot",
+      "schedule": "0 3 * * *"
+    }
+  ]
 }
