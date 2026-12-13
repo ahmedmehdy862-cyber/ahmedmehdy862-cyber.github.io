@@ -178,8 +178,16 @@ async function trafficRange(opts) {
   const liveDays = days.filter((d) => d >= liveFloor && !store.rows[d]);
   const live = { byDay: {}, pages: [], sources: [] };
   let liveError = null;
-  if (liveDays.length) {
-    const base = Object.assign({}, ids(), { since: dayStart(liveDays[0]), until: dayEnd(liveDays[liveDays.length - 1]) });
+  /* الأيام اللايف بتتقري في مقاطع متصلة بس: لو قريت النطاق كله مرة واحدة،
+     الأيام المتخزنة اللي في النص بتتحسب مرتين. */
+  const runs = [];
+  liveDays.forEach((d) => {
+    const last = runs[runs.length - 1];
+    if (last && Date.parse(d) - Date.parse(last[last.length - 1]) === DAY) last.push(d);
+    else runs.push([d]);
+  });
+  for (const run of runs) {
+    const base = Object.assign({}, ids(), { since: dayStart(run[0]), until: dayEnd(run[run.length - 1]) });
     const fetchReport = (kind, extra) => json('https://api.vercel.com/v1/query/web-analytics/visits/' + kind + '?' + new URLSearchParams(Object.assign({}, base, extra || {})), { headers: { Authorization: 'Bearer ' + token } });
     try {
       const [series, paths, sources] = await Promise.all([
@@ -188,8 +196,8 @@ async function trafficRange(opts) {
         fetchReport('aggregate', { by: 'referrerHostname', limit: '8' })
       ]);
       (series.data || []).forEach((r) => { if (typeof r.timestamp === 'string') live.byDay[r.timestamp.slice(0, 10)] = { visitors: finite(r.visitors) || 0, pageviews: finite(r.pageviews) || 0 }; });
-      live.pages = (paths.data || []).filter((p) => typeof p.requestPath === 'string' && p.requestPath.startsWith('/')).map((p) => ({ path: p.requestPath.slice(0, 240), pageviews: finite(p.pageviews) || 0, visitors: finite(p.visitors) || 0 }));
-      live.sources = (sources.data || []).map((r) => ({ source: typeof r.referrerHostname === 'string' ? r.referrerHostname.slice(0, 80) : '', visitors: finite(r.visitors) || 0, pageviews: finite(r.pageviews) || 0 }));
+      (paths.data || []).filter((p) => typeof p.requestPath === 'string' && p.requestPath.startsWith('/')).forEach((p) => live.pages.push({ path: p.requestPath.slice(0, 240), pageviews: finite(p.pageviews) || 0, visitors: finite(p.visitors) || 0 }));
+      (sources.data || []).forEach((r) => live.sources.push({ source: typeof r.referrerHostname === 'string' ? r.referrerHostname.slice(0, 80) : '', visitors: finite(r.visitors) || 0, pageviews: finite(r.pageviews) || 0 }));
     } catch (e) { liveError = 'live_unavailable'; }
   }
 
