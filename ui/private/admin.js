@@ -17,7 +17,8 @@
   ];
 
   var projectImages = new WeakMap();
-  var state = { view: 'overview', data: null, error: null, loading: true };
+  var state = { view: 'overview', data: null, error: null, loading: true,
+    range: { days: 30, group: 'day' }, metrics: null, metricsErr: null, metricsBusy: false, customOpen: false };
 
   /* ---------- demo fixtures: نفس أرقام الموكاب اللي اعتمده ─--------- */
   var DEMO_DATA = {
@@ -81,6 +82,7 @@
   function chart(series) {
     var max = Math.max.apply(null, series.concat([1])), peak = series.indexOf(max);
     return '<div class="chart">' + series.map(function (v, i) {
+      if (!v) return '<i class="z" style="height:2px"></i>';
       return '<i class="' + (i === peak ? 'pk' : '') + '" style="height:' + Math.max(3, v / max * 100) + '%"></i>';
     }).join('') + '</div>';
   }
@@ -122,17 +124,81 @@
     });
   }
 
+  /* ---------- زيارات الموقع (Vercel Web Analytics) ---------- */
+  var RANGES = [{ d: 7, label: '٧ أيام' }, { d: 14, label: '١٤ يوم' }, { d: 30, label: '٣٠ يوم' }];
+  var GROUPS = [['day', 'يومي'], ['week', 'أسبوعي'], ['month', 'شهري']];
+  var GROUP_AR = { day: 'يومي', week: 'أسبوعي', month: 'شهري' };
+
+  function shortDay(d) { return String(d || '').slice(5).replace('-', '/'); }
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
+
+  function trafficWindow(w) {
+    w = w || {};
+    var bits = [];
+    if (w.since && w.lastDay) bits.push('من ' + shortDay(w.since) + ' لـ ' + shortDay(w.lastDay));
+    if (w.days) bits.push(arNum(w.days) + ' يوم');
+    if (w.group) bits.push('تجميع ' + (GROUP_AR[w.group] || w.group));
+    return bits.join(' · ');
+  }
+
+  function trafficCards(a) {
+    if (!a || !a.connected) {
+      var why = a && a.reason === 'unavailable' ? 'بيانات Vercel مش متاحة مؤقتًا.'
+        : a && a.reason === 'bad_range' ? 'الفترة المختارة مش صالحة.'
+        : 'لوحة التحكم لسه مش متصلة بتقارير Vercel.';
+      return '<div class="card"><h3>زيارات الموقع</h3><p class="hint">' + why + '</p></div>';
+    }
+    var w = a.window || {};
+    var r = state.range;
+    var h = '<div class="card hot"><div class="sec"><h3>زيارات الموقع</h3><span class="more plain">Vercel · Web Analytics</span></div>';
+    h += '<div class="chips tight">' + RANGES.map(function (x) {
+      var on = (!r.since && r.days === x.d) ? ' on' : '';
+      return '<button class="chip' + on + '" data-act="range" data-days="' + x.d + '">' + x.label + '</button>';
+    }).join('') + '<button class="chip' + (r.since ? ' on' : '') + '" data-act="range-custom">مخصص</button></div>';
+    if (state.customOpen) {
+      h += '<div class="rngcustom"><input type="date" id="rgSince" value="' + esc(r.since || w.since || '') + '" max="' + esc(w.lastDay || '') + '">' +
+        '<span>←</span><input type="date" id="rgUntil" value="' + esc(r.until || w.lastDay || '') + '" max="' + esc(w.lastDay || '') + '">' +
+        '<button class="mini pri" data-act="apply-range">تطبيق</button></div>';
+    }
+    h += '<div class="chips tight sm">' + GROUPS.map(function (g) {
+      return '<button class="chip' + (r.group === g[0] ? ' on' : '') + '" data-act="group" data-group="' + g[0] + '">' + g[1] + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="kpis"><div class="kpi"><div class="n">' + num(a.visitors) + '</div><div class="l">زوار</div></div>' +
+      '<div class="kpi"><div class="n">' + num(a.pageviews) + '</div><div class="l">مشاهدات الصفحات</div></div></div>';
+    if (state.metricsBusy) h += '<div class="hint">بحدّث الأرقام…</div>';
+    else if (state.metricsErr) h += '<div class="hint">مش قادر أجيب الفترة دي: ' + esc(state.metricsErr) + '</div>';
+    var series = (a.series || []).map(function (p) { return p.visitors; });
+    if (series.length) {
+      h += chart(series) + '<div class="axis"><span>' + shortDay(w.since || (a.series[0] || {}).t) + '</span><span>' + shortDay(w.lastDay || (a.series[a.series.length - 1] || {}).t) + '</span></div>';
+    } else h += '<div class="hint">مفيش زيارات متسجلة في الفترة دي.</div>';
+    h += '<div class="hint">' + trafficWindow(w) + ' · خطة Hobby بتغطي آخر ٣١ يوم بس' + (w.clamped ? ' — الفترة اتقصّت' : '') + '</div></div>';
+
+    var pages = (a.pages || []);
+    h += '<div class="card"><div class="sec"><h3>أكثر الصفحات مشاهدة</h3><span class="more plain">مشاهدات</span></div>' +
+      (pages.length ? bars(pages, 'path', 'pageviews') : '<div class="hint">مفيش صفحات اتسجلت في الفترة دي.</div>') + '</div>';
+
+    var src = (a.sources || []).map(function (x) { return { name: x.source || 'مباشر', visitors: x.visitors }; });
+    h += '<div class="card"><div class="sec"><h3>مصادر الزيارات</h3><span class="more plain">زوار</span></div>' +
+      (src.length ? bars(src, 'name', 'visitors') : '<div class="hint">مفيش مصادر متسجلة في الفترة دي.</div>') + '</div>';
+    return h;
+  }
+
+  function setRange(patch) {
+    state.range = Object.assign({ days: 30, group: 'day', since: '', until: '' }, state.range, patch);
+    var q = state.range.since && state.range.until
+      ? 'since=' + encodeURIComponent(state.range.since) + '&until=' + encodeURIComponent(state.range.until)
+      : 'days=' + encodeURIComponent(state.range.days);
+    state.metricsBusy = true; state.metricsErr = null; render();
+    api('/api/metrics?' + q + '&group=' + encodeURIComponent(state.range.group))
+      .then(function (d) { state.metrics = d; state.metricsBusy = false; render(); })
+      .catch(function (e) { state.metricsErr = (e && e.message) || 'خطأ'; state.metricsBusy = false; render(); });
+  }
+
   /* ---------- views ---------- */
   function viewOverview() {
-    var o = state.data.overview, a = o.analytics, s = o.search, sec = o.security;
-    var h = '';
-    if (a.connected) {
-      h += '<div class="card hot"><div class="sec"><h3>زيارات الموقع</h3><span class="more plain">آخر ٣٠ يوم · Vercel</span></div><div class="kpis">' +
-        '<div class="kpi"><div class="n">' + num(a.visitors) + '</div><div class="l">زوار</div></div>' +
-        '<div class="kpi"><div class="n">' + num(a.pageviews) + '</div><div class="l">مشاهدات الصفحات</div></div></div></div>' +
-        '<div class="card"><div class="sec"><h3>أكثر الصفحات مشاهدة</h3></div>' +
-        ((a.pages || []).length ? bars(a.pages, 'path','pageviews') : '<div class="hint">مفيش صفحات اتسجلت لسه.</div>') + '</div>';
-    } else h += '<div class="card"><h3>زيارات الموقع</h3><p class="hint">' + (a.reason === 'unavailable' ? 'بيانات Vercel مش متاحة مؤقتًا.' : 'لوحة التحكم لسه مش متصلة بتقارير Vercel.') + '</p></div>';
+    var o = state.data.overview, s = o.search, sec = o.security;
+    var a = (state.metrics && state.metrics.ok) ? state.metrics : o.analytics;
+    var h = trafficCards(a);
 
     if (s.connected) {
       h += '<div class="card"><div class="sec"><h3>أداء بحث جوجل</h3><span class="more plain">٢٨ يوم · بيانات نهائية</span></div><div class="kpis">' +
@@ -638,6 +704,20 @@
     },
     gsc: function () { window.open('https://search.google.com/search-console', '_blank', 'noopener'); },
     'connect-analytics': function () { toast('الخطوات في الإعدادات وفي الـREADME.'); },
+    'range': function (btn) {
+      state.customOpen = false;
+      setRange({ days: Number(btn.getAttribute('data-days')) || 30, since: '', until: '' });
+    },
+    'range-custom': function () { state.customOpen = !state.customOpen; render(); },
+    'group': function (btn) { setRange({ group: btn.getAttribute('data-group') || 'day' }); },
+    'apply-range': function () {
+      var sIn = el('rgSince'), uIn = el('rgUntil');
+      var since = sIn && sIn.value, until = uIn && uIn.value;
+      if (!since || !until) return toast('اختار تاريخ البداية والنهاية.');
+      if (since > until) return toast('تاريخ البداية بعد النهاية.');
+      state.customOpen = false;
+      setRange({ since: since, until: until });
+    },
     'change-password': function () { toast('بيتعمل بسكربت على السيرفر — الخطوات في الـREADME.'); }
   };
 

@@ -10,7 +10,7 @@ const routes = {
   login: require('./_lib/admin/login'), logout: require('./_lib/admin/logout'),
   projects: require('./_lib/admin/projects'), security: require('./_lib/admin/security'),
   seo: require('./_lib/admin/seo'), session: require('./_lib/admin/session'),
-  comments: require('./_lib/admin/comments')
+  comments: require('./_lib/admin/comments'), metrics: require('./_lib/admin/metrics')
 };
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', woff2: 'font/woff2' };
 const headers = {

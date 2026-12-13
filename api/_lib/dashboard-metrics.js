@@ -20,22 +20,75 @@ async function safeCache(key, ttl, get) {
     return v;
   } catch { return {connected:false, reason:'unavailable'}; }
 }
-async function traffic() {
+/* نافذة تقارير Vercel Web Analytics.
+   خطة Hobby بتسمح بآخر ٣١ يوم بس — الـAPI نفسه بيرفض أي since أقدم من كده،
+   فبنقصّ النافذة وبنسجّل ملاحظة بدل ما نبعت طلب هيفشل. */
+const HOBBY_DAYS = 31;
+const GROUPS = ['day', 'week', 'month'];
+const dayFloor = ms => { const d = new Date(ms); d.setUTCHours(0, 0, 0, 0); return d.getTime(); };
+const validDay = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && Number.isFinite(Date.parse(v + 'T00:00:00Z'));
+
+function windowFor(opts) {
+  const o = opts || {};
+  const today = dayFloor(Date.now());
+  const latest = today + DAY;                 /* بنشمل النهارده */
+  const earliest = today - (HOBBY_DAYS - 1) * DAY;
+  let since, until, days, clamped = false;
+  if (validDay(o.since) && validDay(o.until)) {
+    since = Date.parse(o.since + 'T00:00:00Z');
+    until = Date.parse(o.until + 'T00:00:00Z') + DAY;
+    if (until <= since) return null;
+    if (since < earliest) { since = earliest; clamped = true; }
+    if (until > latest) { until = latest; clamped = true; }
+  } else {
+    const asked = Number(o.days);
+    days = [7, 14, 30].includes(asked) ? asked : 30;
+    if (asked > HOBBY_DAYS) clamped = true;
+    since = today - (days - 1) * DAY;
+    until = latest;
+  }
+  const span = Math.round((until - since) / DAY);
+  if (span > HOBBY_DAYS) { since = until - HOBBY_DAYS * DAY; clamped = true; }
+  const group = GROUPS.includes(o.group) ? o.group : 'day';
+  return { since, until, lastDay: until - DAY, days: span, group, clamped };
+}
+
+async function traffic(opts) {
   const token=process.env.VERCEL_ANALYTICS_TOKEN;
   const projectId=process.env.VERCEL_ANALYTICS_PROJECT_ID || 'prj_44oi0FW1FA9BUawG4ZWrOinvKfV7';
   const teamId=process.env.VERCEL_ANALYTICS_TEAM_ID || 'team_hp56lCU2rNic3nZSTybxbHQf';
   if (!token || !projectId) return {connected:false,reason:'missing'};
-  return safeCache('dashboard:vercel:v1',300,async()=>{
-    const now = Date.now();
-    const params = {projectId,since:iso(now-29*DAY),until:iso(now+DAY)};
+  const win = windowFor(opts);
+  if (!win) return {connected:false,reason:'bad_range'};
+  return safeCache('dashboard:vercel:v2:'+iso(win.since)+':'+iso(win.until)+':'+win.group,300,async()=>{
+    const params = {projectId,since:iso(win.since),until:iso(win.until)};
     if (teamId) params.teamId = teamId;
     const fetchReport = (kind,extra={}) => json('https://api.vercel.com/v1/query/web-analytics/visits/'+kind+'?'+new URLSearchParams({...params,...extra}),{headers:{Authorization:'Bearer '+token}});
-    const [totals,paths] = await Promise.all([fetchReport('count'),fetchReport('aggregate',{by:'requestPath',limit:'5'})]);
+    const [totals,paths,sources,series] = await Promise.all([
+      fetchReport('count'),
+      fetchReport('aggregate',{by:'requestPath',limit:'6'}),
+      fetchReport('aggregate',{by:'referrerHostname',limit:'6'}),
+      fetchReport('aggregate',{by:win.group})
+    ]);
     const visitors = finite(totals.data?.visitors), pageviews = finite(totals.data?.pageviews);
     if (visitors === null || pageviews === null || !Array.isArray(paths.data)) throw new Error('Invalid traffic report');
     const pages = paths.data.filter(p=>typeof p.requestPath === 'string' && p.requestPath.startsWith('/') && finite(p.pageviews)!==null)
-      .map(p=>({path:p.requestPath.slice(0,240),pageviews:p.pageviews})).sort((a,b)=>b.pageviews-a.pageviews).slice(0,5);
-    return {connected:true,visitors,pageviews,pages};
+      .map(p=>({path:p.requestPath.slice(0,240),pageviews:p.pageviews,visitors:finite(p.visitors)}))
+      .sort((a,b)=>b.pageviews-a.pageviews).slice(0,6);
+    const refs = Array.isArray(sources.data) ? sources.data.filter(r=>finite(r.visitors)!==null) : [];
+    const sourcesOut = refs.map(r=>({
+      source: typeof r.referrerHostname==='string' && r.referrerHostname ? r.referrerHostname.slice(0,80) : '',
+      visitors: finite(r.visitors) || 0,
+      pageviews: finite(r.pageviews) || 0
+    })).sort((a,b)=>b.visitors-a.visitors).slice(0,6);
+    const points = Array.isArray(series.data) ? series.data.filter(p=>typeof p.timestamp==='string') : [];
+    const seriesOut = points.map(p=>({t:p.timestamp.slice(0,10),visitors:finite(p.visitors)||0,pageviews:finite(p.pageviews)||0}));
+    /* الـAPI بيوسّع نافذة التجميع لأسبوع/شهر كامل، فبنرجّع النافذة اللي رجّعها هو
+       عشان أي رقم في اللوحة يبقى معروف مصدره */
+    const sw = series.query && series.query.since ? {since:String(series.query.since).slice(0,10),until:String(series.query.until).slice(0,10)} : null;
+    return {connected:true,visitors,pageviews,pages,sources:sourcesOut,series:seriesOut,
+      window:{since:iso(win.since),until:iso(win.until),lastDay:iso(win.lastDay),days:win.days,group:win.group,clamped:win.clamped},
+      seriesWindow:sw};
   });
 }
 async function accessToken(credentials) {
