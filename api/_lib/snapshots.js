@@ -8,8 +8,57 @@ const VKEY = (day) => 'snap:vercel:' + day;
 const VINDEX = 'snap:vercel:index';
 const GKEY = (day) => 'snap:gsc:' + day;
 const GINDEX = 'snap:gsc:index';
+/* أول يوم بنتتبعه فعليًا. الأيام اللي قبله مش "ناقصة": مفيش قياس ليها أصلًا،
+   فبتتعرض صفر ومبتتحسبش في قايمة الناقص. */
+const TRACKING_START = '2026-12-12';
+/* الأيام اللي لقطتها فشلت: هاش day → { reason, at, tries }، عشان تبان في
+   اللوحة بدل ما تتحسب صفر، والكرون يعيد محاولتها في الليلة اللي بعدها. */
+const FKEY = (kind) => 'snap:' + kind + ':failed';
 
 function isDay(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')); }
+
+/* نسجّل فشل يوم واحد ونزوّد عدّاد المحاولات بدل ما نكتب صفر */
+async function noteFail(kind, day, reason) {
+  if (!isDay(day)) return null;
+  let tries = 0;
+  try {
+    const prev = await kv.command(['HGET', FKEY(kind), day]);
+    if (prev) { const o = JSON.parse(prev); tries = Number(o && o.tries) || 0; }
+  } catch (e) { tries = 0; }
+  const payload = JSON.stringify({ reason: String(reason || 'unknown').slice(0, 40), at: new Date().toISOString(), tries: tries + 1 });
+  await kv.command(['HSET', FKEY(kind), day, payload]).catch(() => {});
+  return payload;
+}
+
+async function clearFail(kind, day) {
+  if (!isDay(day)) return;
+  await kv.command(['HDEL', FKEY(kind), day]).catch(() => {});
+}
+
+/* بيرجع [{ day, reason, at, tries }] مرتبة باليوم */
+async function failures(kind) {
+  try {
+    const raw = await kv.command(['HGETALL', FKEY(kind)]);
+    const out = [];
+    if (Array.isArray(raw)) {
+      for (let i = 0; i < raw.length; i += 2) {
+        const day = raw[i];
+        if (!isDay(day)) continue;
+        let o = {};
+        try { o = JSON.parse(raw[i + 1]) || {}; } catch (e) { o = {}; }
+        out.push({ day, reason: String(o.reason || 'unknown'), at: o.at || null, tries: Number(o.tries) || 0 });
+      }
+    } else if (raw && typeof raw === 'object') {
+      Object.keys(raw).forEach((day) => {
+        if (!isDay(day)) return;
+        let o = {};
+        try { o = JSON.parse(raw[day]) || {}; } catch (e) { o = {}; }
+        out.push({ day, reason: String(o.reason || 'unknown'), at: o.at || null, tries: Number(o.tries) || 0 });
+      });
+    }
+    return out.sort((a, b) => (a.day < b.day ? -1 : 1));
+  } catch (e) { return []; }
+}
 
 async function put(kind, day, payload) {
   if (!isDay(day)) throw new Error('Invalid day');
@@ -17,6 +66,7 @@ async function put(kind, day, payload) {
   const index = kind === 'gsc' ? GINDEX : VINDEX;
   await kv.setJson(key, payload);
   await kv.command(['SADD', index, day]);
+  if (kind !== 'gsc') await clearFail(kind, day);
   return payload;
 }
 
@@ -53,4 +103,4 @@ async function range(kind, from, to) {
   return out;
 }
 
-module.exports = { put, get, days, range, isDay, VINDEX, GINDEX };
+module.exports = { put, get, days, range, isDay, noteFail, clearFail, failures, TRACKING_START, VINDEX, GINDEX };

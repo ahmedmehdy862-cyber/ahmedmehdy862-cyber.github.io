@@ -1,16 +1,142 @@
 'use strict';
-const assert=require('node:assert/strict');const {generateKeyPairSync}=require('node:crypto');
-const slot=require.resolve('../api/_lib/store');require.cache[slot]={id:slot,loaded:true,exports:{kv:{getJson:async()=>null,setJson:async()=>{}}}};
-const m=require('../api/_lib/dashboard-metrics');
-const connect=(q)=>new Response(JSON.stringify(q),{status:200,headers:{'content-type':'application/json'}});
-(async()=>{
- assert.deepEqual(await m.traffic(),{connected:false,reason:'missing'});assert.deepEqual(await m.search(),{connected:false,reason:'missing'});
- process.env.VERCEL_ANALYTICS_TOKEN='fixture-api-token';process.env.VERCEL_ANALYTICS_PROJECT_ID='fixture-project';
- global.fetch=async (x,i)=>{const u=new URL(x);assert.equal(u.hostname,'api.vercel.com');assert.equal(i.headers.Authorization,'Bearer fixture-api-token');return u.pathname.endsWith('/count')?connect({data:{pageviews:7,visitors:3}}):connect({data:[{requestPath:'/en',pageviews:2},{requestPath:'/',pageviews:5}]});};
- assert.deepEqual(await m.traffic(),{connected:true,pageviews:7,visitors:3,pages:[{path:'/',pageviews:5},{path:'/en',pageviews:2}]});
- global.fetch=async()=>new Response('',{status:401});assert.deepEqual(await m.traffic(),{connected:false,reason:'unavailable'});
- process.env.GSC_SITE_URL='https://example.com/';process.env.GSC_SERVICE_ACCOUNT_JSON=JSON.stringify({type:'service_account',client_email:'fixture@test.iam.gserviceaccount.com',private_key:generateKeyPairSync('rsa',{modulusLength:2048}).privateKey.export({format:'pem',type:'pkcs8'})});
- global.fetch=async (x,i)=>{const u=new URL(x);if(u.hostname==='oauth2.googleapis.com'){const payload=JSON.parse(Buffer.from(i.body.get('assertion').split('.')[1],'base64url'));assert.equal(payload.scope,'https://www.googleapis.com/auth/webmasters.readonly');return connect({access_token:'test'});}assert.equal(i.headers.Authorization,'Bearer test');assert.equal(JSON.parse(i.body).dataState,'final');assert(u.pathname.includes('https%3A%2F%2Fexample.com%2F'));return connect({rows:[{clicks:5,impressions:20,ctr:.25,position:9.1}]});};
- const s=await m.search();assert(s.connected&&s.clicks===5&&s.impressions===20&&s.ctr===.25&&s.position===9.1);
- console.log('Traffic data, missing/error states and read-only Google request passed.');
-})().catch(e=>{console.error(e.message);process.exitCode=1});
+/* اختبارات أرقام اللوحة: قراءة Vercel، Search Console، وتغطية الأيام
+   (بداية التتبع، الأصفار قبلها، الأيام الناقصة، والأيام اللي فشلت لقطتها). */
+const assert = require('node:assert/strict');
+const { generateKeyPairSync } = require('node:crypto');
+
+/* مخزن وهمي في الذاكرة بدل Redis */
+const mem = { str: new Map(), set: new Map(), hash: new Map() };
+const h = (k) => { if (!mem.hash.has(k)) mem.hash.set(k, new Map()); return mem.hash.get(k); };
+const fakeKv = {
+  async get(k) { return mem.str.has(k) ? mem.str.get(k) : null; },
+  async set(k, v) { mem.str.set(k, v); return 'OK'; },
+  async getJson(k) { const v = mem.str.get(k); if (!v) return null; try { return JSON.parse(v); } catch (e) { return null; } },
+  async setJson(k, o) { mem.str.set(k, JSON.stringify(o)); return 'OK'; },
+  async mget() { return fakeKv.command(['mget'].concat(Array.prototype.slice.call(arguments))); },
+  async command(args) {
+    const cmd = String(args[0]).toUpperCase();
+    if (cmd === 'SADD') { if (!mem.set.has(args[1])) mem.set.set(args[1], new Set()); mem.set.get(args[1]).add(args[2]); return 1; }
+    if (cmd === 'SMEMBERS') { return Array.from(mem.set.get(args[1]) || []); }
+    if (cmd === 'MGET') { return args.slice(1).map((k) => (mem.str.has(k) ? mem.str.get(k) : null)); }
+    if (cmd === 'HSET') { h(args[1]).set(args[2], args[3]); return 1; }
+    if (cmd === 'HGET') { const m = h(args[1]); return m.has(args[2]) ? m.get(args[2]) : null; }
+    if (cmd === 'HDEL') { return h(args[1]).delete(args[2]) ? 1 : 0; }
+    if (cmd === 'HGETALL') { const out = []; h(args[1]).forEach((v, k) => { out.push(k, v); }); return out; }
+    return null;
+  }
+};
+const slot = require.resolve('../api/_lib/store');
+require.cache[slot] = { id: slot, loaded: true, exports: { kv: fakeKv, ready: () => true } };
+
+const m = require('../api/_lib/dashboard-metrics');
+const snapshots = require('../api/_lib/snapshots');
+const connect = (q) => new Response(JSON.stringify(q), { status: 200, headers: { 'content-type': 'application/json' } });
+const iso = (t) => new Date(t).toISOString().slice(0, 10);
+const DAY = 86400000;
+const today = Date.parse(iso(Date.now()) + 'T00:00:00Z');
+
+(async () => {
+  /* ---------- Vercel traffic ---------- */
+  assert.deepEqual(await m.traffic(), { connected: false, reason: 'missing' });
+  assert.deepEqual(await m.search(), { connected: false, reason: 'missing' });
+
+  process.env.VERCEL_ANALYTICS_TOKEN = 'fixture-api-token';
+  process.env.VERCEL_ANALYTICS_PROJECT_ID = 'fixture-project';
+  global.fetch = async (x, i) => {
+    const u = new URL(x);
+    assert.equal(u.hostname, 'api.vercel.com');
+    assert.equal(i.headers.Authorization, 'Bearer fixture-api-token');
+    if (u.pathname.endsWith('/count')) return connect({ data: { pageviews: 7, visitors: 3 } });
+    if (u.searchParams.get('by') === 'requestPath') return connect({ data: [{ requestPath: '/en', pageviews: 2 }, { requestPath: '/', pageviews: 5 }] });
+    return connect({ data: [] });
+  };
+  const tr = await m.traffic();
+  assert.equal(tr.connected, true);
+  assert.equal(tr.visitors, 3);
+  assert.equal(tr.pageviews, 7);
+  assert.deepEqual(tr.pages, [{ path: '/', pageviews: 5, visitors: null }, { path: '/en', pageviews: 2, visitors: null }]);
+  assert.equal(tr.window.days, 30);
+  assert.deepEqual(tr.series, []);
+
+  /* نافذة تانية عشان الكاش ما يرجّعش النتيجة الناجحة */
+  global.fetch = async () => new Response('', { status: 401 });
+  assert.deepEqual(await m.traffic({ days: 7 }), { connected: false, reason: 'unavailable' });
+
+  /* ---------- Search Console ---------- */
+  process.env.GSC_SITE_URL = 'https://example.com/';
+  process.env.GSC_SERVICE_ACCOUNT_JSON = JSON.stringify({ type: 'service_account', client_email: 'fixture@test.iam.gserviceaccount.com', private_key: generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ format: 'pem', type: 'pkcs8' }) });
+  global.fetch = async (x, i) => {
+    const u = new URL(x);
+    if (u.hostname === 'oauth2.googleapis.com') {
+      const payload = JSON.parse(Buffer.from(i.body.get('assertion').split('.')[1], 'base64url'));
+      assert.equal(payload.scope, 'https://www.googleapis.com/auth/webmasters.readonly');
+      return connect({ access_token: 'test' });
+    }
+    assert.equal(i.headers.Authorization, 'Bearer test');
+    assert.equal(JSON.parse(i.body).dataState, 'final');
+    assert(u.pathname.includes('https%3A%2F%2Fexample.com%2F'));
+    return connect({ rows: [{ clicks: 5, impressions: 20, ctr: .25, position: 9.1 }] });
+  };
+  const s = await m.search();
+  assert(s.connected && s.clicks === 5 && s.impressions === 20 && s.ctr === .25 && s.position === 9.1);
+
+  /* ---------- تغطية الأيام ---------- */
+  /* بنثبت بداية التتبع على اليوم اللي قبل ٣ أيام، والفترة ٧ أيام */
+  const START = iso(today - 3 * DAY);
+  snapshots.TRACKING_START = START;
+  const storedDay = iso(today - 2 * DAY);
+  const liveDays = [iso(today - 1 * DAY), iso(today)];
+  const gapDay = iso(today - 3 * DAY);
+  const preDay = iso(today - 6 * DAY);
+
+  await snapshots.put('vercel', storedDay, { connected: true, day: storedDay, visitors: 4, pageviews: 9, pages: [{ path: '/', pageviews: 9, visitors: 4 }], sources: [] });
+  /* لقطة قديمة قبل بداية التتبع: موجودة في المخزن بس مش داخلة الحساب */
+  await snapshots.put('vercel', preDay, { connected: true, day: preDay, visitors: 50, pageviews: 60, pages: [], sources: [] });
+  await snapshots.noteFail('vercel', gapDay, 'unavailable');
+  await snapshots.noteFail('vercel', gapDay, 'unavailable');
+  await snapshots.noteFail('vercel', preDay, 'unavailable');   /* فشل قديم قبل البداية: ميتعرضش */
+
+  global.fetch = async (x) => {
+    const u = new URL(x);
+    const by = u.searchParams.get('by');
+    if (by === 'day') return connect({ data: liveDays.map((d) => ({ timestamp: d + 'T00:00:00Z', visitors: 2, pageviews: 3 })) });
+    if (by === 'requestPath') return connect({ data: [{ requestPath: '/', pageviews: 3, visitors: 2 }] });
+    if (by === 'referrerHostname') return connect({ data: [{ referrerHostname: 'google.com', visitors: 1, pageviews: 1 }] });
+    return connect({ data: {} });
+  };
+
+  const r = await m.trafficRange({ days: 7 });
+  assert.equal(r.connected, true);
+  assert.equal(r.coverage.trackingStart, START);
+  assert.equal(r.coverage.preStart, 3, 'الأيام قبل بداية التتبع بتتحسب أصفار');
+  assert.deepEqual(r.coverage.missing, [gapDay], 'الناقص هو اليوم اللي بعد البداية بس');
+  assert.equal(r.coverage.stored, 1);
+  assert.equal(r.coverage.live, 2);
+  assert.equal(r.coverage.failed.length, 1, 'الفشل قبل بداية التتبع ميتعرضش');
+  assert.equal(r.coverage.failed[0].day, gapDay);
+  assert.equal(r.coverage.failed[0].reason, 'unavailable');
+  assert.equal(r.coverage.failed[0].tries, 2, 'عدد المحاولات بيتراكم');
+  assert.equal(r.coverage.oldestStored, storedDay, 'أقدم يوم متسجل من بعد بداية التتبع');
+  /* ٤ زوار محفوظين + ٢×٢ لايف؛ الأيام قبل البداية صفر ومش داخلة في المجموع */
+  assert.equal(r.visitors, 8);
+  assert.equal(r.pageviews, 15);
+  /* اليوم الناقص بيفضل فجوة في الرسم (علامته البانر)، مش صفر كدب */
+  assert.equal(r.series.length, 6, 'أصفار قبل البداية + الأيام اللي ليها بيانات');
+  const pre = r.series.filter((p) => p.t < START);
+  assert.equal(pre.length, 3);
+  assert(pre.every((p) => p.visitors === 0 && p.pageviews === 0));
+
+  /* لقطة فاشلة متخزنة (connected=false) بتتحسب ناقصة مش صفر */
+  await snapshots.put('vercel', gapDay, { connected: false, reason: 'unavailable' });
+  const r2 = await m.trafficRange({ days: 7 });
+  assert.deepEqual(r2.coverage.missing, [gapDay]);
+  assert.equal(r2.visitors, 8);
+
+  /* الحفظ الناجح بيمسح الفشل المسجل */
+  await snapshots.clearFail('vercel', gapDay);
+  assert.equal((await snapshots.failures('vercel')).filter((f) => f.day === gapDay).length, 0);
+  const r3 = await m.trafficRange({ days: 7 });
+  assert.equal(r3.coverage.failed.length, 0);
+
+  console.log('Traffic, Search Console and day-coverage checks passed.');
+})().catch((e) => { console.error(e.message); process.exitCode = 1; });
