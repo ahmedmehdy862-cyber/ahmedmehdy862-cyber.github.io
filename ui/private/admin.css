@@ -208,3 +208,14 @@ label{display:block;font-size:11.5px;color:var(--dim);margin:0 2px 6px}
 
 .visitor-avatar{border-radius:50%;object-fit:cover}.edhead .hint{overflow-wrap:anywhere}
 #enrollInputs{padding:0;margin:0;border:0;min-width:0}#enrollStep[hidden],#enrollDone[hidden],#enrollInputs[hidden]{display:none!important}#qr{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:8px}#manual{display:block;text-align:center;overflow-wrap:anywhere;letter-spacing:.08em}#enrollStatus{color:#ffc36a}#recoveryCodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-family:monospace;list-style:none;padding:0}#recoveryCodes li{background:#252225;border-radius:6px;padding:7px}
+
+/* ===== اختيار فترة الزيارات ===== */
+.chips.tight{margin:0 0 9px;gap:5px;flex-wrap:wrap;overflow:visible}
+.chips.sm{margin:0 0 11px}
+.chips.sm .chip{font-size:10.5px;padding:5px 10px}
+.rngcustom{display:flex;align-items:center;gap:7px;margin:0 0 10px;flex-wrap:wrap}
+.rngcustom input{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#f2f2fa;font:inherit;font-size:11.5px;padding:7px 9px;min-width:0}
+.rngcustom span{color:#6b6b85;font-size:11px}
+button.mini{font-size:11px;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.1);color:#dcdcf0;background:transparent}
+button.mini.pri{background:var(--amber);color:#150f02;border-color:transparent;font-weight:800}
+.chart i.z{background:rgba(255,255,255,.12);box-shadow:none;min-height:2px;border-radius:2px}
