@@ -5,6 +5,11 @@ const DAY = 86400000;
 const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const iso = t => new Date(t).toISOString().slice(0,10);
+/* ملاحظة مهمة عن الـAPI: مع `count` التاريخ المجرد بيغطي اليوم كامل، لكن مع
+   `aggregate` نفس التاريخ بيتفسر كأنه ٠١:٠٠ من اليوم، فبيفوت أغلب اليوم.
+   عشان كده الـaggregate بياخد حدود اليوم بالظبط بالتوقيت الكامل. */
+const dayStart = (d) => d + 'T00:00:00.000Z';
+const dayEnd = (d) => d + 'T23:59:59.999Z';
 const finite = n => typeof n === 'number' && Number.isFinite(n) ? n : null;
 async function json(url, options) {
   const r = await fetch(url,{...options,signal:AbortSignal.timeout(5500),cache:'no-store'});
@@ -63,8 +68,10 @@ async function traffic(opts) {
   if (!win) return {connected:false,reason:'bad_range'};
   return safeCache('dashboard:vercel:v2:'+iso(win.since)+':'+iso(win.until)+':'+win.group,300,async()=>{
     const params = {projectId,since:iso(win.since),until:iso(win.until)};
-    if (teamId) params.teamId = teamId;
-    const fetchReport = (kind,extra={}) => json('https://api.vercel.com/v1/query/web-analytics/visits/'+kind+'?'+new URLSearchParams({...params,...extra}),{headers:{Authorization:'Bearer '+token}});
+    const aggParams = {projectId,since:dayStart(iso(win.since)),until:dayEnd(iso(win.lastDay))};
+    if (teamId) { params.teamId = teamId; aggParams.teamId = teamId; }
+    const call = (p,kind,extra={}) => json('https://api.vercel.com/v1/query/web-analytics/visits/'+kind+'?'+new URLSearchParams({...p,...extra}),{headers:{Authorization:'Bearer '+token}});
+    const fetchReport = (kind,extra={}) => call(kind==='count'?params:aggParams,kind,extra);
     const [totals,paths,sources,series] = await Promise.all([
       fetchReport('count'),
       fetchReport('aggregate',{by:'requestPath',limit:'6'}),
@@ -126,8 +133,9 @@ async function daySnapshot(day) {
   const token = process.env.VERCEL_ANALYTICS_TOKEN;
   if (!token) return { connected: false, reason: 'missing' };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(day || ''))) return { connected: false, reason: 'bad_day' };
-  const base = Object.assign({}, ids(), { since: day, until: day });
-  const fetchReport = (kind, extra) => json('https://api.vercel.com/v1/query/web-analytics/visits/' + kind + '?' + new URLSearchParams(Object.assign({}, base, extra || {})), { headers: { Authorization: 'Bearer ' + token } });
+  const countBase = Object.assign({}, ids(), { since: day, until: day });
+  const aggBase = Object.assign({}, ids(), { since: dayStart(day), until: dayEnd(day) });
+  const fetchReport = (kind, extra) => json('https://api.vercel.com/v1/query/web-analytics/visits/' + kind + '?' + new URLSearchParams(Object.assign({}, kind === 'count' ? countBase : aggBase, extra || {})), { headers: { Authorization: 'Bearer ' + token } });
   const [totals, paths, sources] = await Promise.all([
     fetchReport('count'),
     fetchReport('aggregate', { by: 'requestPath', limit: '8' }),
@@ -171,7 +179,7 @@ async function trafficRange(opts) {
   const live = { byDay: {}, pages: [], sources: [] };
   let liveError = null;
   if (liveDays.length) {
-    const base = Object.assign({}, ids(), { since: liveDays[0], until: liveDays[liveDays.length - 1] });
+    const base = Object.assign({}, ids(), { since: dayStart(liveDays[0]), until: dayEnd(liveDays[liveDays.length - 1]) });
     const fetchReport = (kind, extra) => json('https://api.vercel.com/v1/query/web-analytics/visits/' + kind + '?' + new URLSearchParams(Object.assign({}, base, extra || {})), { headers: { Authorization: 'Bearer ' + token } });
     try {
       const [series, paths, sources] = await Promise.all([
