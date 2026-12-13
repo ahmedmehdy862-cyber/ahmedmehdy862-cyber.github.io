@@ -190,15 +190,26 @@
     var bits = [];
     if (c.stored) bits.push('من مخزننا ' + arNum(c.stored) + ' يوم');
     if (c.live) bits.push('مباشر من Vercel ' + arNum(c.live) + ' يوم');
+    if (c.preStart) bits.push('قبل بداية التتبع ' + arNum(c.preStart) + ' يوم (أصفار)');
     var h = '<div class="hint">' + bits.join(' · ') + '</div>';
-    if (c.missing && c.missing.length) {
-      var list = c.missing.slice(0, 4).map(shortDay).join('، ');
-      if (c.missing.length > 4) list += ' وغيرها';
-      h += '<div class="banner info"><div>!</div><div><b>أيام ناقصة من مخزننا: ' + arNum(c.missing.length) + '.</b> ' +
-        list + ' — الأرقام دي مش صفر، هي مش متسجلة عندنا. لقطات الأيام بتبدأ من يوم تشغيل الكرون.</div></div>';
+    if (c.trackingStart) h += '<div class="hint">التتبع بيبدأ من ' + shortDay(c.trackingStart) + ' — الأيام اللي قبله بتتحسب صفر، مش ناقصة.</div>';
+    var failedMap = {};
+    (c.failed || []).forEach(function (f) { failedMap[f.day] = f; });
+    var miss = (c.missing || []).filter(function (d) { return !failedMap[d]; });
+    if (miss.length) {
+      var list = miss.slice(0, 4).map(shortDay).join('، ');
+      if (miss.length > 4) list += ' وغيرها';
+      h += '<div class="banner info"><div>!</div><div><b>أيام من بعد بداية التتبع مش متسجلة: ' + arNum(miss.length) + '.</b> ' +
+        list + ' — بتتعاد تلقائي كل ليلة ٣:٠٠ UTC لحد ما تتسجل.</div></div>';
+    }
+    if ((c.failed || []).length) {
+      var fl = c.failed.slice(0, 3).map(function (f) { return shortDay(f.day) + ' (' + esc(f.reason) + ')'; }).join('، ');
+      if (c.failed.length > 3) fl += ' وغيرها';
+      h += '<div class="banner info"><div>!</div><div><b>أيام فشلت لقطتها: ' + arNum(c.failed.length) + '.</b> ' + fl +
+        ' — مسجلة كفشل مش صفر، والكرون بيعيد المحاولة كل ليلة.</div></div>';
     }
     if (c.liveError) h += '<div class="hint">قراءة الـAPI المباشرة فشلت دلوقتي؛ المعروض من المخزن بس.</div>';
-    if (c.oldestStored) h += '<div class="hint">أقدم يوم في المخزن: ' + c.oldestStored + '</div>';
+    if (c.oldestStored) h += '<div class="hint">أقدم يوم متسجل: ' + c.oldestStored + '</div>';
     return h;
   }
 

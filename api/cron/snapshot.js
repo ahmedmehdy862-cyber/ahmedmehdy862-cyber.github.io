@@ -25,14 +25,47 @@ module.exports = async function handler(req, res) {
   if (backfill) for (let i = backfill; i >= 1; i--) targets.push(dayStr(now - i * DAY));
   if (!targets.length) targets.push(dayStr(now - DAY));   /* الافتراضي: امبارح */
 
-  const results = [];
-  for (const day of targets) {
+  const START = snapshots.TRACKING_START || '1970-01-01';
+  /* يوم واحد: نجيب أرقامه، نحفظهم، ونمسح أي فشل قديم. لو فشل بنسجل السبب
+     عشان اليوم يبان في اللوحة ويعاد تلقائيًا، مش يتحول صفر. */
+  const capture = async (day) => {
     try {
       const snap = await metrics.daySnapshot(day);
-      if (!snap.connected) { results.push({ day, ok: false, reason: snap.reason }); continue; }
+      if (!snap.connected) {
+        const reason = snap.reason || 'unavailable';
+        await snapshots.noteFail('vercel', day, reason);
+        return { day, ok: false, reason };
+      }
       await snapshots.put('vercel', day, Object.assign({ capturedAt: new Date().toISOString() }, snap));
-      results.push({ day, ok: true, visitors: snap.visitors, pageviews: snap.pageviews });
-    } catch (e) { results.push({ day, ok: false, reason: 'error' }); }
+      return { day, ok: true, visitors: snap.visitors, pageviews: snap.pageviews };
+    } catch (e) {
+      await snapshots.noteFail('vercel', day, 'error');
+      return { day, ok: false, reason: 'error' };
+    }
+  };
+
+  const deadline = now + 8000;   /* هامش تحت مهلة الدالة */
+  const results = [];
+  for (const day of targets) {
+    if (day < START) continue;
+    results.push(await capture(day));
+  }
+
+  /* أي يوم من بعد بداية التتبع ولسه مش مخزّن (فشل قبل كده مثلًا) بيتعاد تلقائيًا
+     في الليلة اللي بعدها، في حدود آخر ٣١ يوم اللي Vercel بيسمح بيهم. */
+  const stored = new Set(await snapshots.days('vercel').catch(() => []));
+  const yesterday = dayStr(now - DAY);
+  const floor = dayStr(now - 30 * DAY);
+  const from = START > floor ? START : floor;
+  const wanted = [];
+  for (let t = Date.parse(from + 'T00:00:00Z'); t <= Date.parse(yesterday + 'T00:00:00Z'); t += DAY) {
+    const d = dayStr(t);
+    if (!stored.has(d)) wanted.push(d);
+  }
+  const retried = [];
+  for (const day of wanted) {
+    if (retried.length >= 5 || Date.now() > deadline) break;
+    retried.push(await capture(day));
   }
 
   /* Search Console: بياناتها بتتأخر يومين-تلاتة، فبناخد يوم قبل امبارح */
@@ -44,5 +77,5 @@ module.exports = async function handler(req, res) {
     else gsc = { day: gDay, ok: false, reason: g.reason };
   } catch (e) { gsc = { ok: false, reason: 'error' }; }
 
-  return send(200, { ok: true, saved: results.filter((r) => r.ok).length, results, gsc });
+  return send(200, { ok: true, saved: results.filter((r) => r.ok).length, retriedSaved: retried.filter((r) => r.ok).length, results, retried, gsc });
 };

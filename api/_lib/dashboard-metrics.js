@@ -171,8 +171,13 @@ async function trafficRange(opts) {
   if (!token) return { connected: false, reason: 'missing' };
   const win = windowFor(opts, 90);
   if (!win) return { connected: false, reason: 'bad_range' };
-  const days = dayList(iso(win.since), iso(win.lastDay));
-  const store = await snapshots.range('vercel', iso(win.since), iso(win.lastDay));
+  /* يوم بداية التتبع ثابت ومعلن. الأيام اللي قبله مش "ناقصة": بتتعرض صفر
+     ومبتدخلش قايمة الناقص، والحساب بيبدأ من يوم البداية. */
+  const trackingStart = snapshots.TRACKING_START || '1970-01-01';
+  const allDays = dayList(iso(win.since), iso(win.lastDay));
+  const preDays = allDays.filter((d) => d < trackingStart);
+  const days = allDays.filter((d) => d >= trackingStart);
+  const store = await snapshots.range('vercel', days.length ? days[0] : iso(win.since), iso(win.lastDay));
 
   const liveFloor = iso(dayFloor(Date.now()) - (HOBBY_DAYS - 1) * DAY);
   const liveDays = days.filter((d) => d >= liveFloor && !store.rows[d]);
@@ -207,8 +212,10 @@ async function trafficRange(opts) {
   const addPage = (p) => { const cur = pages.get(p.path) || { path: p.path, pageviews: 0, visitors: 0 }; cur.pageviews += p.pageviews || 0; cur.visitors += p.visitors || 0; pages.set(p.path, cur); };
   const addSource = (p) => { const k = p.source || ''; const cur = sources.get(k) || { source: k, visitors: 0, pageviews: 0 }; cur.visitors += p.visitors || 0; cur.pageviews += p.pageviews || 0; sources.set(k, cur); };
 
+  for (const day of preDays) rows.push({ day, from: 'pre', visitors: 0, pageviews: 0 });
   for (const day of days) {
     let row = store.rows[day], from = 'store';
+    if (row && row.connected === false) row = null;   /* لقطة فاشلة مش بيانات */
     if (!row && live.byDay[day]) { row = { visitors: live.byDay[day].visitors, pageviews: live.byDay[day].pageviews, pages: [], sources: [] }; from = 'live'; }
     if (!row) { missing.push(day); continue; }
     rows.push({ day, from, visitors: row.visitors || 0, pageviews: row.pageviews || 0 });
@@ -224,6 +231,11 @@ async function trafficRange(opts) {
   rows.forEach((r) => { const b = bucketOf(r.day, win.group); const cur = buckets.get(b) || { t: b, visitors: 0, pageviews: 0 }; cur.visitors += r.visitors; cur.pageviews += r.pageviews; buckets.set(b, cur); });
   const series = Array.from(buckets.values()).sort((a, b) => (a.t < b.t ? -1 : 1));
   const storedDays = await snapshots.days('vercel').catch(() => []);
+  const counted = storedDays.filter((d) => d >= trackingStart);
+  /* الأيام اللي لقطتها فشلت (مسجلة عندنا بسبب) — بتظهر في اللوحة بدل ما تبقى صفر،
+     والكرون بيعيد محاولتها كل ليلة. */
+  const failedAll = await snapshots.failures('vercel').catch(() => []);
+  const failed = failedAll.filter((f) => f.day >= trackingStart && f.day <= iso(win.lastDay) && !store.rows[f.day]).slice(0, 14);
 
   return {
     connected: true, visitors, pageviews, visitorsAreDailySum: true,
@@ -234,10 +246,13 @@ async function trafficRange(opts) {
     coverage: {
       stored: rows.filter((r) => r.from === 'store').length,
       live: rows.filter((r) => r.from === 'live').length,
+      preStart: preDays.length,
+      trackingStart,
       missing,
+      failed,
       liveError,
-      oldestStored: storedDays[0] || null,
-      newestStored: storedDays[storedDays.length - 1] || null
+      oldestStored: counted[0] || null,
+      newestStored: counted[counted.length - 1] || null
     }
   };
 }
