@@ -23,6 +23,21 @@ module.exports = async function handler(req, res) {
   const token = process.env.ADMIN_PATH_TOKEN || '';
   if (!/^[a-f0-9]{48}$/.test(token) || !safeEqual(String(req.headers['x-portfolio-admin-gate'] || ''), token)) return absent(res);
   const route = String(req.headers['x-portfolio-admin-route'] || '');
+  if (route === '/app-manifest.webmanifest') {
+    res.statusCode = 200;
+    res.setHeader('content-type', 'application/manifest+json; charset=utf-8');
+    return res.end(JSON.stringify({
+      name: 'لوحة تحكم أحمد مهدي', short_name: 'لوحة التحكم',
+      start_url: '/p-' + token + '/app', scope: '/p-' + token + '/',
+      display: 'standalone', orientation: 'portrait-primary',
+      background_color: '#0a0a12', theme_color: '#0a0a12', lang: 'ar', dir: 'rtl',
+      icons: [
+        { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ]
+    }));
+  }
   if (route === '/enroll' && req.method === 'POST') return enroll.handler(req,res);
   if (route === '/' && req.method === 'POST') return routes.login(req, res);
   const match = /^\/api\/([a-z]+)$/.exec(route);
