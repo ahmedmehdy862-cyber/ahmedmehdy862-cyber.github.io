@@ -23,7 +23,9 @@ var SITE_CONFIG = {
 
     /* صورة المشاركة — 1200x630 (المقاس المعياري لـ OG) */
     ogImage: 'assets/og-image.png',
-    ogImageAlt: 'شعار A.Mahdy',
+    ogImageEn: 'assets/og-image-en.png',
+    ogImageAlt: 'أحمد مهدي — مصمم جرافيك وسوشيال ميديا وهوية بصرية',
+    ogImageAltEn: 'Ahmed Mahdy — Graphic Designer, Social Media & Visual Identity',
     ogImageWidth: 1200,
     ogImageHeight: 630,
     ogImageType: 'image/png',

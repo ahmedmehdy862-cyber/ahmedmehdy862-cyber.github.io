@@ -1189,8 +1189,12 @@ var SiteControls = (function () {
         var title = String((en && s.titleEn) || s.title || '').trim();
         var desc = String((en && s.descriptionEn) || s.description || '').trim();
         var keys = String((en && s.keywordsEn) || s.keywords || '').trim();
-        var img = absoluteUrl(usableImage(s.ogImage) || CFG.ogImage);
-        var isDefault = !usableImage(s.ogImage);
+        /* صورة المشاركة: العربي من الداتا، والإنجليزي نسخة إنجليزية بنفس التصميم */
+        var seoImg = usableImage(s.ogImage);
+        var imgPath = en ? (CFG.ogImageEn || seoImg || CFG.ogImage) : (seoImg || CFG.ogImage);
+        var img = absoluteUrl(imgPath);
+        var knownSize = imgPath === CFG.ogImage || imgPath === CFG.ogImageEn;
+        var imgAlt = String((en && CFG.ogImageAltEn) || CFG.ogImageAlt || '');
         if (title) document.title = title;
         meta('metaDescription', desc);
         meta('metaKeywords', keys);
@@ -1198,14 +1202,16 @@ var SiteControls = (function () {
         meta('ogDesc', desc);
         meta('ogImage', img);
         setAttr('meta[property="og:image:secure_url"]', 'content', /^https:/.test(img) ? img : '');
-        /* الأبعاد دي بتاعة الصورة الافتراضية بس — لو اللوحة حطت صورة تانية
+        setAttr('meta[property="og:image:alt"]', 'content', imgAlt);
+        /* الأبعاد معروفة لصور الموقع نفسه — لو اللوحة حطت صورة من بره
            مش عارفين مقاسها، فبنشيل الأبعاد بدل ما نقول رقم غلط. */
-        metaOrClear('ogImageType', isDefault ? (CFG.ogImageType || 'image/png') : '');
-        metaOrClear('ogImageW', isDefault ? String(CFG.ogImageWidth || '') : '');
-        metaOrClear('ogImageH', isDefault ? String(CFG.ogImageHeight || '') : '');
+        metaOrClear('ogImageType', knownSize ? (CFG.ogImageType || 'image/png') : '');
+        metaOrClear('ogImageW', knownSize ? String(CFG.ogImageWidth || '') : '');
+        metaOrClear('ogImageH', knownSize ? String(CFG.ogImageHeight || '') : '');
         meta('twTitle', title || document.title);
         meta('twDesc', desc);
         meta('twImage', img);
+        setAttr('meta[name="twitter:image:alt"]', 'content', imgAlt);
         /* canonical + og:url دايمًا على الدومين الحقيقي */
         var pageUrl = en ? String(CFG.siteUrl).replace(/\/?$/, '/') + 'en/' : CFG.siteUrl;
         setAttr('link[rel="canonical"]', 'href', pageUrl);
@@ -1263,7 +1269,8 @@ var SiteControls = (function () {
         var name = txt(p.name || CFG.author || '').trim();
         var desc = String((en && s.descriptionEn) || s.description || CFG.defaultDescription || '').trim();
         var title = String((en && s.titleEn) || s.title || document.title || '').trim();
-        var img = absoluteUrl(usableImage(s.ogImage) || CFG.ogImage);
+        var img = absoluteUrl(en ? (CFG.ogImageEn || usableImage(s.ogImage) || CFG.ogImage)
+                                 : (usableImage(s.ogImage) || CFG.ogImage));
 
         var sameAs = socialUrls(p);
         var skills = Array.isArray(d && d.skills) && d.skills.length ? d.skills
@@ -1305,7 +1312,7 @@ var SiteControls = (function () {
         if (img) page.image = img;
 
         var graph = [person, website, page];
-        if (img) graph.push({ '@type': 'ImageObject', '@id': base + '/#logo', url: img, caption: CFG.ogImageAlt });
+        if (img) graph.push({ '@type': 'ImageObject', '@id': base + '/#logo', url: img, caption: (en && CFG.ogImageAltEn) || CFG.ogImageAlt });
 
         /* قائمة المشاريع كـItemList من CreativeWork — بتتولّد من الداتا الحقيقية */
         var projects = (d && d.projects) || [];
