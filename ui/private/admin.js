@@ -195,12 +195,20 @@
     if (c.trackingStart) h += '<div class="hint">التتبع بيبدأ من ' + shortDay(c.trackingStart) + ' — الأيام اللي قبله بتتحسب صفر، مش ناقصة.</div>';
     var failedMap = {};
     (c.failed || []).forEach(function (f) { failedMap[f.day] = f; });
-    var miss = (c.missing || []).filter(function (d) { return !failedMap[d]; });
-    if (miss.length) {
-      var list = miss.slice(0, 4).map(shortDay).join('، ');
-      if (miss.length > 4) list += ' وغيرها';
-      h += '<div class="banner info"><div>!</div><div><b>أيام من بعد بداية التتبع مش متسجلة: ' + arNum(miss.length) + '.</b> ' +
+    var notFailed = function (d) { return !failedMap[d]; };
+    var retry = (c.missingRetryable || []).filter(notFailed);
+    var gone = (c.missingPermanent || []).filter(notFailed);
+    if (retry.length) {
+      var list = retry.slice(0, 4).map(shortDay).join('، ');
+      if (retry.length > 4) list += ' وغيرها';
+      h += '<div class="banner info"><div>!</div><div><b>أيام من بعد بداية التتبع مش متسجلة: ' + arNum(retry.length) + '.</b> ' +
         list + ' — بتتعاد تلقائي كل ليلة ٣:٠٠ UTC لحد ما تتسجل.</div></div>';
+    }
+    if (gone.length) {
+      var gl = gone.slice(0, 4).map(shortDay).join('، ');
+      if (gone.length > 4) gl += ' وغيرها';
+      h += '<div class="banner info"><div>!</div><div><b>أيام أقدم من نافذة Vercel ومش متسجلة عندنا: ' + arNum(gone.length) + '.</b> ' +
+        gl + ' — الأرقام دي مش صفر، هي مش موجودة ومش هتتجاب تاني من Vercel.</div></div>';
     }
     if ((c.failed || []).length) {
       var fl = c.failed.slice(0, 3).map(function (f) { return shortDay(f.day) + ' (' + esc(f.reason) + ')'; }).join('، ');
