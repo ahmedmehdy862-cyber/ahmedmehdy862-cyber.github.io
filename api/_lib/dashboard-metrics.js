@@ -217,6 +217,9 @@ async function trafficRange(opts) {
     let row = store.rows[day], from = 'store';
     if (row && row.connected === false) row = null;   /* لقطة فاشلة مش بيانات */
     if (!row && live.byDay[day]) { row = { visitors: live.byDay[day].visitors, pageviews: live.byDay[day].pageviews, pages: [], sources: [] }; from = 'live'; }
+    /* يوم داخل نافذة الـAPI والقراءة نجحت من غير صف: معناها مفيش زيارات فعلًا،
+       فهو صفر حقيقي مش يوم ناقص. (الصفوف الغايبة دي بتضلل الصبح قبل أول زيارة.) */
+    if (!row && day >= liveFloor && !liveError) { row = { visitors: 0, pageviews: 0, pages: [], sources: [] }; from = 'live'; }
     if (!row) { missing.push(day); continue; }
     rows.push({ day, from, visitors: row.visitors || 0, pageviews: row.pageviews || 0 });
     visitors += row.visitors || 0;
@@ -249,6 +252,9 @@ async function trafficRange(opts) {
       preStart: preDays.length,
       trackingStart,
       missing,
+      /* اللي جوانا نقدر نجيبه تاني (داخل نافذة Vercel) واللي ضاع خلاص (أقدم منها) */
+      missingRetryable: missing.filter((d) => d >= liveFloor),
+      missingPermanent: missing.filter((d) => d < liveFloor),
       failed,
       liveError,
       oldestStored: counted[0] || null,

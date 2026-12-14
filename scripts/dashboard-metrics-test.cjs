@@ -81,61 +81,67 @@ const today = Date.parse(iso(Date.now()) + 'T00:00:00Z');
   assert(s.connected && s.clicks === 5 && s.impressions === 20 && s.ctr === .25 && s.position === 9.1);
 
   /* ---------- تغطية الأيام ---------- */
-  /* بنثبت بداية التتبع على اليوم اللي قبل ٣ أيام، والفترة ٧ أيام */
-  const START = iso(today - 3 * DAY);
+  /* بداية التتبع قبل ٥٠ يوم، والفترة ٩٠ يوم، ونافذة Vercel آخر ٣١ يوم */
+  const START = iso(today - 50 * DAY);
   snapshots.TRACKING_START = START;
-  const storedDay = iso(today - 2 * DAY);
-  const liveDays = [iso(today - 1 * DAY), iso(today)];
-  const gapDay = iso(today - 3 * DAY);
-  const preDay = iso(today - 6 * DAY);
+  const storedOld = iso(today - 45 * DAY);   /* محفوظ، أقدم من نافذة Vercel */
+  const lostDay = iso(today - 40 * DAY);     /* ضاع: أقدم من النافذة ومش محفوظ */
+  const quietDay = iso(today - 20 * DAY);    /* جوانا النافذة ومفيش زيارات: صفر */
+  const liveA = iso(today - 1 * DAY);
+  const liveB = iso(today);
 
-  await snapshots.put('vercel', storedDay, { connected: true, day: storedDay, visitors: 4, pageviews: 9, pages: [{ path: '/', pageviews: 9, visitors: 4 }], sources: [] });
-  /* لقطة قديمة قبل بداية التتبع: موجودة في المخزن بس مش داخلة الحساب */
-  await snapshots.put('vercel', preDay, { connected: true, day: preDay, visitors: 50, pageviews: 60, pages: [], sources: [] });
-  await snapshots.noteFail('vercel', gapDay, 'unavailable');
-  await snapshots.noteFail('vercel', gapDay, 'unavailable');
-  await snapshots.noteFail('vercel', preDay, 'unavailable');   /* فشل قديم قبل البداية: ميتعرضش */
+  /* كل يوم من بداية التتبع لحد نافذة Vercel عنده لقطة، ما عدا اليوم الضايع */
+  for (let t = today - 50 * DAY; t <= today - 31 * DAY; t += DAY) {
+    const d = iso(t);
+    if (d === lostDay) continue;
+    await snapshots.put('vercel', d, { connected: true, day: d, visitors: 1, pageviews: 2, pages: [{ path: '/', pageviews: 2, visitors: 1 }], sources: [] });
+  }
+  await snapshots.put('vercel', iso(today - 60 * DAY), { connected: true, day: iso(today - 60 * DAY), visitors: 50, pageviews: 60, pages: [], sources: [] });
+  await snapshots.noteFail('vercel', lostDay, 'unavailable');
+  await snapshots.noteFail('vercel', lostDay, 'unavailable');
+  await snapshots.noteFail('vercel', iso(today - 70 * DAY), 'unavailable');   /* قبل بداية التتبع: ميتعرضش */
 
   global.fetch = async (x) => {
     const u = new URL(x);
     const by = u.searchParams.get('by');
-    if (by === 'day') return connect({ data: liveDays.map((d) => ({ timestamp: d + 'T00:00:00Z', visitors: 2, pageviews: 3 })) });
+    if (by === 'day') return connect({ data: [liveA, liveB].map((d) => ({ timestamp: d + 'T00:00:00Z', visitors: 2, pageviews: 3 })) });
     if (by === 'requestPath') return connect({ data: [{ requestPath: '/', pageviews: 3, visitors: 2 }] });
     if (by === 'referrerHostname') return connect({ data: [{ referrerHostname: 'google.com', visitors: 1, pageviews: 1 }] });
     return connect({ data: {} });
   };
 
-  const r = await m.trafficRange({ days: 7 });
+  const r = await m.trafficRange({ days: 90 });
   assert.equal(r.connected, true);
   assert.equal(r.coverage.trackingStart, START);
-  assert.equal(r.coverage.preStart, 3, 'الأيام قبل بداية التتبع بتتحسب أصفار');
-  assert.deepEqual(r.coverage.missing, [gapDay], 'الناقص هو اليوم اللي بعد البداية بس');
-  assert.equal(r.coverage.stored, 1);
-  assert.equal(r.coverage.live, 2);
+  assert.equal(r.coverage.preStart, 39, 'الأيام قبل بداية التتبع بتتحسب أصفار');
+  assert.deepEqual(r.coverage.missing, [lostDay], 'الناقص هو اليوم اللي ضاع قبل نافذة Vercel بس');
+  assert.deepEqual(r.coverage.missingPermanent, [lostDay]);
+  assert.deepEqual(r.coverage.missingRetryable, [], 'يوم جوانا النافذة ومن غير زيارات صفر مش ناقص');
+  assert.equal(r.coverage.stored, 19);
+  assert.equal(r.coverage.live, 31, 'كل أيام النافذة اللايف اتحسبت، حتى اللي من غير زيارات');
   assert.equal(r.coverage.failed.length, 1, 'الفشل قبل بداية التتبع ميتعرضش');
-  assert.equal(r.coverage.failed[0].day, gapDay);
+  assert.equal(r.coverage.failed[0].day, lostDay);
   assert.equal(r.coverage.failed[0].reason, 'unavailable');
   assert.equal(r.coverage.failed[0].tries, 2, 'عدد المحاولات بيتراكم');
-  assert.equal(r.coverage.oldestStored, storedDay, 'أقدم يوم متسجل من بعد بداية التتبع');
-  /* ٤ زوار محفوظين + ٢×٢ لايف؛ الأيام قبل البداية صفر ومش داخلة في المجموع */
-  assert.equal(r.visitors, 8);
-  assert.equal(r.pageviews, 15);
-  /* اليوم الناقص بيفضل فجوة في الرسم (علامته البانر)، مش صفر كدب */
-  assert.equal(r.series.length, 6, 'أصفار قبل البداية + الأيام اللي ليها بيانات');
-  const pre = r.series.filter((p) => p.t < START);
-  assert.equal(pre.length, 3);
-  assert(pre.every((p) => p.visitors === 0 && p.pageviews === 0));
+  assert.equal(r.coverage.oldestStored, START, 'أقدم يوم متسجل من بعد بداية التتبع');
+  /* ٤ زوار محفوظين + ٢ + ٢ لايف؛ الأيام قبل البداية صفر ومش داخلة في المجموع */
+  assert.equal(r.visitors, 23, '١٩ يوم محفوظ + ٢ + ٢ لايف');
+  assert.equal(r.pageviews, 44);
+  const quiet = r.series.find((p) => p.t === quietDay);
+  assert(quiet && quiet.visitors === 0 && quiet.pageviews === 0, 'يوم من غير زيارات بيتعرض صفر');
+  assert(!r.series.some((p) => p.t === lostDay), 'اليوم الضايع بيفضل فجوة مش صفر كدب');
+  assert.equal(r.series.filter((p) => p.t < START).length, 39);
+  assert(r.series.filter((p) => p.t < START).every((p) => p.visitors === 0));
 
-  /* لقطة فاشلة متخزنة (connected=false) بتتحسب ناقصة مش صفر */
-  await snapshots.put('vercel', gapDay, { connected: false, reason: 'unavailable' });
-  const r2 = await m.trafficRange({ days: 7 });
-  assert.deepEqual(r2.coverage.missing, [gapDay]);
-  assert.equal(r2.visitors, 8);
+  /* لقطة متخزنة فاشلة (connected=false) بره النافذة بتتحسب ناقصة مش صفر */
+  await snapshots.put('vercel', storedOld, { connected: false, reason: 'unavailable' });
+  const r2 = await m.trafficRange({ days: 90 });
+  assert(r2.coverage.missing.includes(storedOld));
 
   /* الحفظ الناجح بيمسح الفشل المسجل */
-  await snapshots.clearFail('vercel', gapDay);
-  assert.equal((await snapshots.failures('vercel')).filter((f) => f.day === gapDay).length, 0);
-  const r3 = await m.trafficRange({ days: 7 });
+  await snapshots.clearFail('vercel', lostDay);
+  assert.equal((await snapshots.failures('vercel')).filter((f) => f.day === lostDay).length, 0);
+  const r3 = await m.trafficRange({ days: 90 });
   assert.equal(r3.coverage.failed.length, 0);
 
   console.log('Traffic, Search Console and day-coverage checks passed.');
