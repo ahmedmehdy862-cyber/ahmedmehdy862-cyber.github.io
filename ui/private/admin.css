@@ -219,3 +219,11 @@ label{display:block;font-size:11.5px;color:var(--dim);margin:0 2px 6px}
 button.mini{font-size:11px;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.1);color:#dcdcf0;background:transparent}
 button.mini.pri{background:var(--amber);color:#150f02;border-color:transparent;font-weight:800}
 .chart i.z{background:rgba(255,255,255,.12);box-shadow:none;min-height:2px;border-radius:2px}
+
+/* سحب المشاريع: مقبض + مؤشر مكان الإفلات */
+.drag-handle { cursor: grab; color: #8b93a7; font-size: 15px; line-height: 1; padding: 4px 8px; border-radius: 8px; user-select: none; }
+.drag-handle:hover { color: #ffb020; background: rgba(255,255,255,.06); }
+.drag-handle:active { cursor: grabbing; }
+.editor.dragging { opacity: .45; }
+.editor.drop-before { border-top: 2px solid #ffb020; }
+.editor.drop-after { border-bottom: 2px solid #ffb020; }

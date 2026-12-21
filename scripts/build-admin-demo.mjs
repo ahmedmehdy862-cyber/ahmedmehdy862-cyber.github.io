@@ -22,6 +22,7 @@ const hidden = projects.filter((p) => p.status !== 'published');
 const projectBlock = {
   branch: 'admin/edits',
   dirty: false,
+  pending: 0,
   published: published.length,
   hidden: hidden.length,
   items: projects.map((p, i) => ({
