@@ -870,7 +870,13 @@ function renderSite() {
                 av.classList.remove('about-avatar-placeholder');
                 av.classList.add('about-avatar');
                 var img = document.createElement('img');
-                img.src = webpOf(src);
+                var webpSrc = webpOf(src);
+                img.src = webpSrc;
+                /* صورة البروفايل بتتعرض ~320px: نسخة 512 بتوفر ~30KB على الشاشات العادية */
+                if (webpSrc === 'assets/webp/profile.webp') {
+                    img.srcset = 'assets/webp/profile-512.webp 512w, assets/webp/profile.webp 1024w';
+                    img.sizes = '(max-width: 820px) 60vw, 360px';
+                }
                 img.alt = t(p.name) || 'A.M';
                 img.decoding = 'async';
                 img.loading = 'eager';
@@ -2090,7 +2096,17 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     var more = document.getElementById('commentsMore');
     if (more) more.addEventListener('click', function () { if (commentOffset !== null) renderComments(commentOffset); });
-    renderComments();
+    /* التعليقات بتتحمّل لما القسم يقرّب للشاشة، مش مع أول تحميل */
+    (function () {
+        var sec = document.getElementById('comments');
+        if (!sec || !('IntersectionObserver' in window)) { renderComments(); return; }
+        var io = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            io.disconnect();
+            renderComments();
+        }, { rootMargin: '400px 0px' });
+        io.observe(sec);
+    })();
 });
 
 var commentOffset = null, commentRequest = 0, commentPhoto = null;
