@@ -15,13 +15,20 @@ function galleryId(url) {
 async function list() {
   let rows = [];
   let fetchedAt = null;
-  try {
-    const f = await readFile(LIST_PATH, process.env.GITHUB_BACKUP_BRANCH || 'admin/backups');
-    const parsed = JSON.parse(f.content || '{}');
-    rows = Array.isArray(parsed.items) ? parsed.items : [];
-    fetchedAt = parsed.fetchedAt || null;
-  } catch (e) {
-    if (e.status !== 404) throw e;
+  // القائمة بتتقرا من فرع الباك أب، ولو مش موجودة هناك بنقراها من الفرع الأساسي
+  // (scripts/behance-sync.mjs بيكتبها على main).
+  const refs = [process.env.GITHUB_BACKUP_BRANCH || 'admin/backups', process.env.GITHUB_BASE_BRANCH || 'main'];
+  for (const ref of refs) {
+    try {
+      const f = await readFile(LIST_PATH, ref);
+      const parsed = JSON.parse(f.content || '{}');
+      rows = Array.isArray(parsed.items) ? parsed.items : [];
+      fetchedAt = parsed.fetchedAt || null;
+      break;
+    } catch (e) {
+      if (e.status === 404) continue;
+      throw e;
+    }
   }
 
   const { data } = await dataset.load();
@@ -39,6 +46,7 @@ async function list() {
       views: r.views || 0,
       appreciations: r.appreciations || 0,
       onSite: Boolean(onSite),
+      missing: Boolean(r.missingSince),
       siteStatus: onSite ? onSite.status : null,
       siteId: onSite ? onSite.id : null
     };
