@@ -377,6 +377,49 @@ const SITE_DATA = {
     },
     {
       "title": {
+        "en": "Logo for a Dentist for All Media",
+        "ar": "لوجو طبيب أسنان لكل الوسائط"
+      },
+      "category": "identity",
+      "categoryLabel": {
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
+      },
+      "description": {
+        "en": "A dental logo designed to stay clear and readable across every medium — print, signage and social.",
+        "ar": "شعار لعيادة أسنان مصمّم ليظل واضحًا ومقروءًا في جميع الوسائط — مطبوعات، لافتات، وسوشيال ميديا."
+      },
+      "image": "assets/projects/logo-for-a-dentist-for-all-media.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "تصميم شعار",
+          "en": "Logo Design"
+        },
+        {
+          "ar": "براندنج",
+          "en": "Branding"
+        },
+        {
+          "ar": "سوشيال ميديا",
+          "en": "Social Media"
+        }
+      ],
+      "year": "2024",
+      "stats": {
+        "views": 33,
+        "likes": 4
+      },
+      "link": "https://www.behance.net/gallery/202682317/logo-for-a-dentist-for-all-media",
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "title": {
         "en": "Typography Doodles",
         "ar": "شخابيط تايبوجرافي"
       },
@@ -503,50 +546,8 @@ const SITE_DATA = {
       },
       "featured": true,
       "status": "published"
-    },
-    {
-      "title": {
-        "en": "Logo for a Dentist for All Media",
-        "ar": "لوجو طبيب أسنان لكل الوسائط"
-      },
-      "category": "identity",
-      "categoryLabel": {
-        "en": "Visual Identity",
-        "ar": "هوية بصرية"
-      },
-      "description": {
-        "en": "A dental logo designed to stay clear and readable across every medium — print, signage and social.",
-        "ar": "شعار لعيادة أسنان مصمّم ليظل واضحًا ومقروءًا في جميع الوسائط — مطبوعات، لافتات، وسوشيال ميديا."
-      },
-      "image": "assets/projects/logo-for-a-dentist-for-all-media.jpg",
-      "ratio": "808/632",
-      "tags": [
-        {
-          "ar": "تصميم شعار",
-          "en": "Logo Design"
-        },
-        {
-          "ar": "براندنج",
-          "en": "Branding"
-        },
-        {
-          "ar": "سوشيال ميديا",
-          "en": "Social Media"
-        }
-      ],
-      "year": "2024",
-      "stats": {
-        "views": 33,
-        "likes": 4
-      },
-      "link": "https://www.behance.net/gallery/202682317/logo-for-a-dentist-for-all-media",
-      "tools": {
-        "en": "Adobe Photoshop, Adobe Illustrator",
-        "ar": "Adobe Photoshop, Adobe Illustrator"
-      },
-      "featured": false,
-      "status": "hidden"
-    },
+    }
+    ,
     {
       "title": {
         "en": "Clothing-Collection Campaign Designs — Life Makers",
@@ -1195,5 +1196,5 @@ const SITE_DATA = {
     "customAccent": "#ff9100"
   },
   "photoUrl": "assets/profile.jpg",
-  "updatedAt": "2026-12-21T14:12:46.000Z"
+  "updatedAt": "2026-12-21T14:32:40.000Z"
 };
