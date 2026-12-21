@@ -74,6 +74,21 @@ module.exports = async function handler(req, res) {
       const moved = arr.splice(i, 1)[0];
       arr.splice(to, 0, moved);
       message = 'admin: reorder project ' + b.id + ' ' + b.dir;
+    } else if (action === 'reorder') {
+      /* الترتيب الجديد لازم يشمل كل المشاريع مرة واحدة بالظبط */
+      const order = Array.isArray(b.order) ? b.order.map(String) : [];
+      if (order.length !== arr.length) return fail(res, 400, 'الترتيب لازم يشمل كل المشاريع.');
+      const seen = new Set();
+      const next = [];
+      for (const id of order) {
+        const i = idxOf(id);
+        if (i < 0 || !arr[i]) return fail(res, 400, 'مشروع مش معروف في الترتيب: ' + id);
+        if (seen.has(id)) return fail(res, 400, 'مشروع مكرر في الترتيب: ' + id);
+        seen.add(id);
+        next.push(arr[i]);
+      }
+      data.projects = next;
+      message = 'admin: reorder projects';
     } else {
       return fail(res, 400, 'إجراء غير معروف.');
     }

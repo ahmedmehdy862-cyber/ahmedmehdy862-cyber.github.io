@@ -3,6 +3,8 @@ const { createHash } = require('node:crypto');
 const sharp = require('sharp');
 const MAX_BYTES = 2 * 1024 * 1024;
 const MAX_PIXELS = 24 * 1024 * 1024;
+const COVER_W = 808;
+const COVER_H = 632;
 
 function invalid(status, message) { const e = new Error(message); e.status = status; return e; }
 async function normalize(input) {
@@ -25,10 +27,11 @@ async function normalize(input) {
     if (!['jpeg', 'png', 'webp'].includes(meta.format) || (meta.pages || 1) > 1) {
       throw new Error('only still images');
     }
-    rendered = await img.rotate().resize(1800, 1800, { fit: 'inside', withoutEnlargement: true })
+    /* نفس نسبة غلاف الموقع (808x632) عشان الصورة تطلع مقصوصة صح من أول مرة */
+    rendered = await img.rotate().resize(COVER_W, COVER_H, { fit: 'cover', position: 'attention' })
       .webp({ quality: 86 }).toBuffer();
   } catch (e) { throw invalid(400, 'مش قادر أقرأ الصورة. جرّب صورة ثابتة أو بحجم أصغر.'); }
   const hash = createHash('sha256').update(rendered).digest('hex').slice(0, 32);
   return { path: 'assets/projects/upload-' + hash + '.webp', content: rendered.toString('base64'), encoding: 'base64' };
 }
-module.exports = { normalize, MAX_BYTES };
+module.exports = { normalize, MAX_BYTES, COVER_W, COVER_H };

@@ -42,7 +42,7 @@
       seo: { score: 92, issues: ['صفحة «الأعمال» عنوانها طويل', '٣ صور من غير وصف بديل', 'صفحة «تواصل» من غير وصف'] },
       security: { lastLogin: { at: 'اليوم ٢:١٢ م', device: 'Safari · iPhone', place: 'طنطا' }, activeSessions: 2, failedToday: 0 }
     },
-    projects: {"branch":"admin/edits","dirty":false,"published":9,"hidden":13,"items":[{"id":"p0","title":"بوبي — هوية بصرية","category":"هوية بصرية","year":"2026","status":"published","featured":true,"views":2},{"id":"p1","title":"كامبين إتجنن ١٢ — صناع الحياة المنوفية","category":"سوشيال ميديا","year":"2024","status":"published","featured":true,"views":45},{"id":"p2","title":"أوفيس طبيب — وصفات ومطبوعات","category":"طباعي","year":"2024","status":"published","featured":false,"views":15},{"id":"p3","title":"لوجو عاجل — الدولية للخدمات البيطرية","category":"هوية بصرية","year":"2024","status":"published","featured":false,"views":45},{"id":"p4","title":"شعار جمعية صناع الحياة المنوفية","category":"هوية بصرية","year":"2024","status":"published","featured":true,"views":34},{"id":"p5","title":"لوجو طبيب أسنان لكل الوسائط","category":"هوية بصرية","year":"2024","status":"published","featured":true,"views":33},{"id":"p6","title":"شخابيط تايبوجرافي","category":"طباعي","year":"2023","status":"published","featured":false,"views":19},{"id":"p7","title":"صورة بروفايل وكوفر لصفحة سوشيال","category":"سوشيال ميديا","year":"2023","status":"published","featured":false,"views":14},{"id":"p8","title":"حملة الأضاحي 2023 — صناع الحياة","category":"سوشيال ميديا","year":"2023","status":"published","featured":true,"views":67},{"id":"p9","title":"تصميمات حملة تجميع الملابس — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":36},{"id":"p10","title":"حملة سوشيال ميديا — الود موصول","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":29},{"id":"p11","title":"ثيم وديزاينات لصناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":19},{"id":"p12","title":"كامبين مثلث التخلف — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":34},{"id":"p13","title":"كامبين دعم للطلبة — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":30},{"id":"p14","title":"منشورات حملة «هنوصلك» — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":15},{"id":"p15","title":"لوجو سوشيال ميديا — صناع الحياة المنوفية","category":"هوية بصرية","year":"2024","status":"hidden","featured":false,"views":19},{"id":"p16","title":"ثيم وإطارات حملة إتجنن ١١","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":40},{"id":"p17","title":"مهرجان التطوع","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":11},{"id":"p18","title":"بوست وإطار حملة دولاب وكتاب","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":36},{"id":"p19","title":"ديزاينات حملة الود موصول","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":23},{"id":"p20","title":"حملة إتجنن ١٠ — صناع الحياة المنوفية","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":25},{"id":"p21","title":"حملة سوشيال ميديا — صناع الحياة المنوفية","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":38}]},
+    projects: {"branch":"admin/edits","dirty":false,"pending":0,"published":9,"hidden":13,"items":[{"id":"p0","title":"بوبي — هوية بصرية","category":"هوية بصرية","year":"2026","status":"published","featured":true,"views":2},{"id":"p1","title":"كامبين إتجنن ١٢ — صناع الحياة المنوفية","category":"سوشيال ميديا","year":"2024","status":"published","featured":true,"views":45},{"id":"p2","title":"أوفيس طبيب — وصفات ومطبوعات","category":"طباعي","year":"2024","status":"published","featured":false,"views":15},{"id":"p3","title":"لوجو عاجل — الدولية للخدمات البيطرية","category":"هوية بصرية","year":"2024","status":"published","featured":false,"views":45},{"id":"p4","title":"شعار جمعية صناع الحياة المنوفية","category":"هوية بصرية","year":"2024","status":"published","featured":true,"views":34},{"id":"p5","title":"لوجو طبيب أسنان لكل الوسائط","category":"هوية بصرية","year":"2024","status":"published","featured":true,"views":33},{"id":"p6","title":"شخابيط تايبوجرافي","category":"طباعي","year":"2023","status":"published","featured":false,"views":19},{"id":"p7","title":"صورة بروفايل وكوفر لصفحة سوشيال","category":"سوشيال ميديا","year":"2023","status":"published","featured":false,"views":14},{"id":"p8","title":"حملة الأضاحي 2023 — صناع الحياة","category":"سوشيال ميديا","year":"2023","status":"published","featured":true,"views":67},{"id":"p9","title":"تصميمات حملة تجميع الملابس — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":36},{"id":"p10","title":"حملة سوشيال ميديا — الود موصول","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":29},{"id":"p11","title":"ثيم وديزاينات لصناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":19},{"id":"p12","title":"كامبين مثلث التخلف — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":34},{"id":"p13","title":"كامبين دعم للطلبة — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":30},{"id":"p14","title":"منشورات حملة «هنوصلك» — صناع الحياة","category":"سوشيال ميديا","year":"2024","status":"hidden","featured":false,"views":15},{"id":"p15","title":"لوجو سوشيال ميديا — صناع الحياة المنوفية","category":"هوية بصرية","year":"2024","status":"hidden","featured":false,"views":19},{"id":"p16","title":"ثيم وإطارات حملة إتجنن ١١","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":40},{"id":"p17","title":"مهرجان التطوع","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":11},{"id":"p18","title":"بوست وإطار حملة دولاب وكتاب","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":36},{"id":"p19","title":"ديزاينات حملة الود موصول","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":23},{"id":"p20","title":"حملة إتجنن ١٠ — صناع الحياة المنوفية","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":25},{"id":"p21","title":"حملة سوشيال ميديا — صناع الحياة المنوفية","category":"سوشيال ميديا","year":"2023","status":"hidden","featured":false,"views":38}]},
     behance: {"fetchedAt":"2026-12-21","connected":true,"items":[{"id":"258220541","title":"بوبي — هوية بصرية","url":"https://www.behance.net/gallery/258220541/BOPI-Brand-Identity","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"214552143","title":"لوجو عاجل — الدولية للخدمات البيطرية","url":"https://www.behance.net/gallery/214552143/URGENT-LOGO-","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"214396611","title":"كامبين إتجنن ١٢ — صناع الحياة المنوفية","url":"https://www.behance.net/gallery/214396611/_","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"202682317","title":"لوجو طبيب أسنان لكل الوسائط","url":"https://www.behance.net/gallery/202682317/logo-for-a-dentist-for-all-media","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"197934215","title":"تصميمات حملة تجميع الملابس — صناع الحياة","url":"https://www.behance.net/gallery/197934215/_","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"197918697","title":"حملة سوشيال ميديا — الود موصول","url":"https://www.behance.net/gallery/197918697/social-media-campaign-for-life-makers-","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"197916751","title":"ثيم وديزاينات لصناع الحياة","url":"https://www.behance.net/gallery/197916751/Themes-and-Designs-for-life-makers","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"197908283","title":"أوفيس طبيب — وصفات ومطبوعات","url":"https://www.behance.net/gallery/197908283/Medicine-Prescription-For-Doctor","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"188535581","title":"كامبين مثلث التخلف — صناع الحياة","url":"https://www.behance.net/gallery/188535581/-old-project","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"188533477","title":"كامبين دعم للطلبة — صناع الحياة","url":"https://www.behance.net/gallery/188533477/_","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"188530871","title":"منشورات حملة «هنوصلك» — صناع الحياة","url":"https://www.behance.net/gallery/188530871/SOCIAL-MEDIA-POSTS-FOR-LIFE-MAKERS-CAMPAIGN-","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"188459805","title":"شعار جمعية صناع الحياة المنوفية","url":"https://www.behance.net/gallery/188459805/LOGO-FOR-MENOFIA-LIFE-MAKERS-ASSOCIATION","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"188202491","title":"لوجو سوشيال ميديا — صناع الحياة المنوفية","url":"https://www.behance.net/gallery/188202491/social-media-logo-for-Menofia-life-makers","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"186282851","title":"شخابيط تايبوجرافي","url":"https://www.behance.net/gallery/186282851/_","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"181339369","title":"ثيم وإطارات حملة إتجنن ١١","url":"https://www.behance.net/gallery/181339369/-11-","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"186282669","title":"مهرجان التطوع","url":"https://www.behance.net/gallery/186282669/old-project-","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"181342615","title":"حملة الأضاحي 2023 — صناع الحياة","url":"https://www.behance.net/gallery/181342615/-2023-","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"184127781","title":"صورة بروفايل وكوفر لصفحة سوشيال","url":"https://www.behance.net/gallery/184127781/profile-and-cover-photos-for-social-media-page","onSite":true,"siteStatus":"published","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"181976843","title":"بوست وإطار حملة دولاب وكتاب","url":"https://www.behance.net/gallery/181976843/_","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"181341829","title":"ديزاينات حملة الود موصول","url":"https://www.behance.net/gallery/181341829/_","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"181338297","title":"حملة إتجنن ١٠ — صناع الحياة المنوفية","url":"https://www.behance.net/gallery/181338297/-10-","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null},{"id":"181284441","title":"حملة سوشيال ميديا — صناع الحياة المنوفية","url":"https://www.behance.net/gallery/181284441/Social-Media-Campaign-for-Life-Makers-Menofia","onSite":true,"siteStatus":"hidden","lastSeen":"2026-12-21T14:43:41Z","missingSince":null}],"onSite":22,"offSite":0,"lastDiff":{"at":"2026-12-21T14:43:41Z","added":[],"removed":[],"renamed":[],"refreshed":0},"history":[{"at":"2026-12-21T14:43:41Z","count":22,"added":0,"removed":0,"renamed":0,"refreshed":0},{"at":"2026-12-21T14:39:33Z","count":22,"added":0,"removed":0,"renamed":0,"refreshed":22}]},
     seo: {"score": 78, "fields": [{"key": "title", "label": "العنوان — عربي", "len": 52, "max": 60, "state": "ok", "note": "تمام"}, {"key": "description", "label": "الوصف — عربي", "len": 157, "max": 160, "state": "ok", "note": "تمام"}, {"key": "titleEn", "label": "العنوان — إنجليزي", "len": 70, "max": 60, "state": "warn", "note": "أطول من 60 حرف"}, {"key": "descriptionEn", "label": "الوصف — إنجليزي", "len": 178, "max": 160, "state": "warn", "note": "أطول من 160 حرف"}, {"key": "ogImage", "label": "صورة المشاركة", "len": 0, "max": 0, "state": "bad", "note": "مفيش صورة — اللينك بيطلع من غير صورة"}], "checks": [{"label": "sitemap.xml شغّال", "state": "ok"}, {"label": "Schema للمشاريع", "state": "ok"}, {"label": "عربي + إنجليزي (hreflang)", "state": "ok"}, {"label": "18 مشروع مخفي مش في الصفحة ولا في الـschema", "state": "warn"}, {"label": "بيانات المكان «مصر» مش مدينة", "state": "warn"}, {"label": "دومين خاص بدل vercel.app", "state": "bad"}], "queries": [{"q": "مصمم جرافيك المنوفية", "clicks": 12, "pos": 8}, {"q": "تصميم هوية بصرية مصر", "clicks": 9, "pos": 11}, {"q": "بوستات سوشيال جاهزة", "clicks": 7, "pos": 15}]},
     security: {
@@ -295,16 +295,20 @@
     var p = state.data.projects;
     var h = '<div class="banner info"><div>\u2726</div><div>التعديلات بتتحفظ على فرع <b dir="ltr">' + esc(p.branch) + '</b> ' +
       'وبتفتح طلب مراجعة، مش على الموقع على طول. تقدر ترجع أي نسخة من الريبو.</div></div>';
-    h += '<div class="card"><div class="sec"><h3>المشاريع</h3><span class="more plain">' + p.published + ' منشور \u00b7 ' + p.hidden + ' مخفي</span></div>';
+    h += '<div class="card"><div class="sec"><h3>المشاريع</h3><span class="more plain">' + p.published + ' منشور \u00b7 ' + p.hidden + ' مخفي' + (p.dirty ? ' \u00b7 ' + (p.pending || 1) + ' تعديل مستني المراجعة' : '') + '</span></div>';
     if (!p.items.length) {
       h += '<div class="hint">مفيش مشاريع مقروءة من الريبو. لو التوكن مش متظبط، الشاشة دي مش هتقدر تقرا أو تكتب.</div>';
     }
     h += p.items.map(function (it, i) {
       var id = it._id || ('p' + i);
-      var st = it.status === 'published' ? 'منشور' : 'مخفي';
-      return '<div class="editor">' +
-        '<div class="edhead"><b>' + esc((it.title && it.title.ar) || (it.title && it.title.en) || ('مشروع ' + (i + 1))) + '</b>' +
-          '<span class="tag ' + (it.status === 'published' ? 'ok' : 'neutral') + '">' + st + '</span>' +
+      var live = it.status === 'published';
+      var pending = !!p.dirty;
+      return '<div class="editor" data-drop="project">' +
+        '<div class="edhead">' +
+          '<span class="drag-handle" draggable="true" data-drag="project" data-id="' + id + '" title="اسحب لتغيير الترتيب" aria-label="اسحب لتغيير الترتيب">\u2630</span>' +
+          '<b>' + esc((it.title && it.title.ar) || (it.title && it.title.en) || ('مشروع ' + (i + 1))) + '</b>' +
+          '<span class="tag ' + (live ? 'ok' : 'neutral') + '">' + (live ? 'على الموقع' : 'مسودة') + '</span>' +
+          (pending ? '<span class="tag warn">مستني مراجعة</span>' : '') +
           '<span class="tag neutral" dir="ltr">' + esc(id) + '</span></div>' +
         biRow(id, 'title', 'العنوان', it.title) +
         biRow(id, 'categoryLabel', 'التصنيف', it.categoryLabel) +
@@ -314,7 +318,7 @@
         edRow(id, 'image', 'رابط الصورة', it.image, '/assets/projects/…', 'ltr') +
         '<div class="edrow upload-row"><label class="edlbl" for="upload-' + id + '">صورة من الجهاز</label>' +
           '<div class="upload-controls"><input type="file" id="upload-' + id + '" class="ed upload-file" accept="image/jpeg,image/png,image/webp"' + (DEMO ? ' disabled' : '') + '>' +
-          '<span class="hint upload-status" aria-live="polite">JPG أو PNG أو WebP. الصورة بتترفع بس مع حفظ المشروع.</span>' +
+          '<span class="hint upload-status" aria-live="polite">JPG أو PNG أو WebP. بتتقص تلقائي على نسبة غلاف الموقع (٨٠٨×٦٣٢) وبتترفع مع الحفظ.</span>' +
           '<img class="upload-preview" alt="معاينة الصورة" hidden></div></div>' +
         edRow(id, 'link', 'الرابط', it.link, 'https://www.behance.net/gallery/…', 'ltr') +
         edRow(id, 'year', 'السنة', it.year, '2026') +
@@ -641,6 +645,56 @@
   }
 
   var VIEWS = { overview: viewOverview, projects: viewProjects, content: viewContent, comments: viewComments, seo: viewSeo, security: viewSecurity, settings: viewSettings };
+
+  /* ---------- سحب المشاريع لتغيير الترتيب ---------- */
+  var dragId = null;
+  function clearDropMarks() {
+    document.querySelectorAll('.editor.drop-before, .editor.drop-after').forEach(function (r) { r.classList.remove('drop-before', 'drop-after'); });
+  }
+  document.addEventListener('dragstart', function (e) {
+    var h = e.target.closest && e.target.closest('[data-drag="project"]');
+    if (!h) return;
+    dragId = h.getAttribute('data-id');
+    var row = h.closest('.editor');
+    if (row) row.classList.add('dragging');
+    try { e.dataTransfer.setData('text/plain', dragId); e.dataTransfer.effectAllowed = 'move'; } catch (x) {}
+  });
+  document.addEventListener('dragend', function () {
+    document.querySelectorAll('.editor.dragging').forEach(function (r) { r.classList.remove('dragging'); });
+    clearDropMarks();
+    dragId = null;
+  });
+  document.addEventListener('dragover', function (e) {
+    var row = e.target.closest && e.target.closest('[data-drop="project"]');
+    if (!row || !dragId) return;
+    var id = row.querySelector('[data-drag="project"]');
+    if (id && id.getAttribute('data-id') === dragId) return;
+    e.preventDefault();
+    var r = row.getBoundingClientRect();
+    clearDropMarks();
+    row.classList.add((e.clientY - r.top) > r.height / 2 ? 'drop-after' : 'drop-before');
+  });
+  document.addEventListener('drop', function (e) {
+    var row = e.target.closest && e.target.closest('[data-drop="project"]');
+    if (!row || !dragId) return;
+    e.preventDefault();
+    var handle = row.querySelector('[data-drag="project"]');
+    var target = handle ? handle.getAttribute('data-id') : '';
+    var after = row.classList.contains('drop-after');
+    var ids = ((state.data && state.data.projects && state.data.projects.items) || []).map(function (it, i) { return it._id || ('p' + i); });
+    var from = ids.indexOf(dragId);
+    var moved = dragId;
+    dragId = null;
+    clearDropMarks();
+    if (from < 0 || !target || from === ids.indexOf(target)) return;
+    ids.splice(from, 1);
+    var to = ids.indexOf(target) + (after ? 1 : 0);
+    ids.splice(to, 0, moved);
+    if (DEMO) { toast('ده عرض للشكل بس. الترتيب بيتحفظ في نسخة التنفيذ.'); return; }
+    api('/api/projects', { method: 'POST', body: JSON.stringify({ version: state.data.version, action: 'reorder', order: ids }) })
+      .then(function () { toast('اتحفظ الترتيب على فرع المراجعة.'); load(); })
+      .catch(function (err) { toast(err.message); });
+  });
 
   /* ---------- render ---------- */
   function render() {

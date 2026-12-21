@@ -15,6 +15,15 @@ const rl = require('../ratelimit');
 const { listSessions } = require('../auth');
 const fmt = require('../fmt');
 
+/* كام كوميت على فرع المراجعة لسه ما دخلوش main؟ ده اللي بيخلي المشروع "مستني مراجعة" */
+async function pendingCommits() {
+  try {
+    const c = gh.cfg();
+    const r = await gh.gh('/repos/' + c.repo + '/compare/' + c.base + '...' + c.work);
+    return Number(r && r.ahead_by ? r.ahead_by : 0);
+  } catch (e) { return 0; }
+}
+
 const SEO_CACHE = 'cache:seo';
 const SEO_TTL = 30 * 60;
 
@@ -67,6 +76,7 @@ module.exports = async function handler(req, res) {
   const lastLogin = logins.filter(function (l) { return l.ok; })[0] || null;
   const lockState = await rl.state(email, s.sess.ipShort).catch(function () { return { locked: false, attempts: 0, max: 5 }; });
   const recoveryLeft = await recoveryLeftOf(email).catch(function () { return null; });
+  const pending = await pendingCommits();
 
   return send(res, 200, {
     version: version,
@@ -82,7 +92,7 @@ module.exports = async function handler(req, res) {
         failedToday: failedToday
       }
     },
-    projects: { branch: repoCfg.work, dirty: false, published: proj.published, hidden: proj.hidden, items: dataset.rawProjects(data) },
+    projects: { branch: repoCfg.work, dirty: pending > 0, pending: pending, published: proj.published, hidden: proj.hidden, items: dataset.rawProjects(data) },
     behance: bh,
     seo: {
       score: auditRes ? auditRes.score : null,
