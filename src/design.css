@@ -497,3 +497,46 @@ html { scroll-behavior: smooth; }
 [data-theme] #comments .testimonial-card .comment-date{display:block;margin:10px 0 0;color:#c4a98d;font-size:.7rem}
 [data-theme] #comments [hidden]{display:none!important}
 @media(max-width:480px){[data-theme] #comments .testimonial-fields{grid-template-columns:1fr}}
+
+/* ============================================================
+   Phone pass (Dec 21, 2026) — keep the nav on screen, the hero name inside
+   the viewport, and the small labels readable where they sit on the glow.
+   ============================================================ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* المتاح للمشاريع + الزر الشفاف قاعدين على توهج الهيرو: خلفية شفافة وحدود ١٦٪ بتختفي هناك */
+[data-theme] .hero-badge {
+  background: rgba(9, 9, 11, .62);
+  border-color: rgba(255, 255, 255, .38);
+  color: #f4f6ef;
+  -webkit-backdrop-filter: blur(8px) saturate(1.05);
+  backdrop-filter: blur(8px) saturate(1.05);
+}
+[data-theme] .btn-ghost {
+  background: rgba(9, 9, 11, .34);
+  border-color: rgba(255, 255, 255, .38);
+}
+
+/* على ٣٦٠ اللوجو + أزرار اللغة + زر القائمة أوسع من الشاشة، فالصف كان بيتعدى
+   الحافة واللوجو (عربي) أو زر القائمة (إنجليزي) بيتقص */
+@media (max-width: 480px) {
+  [data-theme] .nav-inner { gap: 8px; padding-inline: 12px; }
+  [data-theme] .nav-logo { min-width: 0; gap: 6px; font-size: 16px; }
+  [data-theme] .nav-logo-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  [data-theme] .nav-logo-img { width: 30px; height: 30px; flex: 0 0 auto; }
+  [data-theme] .nav-right { flex: 0 0 auto; gap: 6px; }
+  [data-theme] .lang-btn { padding: 6px 10px; font-size: 12px; }
+  /* الاسم كلمة عربية طويلة: لو مش داخل السطر يلتف، ما يتقصش.
+     الحجم بالـvw مش بالـrem عشان تكبير الخط في الموبايل ما يكبّرهوش لحد القص. */
+  [data-theme] .hero-title, [data-theme] #hero h1 {
+    font-size: clamp(26px, 9.2vw, 46px);
+    max-width: 100%;
+  }
+  [data-theme] .hero-name {
+    font-size: clamp(26px, 9.2vw, 46px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: block;
+    max-width: 100%;
+  }
+}
