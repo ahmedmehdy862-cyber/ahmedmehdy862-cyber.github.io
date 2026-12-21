@@ -38,6 +38,28 @@ const projectBlock = {
 const byGallery = new Map();
 for (const p of projects) { const id = galleryId(p.link); if (id) byGallery.set(id, p); }
 const listItems = Array.isArray(list.items) ? list.items : [];
+const normArr = (x) => (Array.isArray(x) ? x : []);
+const normDiff = (d) => {
+  const src = d && typeof d === 'object' ? d : {};
+  const rows = (l, map) => normArr(l).map(map).filter((x) => x.id);
+  return {
+    at: src.at || null,
+    added: rows(src.added, (x) => ({ id: String((x && x.id) || ''), title: (x && (x.title || x.id)) || '' })),
+    removed: rows(src.removed, (x) => ({ id: String((x && x.id) || ''), title: (x && (x.title || x.id)) || '' })),
+    renamed: rows(src.renamed, (x) => ({ id: String((x && x.id) || ''), from: (x && x.from) || '', to: (x && x.to) || '', siteTitle: (x && x.siteTitle) || '' })),
+    refreshed: Number(src.refreshed || 0)
+  };
+};
+let syncLog = '';
+try { syncLog = fs.readFileSync(path.join(ROOT, '_behance/sync-log.jsonl'), 'utf8'); } catch (e) { /* السجل اختياري */ }
+const history = syncLog.split('\n').filter((l) => l.trim()).slice(-8).reverse().map((l) => {
+  let row;
+  try { row = JSON.parse(l); } catch (e) { return null; }
+  if (!row || typeof row !== 'object') return null;
+  const d = normDiff(row);
+  return { at: d.at, count: Number(row.count || 0), added: d.added.length, removed: d.removed.length, renamed: d.renamed.length, refreshed: d.refreshed };
+}).filter(Boolean);
+
 const behanceBlock = {
   fetchedAt: list.fetchedAt || null,
   connected: listItems.length > 0,
@@ -48,13 +70,16 @@ const behanceBlock = {
       title: r.title || r.slug || ('مشروع ' + r.id),
       url: r.url || ('https://www.behance.net/gallery/' + r.id),
       onSite: Boolean(on),
-      siteStatus: on ? on.status : null
+      siteStatus: on ? on.status : null,
+      lastSeen: r.lastSeen || null,
+      missingSince: r.missingSince || null
     };
   }),
   onSite: listItems.filter((r) => byGallery.has(String(r.id))).length,
-  offSite: listItems.filter((r) => !byGallery.has(String(r.id))).length
+  offSite: listItems.filter((r) => !byGallery.has(String(r.id))).length,
+  lastDiff: normDiff(list.lastDiff),
+  history: history
 };
-
 let src = fs.readFileSync(ADMIN, 'utf8');
 const before = src;
 let matched = 0;
