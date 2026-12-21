@@ -43,11 +43,16 @@ module.exports = async function handler(req, res) {
   const { data, head } = snapshot;
   if (b.version !== head) return fail(res, 409, gh.editConflict().message);
   data.projects = Array.isArray(data.projects) ? data.projects : [];
-  const siteIdx = data.projects.findIndex((p) => behance.galleryId(p.link) === id);
+  /* الحماية من التكرار: نقارن رقم جاليري بيهانس في الرابط أو في behanceId.
+     الإضافة idempotent: لو المشروع موجود (منشور أو مسودة) بنرفض من غير ما نكتب حاجة. */
+  const siteIdx = data.projects.findIndex((p) => {
+    const gid = behance.galleryId(p.link || '') || String(p.behanceId || '');
+    return gid !== '' && gid === id;
+  });
 
   let message;
   if (action === 'add') {
-    if (siteIdx >= 0) return fail(res, 409, 'المشروع ده موجود على الموقع بالفعل.');
+    if (siteIdx >= 0) return fail(res, 409, 'المشروع ده موجود على الموقع بالفعل — مفيش حاجة اتضافت.');
     data.projects.push({
       title: { ar: row.title, en: row.title },
       category: 'social',
