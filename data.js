@@ -175,7 +175,7 @@ const SITE_DATA = {
         "ar": "هوية بصرية لعلامة أطعمة ومشروبات ودودة مبنية على لحظات يومية دافئة ومبهجة — نظام الألوان، التايبوجرافي، التغليف، ولمسات تجربة العميل من الاستلام حتى الكاشير."
       },
       "image": "assets/projects/bopi-brand-identity.jpg",
-      "ratio": "880/632",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "هوية بصرية",
@@ -205,6 +205,135 @@ const SITE_DATA = {
     },
     {
       "title": {
+        "en": "Etganen 12 Campaign — Life Makers Menofia",
+        "ar": "كامبين إتجنن ١٢ — صناع الحياة المنوفية"
+      },
+      "category": "social",
+      "categoryLabel": {
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
+      },
+      "description": {
+        "en": "The 12th edition of Life Makers Menofia’s annual campaign, engaging preparatory and secondary students through prepared activities and training — from concept, plan and campaign theme to execution on the association’s page using the foundation’s identity.",
+        "ar": "حملة سنوية من جمعية صناع الحياة بمحافظة المنوفية (فرع مؤسسة صناع الحياة مصر) لتعزيز ودمج طلبة المرحلة الإعدادية والثانوية في المجتمع عبر أنشطة وتدريبات معدّة مسبقًا — من وضع الأفكار والخطة وبناء الثيم حتى التنفيذ على صفحة الجمعية بالهوية البصرية للمؤسسة."
+      },
+      "image": "assets/projects/project-214396611.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "حملة",
+          "en": "Campaign"
+        },
+        {
+          "ar": "تصميم بوسترات",
+          "en": "Poster Design"
+        },
+        {
+          "ar": "أعمال خيرية",
+          "en": "Charity"
+        }
+      ],
+      "year": "2024",
+      "stats": {
+        "views": 45,
+        "likes": 4
+      },
+      "link": "https://www.behance.net/gallery/214396611/_",
+      "tools": {
+        "en": "Adobe Photoshop, Adobe Illustrator",
+        "ar": "Adobe Photoshop, Adobe Illustrator"
+      },
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "title": {
+        "en": "Logo for Menofia Life Makers Association",
+        "ar": "شعار جمعية صناع الحياة المنوفية"
+      },
+      "category": "identity",
+      "categoryLabel": {
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
+      },
+      "description": {
+        "en": "Logo design for the Menofia Life Makers Association — a friendly charity mark with a clear, scalable symbol.",
+        "ar": "تصميم شعار لجمعية صناع الحياة بالمنوفية — علامة خيرية ودودة برمز واضح وقابل للتطوير."
+      },
+      "image": "assets/projects/logo-for-menofia-life-makers-association.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "تصميم شعار",
+          "en": "Logo Design"
+        },
+        {
+          "ar": "هوية بصرية",
+          "en": "Visual Identity"
+        },
+        {
+          "ar": "أعمال خيرية",
+          "en": "Charity"
+        }
+      ],
+      "year": "2024",
+      "stats": {
+        "views": 34,
+        "likes": 4
+      },
+      "link": "https://www.behance.net/gallery/188459805/LOGO-FOR-MENOFIA-LIFE-MAKERS-ASSOCIATION",
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "title": {
+        "en": "Medicine Prescription for a Doctor",
+        "ar": "أوفيس طبيب — وصفات ومطبوعات"
+      },
+      "category": "print",
+      "categoryLabel": {
+        "en": "Print",
+        "ar": "طباعي"
+      },
+      "description": {
+        "en": "Print design for a doctor’s prescription pad and clinic collateral — illustration-led, clean and professional.",
+        "ar": "تصميم مطبوعات لورقة وصفات طبية وأدوات العيادة — رسم توضيحي بأسلوب نظيف واحترافي."
+      },
+      "image": "assets/projects/medicine-prescription-for-doctor.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "طباعي",
+          "en": "Print"
+        },
+        {
+          "ar": "رسم توضيحي",
+          "en": "Illustration"
+        },
+        {
+          "ar": "طبي",
+          "en": "Medical"
+        }
+      ],
+      "year": "2024",
+      "stats": {
+        "views": 15,
+        "likes": 2
+      },
+      "link": "https://www.behance.net/gallery/197908283/Medicine-Prescription-For-Doctor",
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "title": {
         "en": "Urgent Logo — El-Dawley Veterinary Services",
         "ar": "لوجو عاجل — الدولية للخدمات البيطرية"
       },
@@ -218,7 +347,7 @@ const SITE_DATA = {
         "ar": "تصميم لوجو لشركة الدولية للخدمات البيطرية — شعار مرن يصلح لجميع الوسائط والإعلام البيطري."
       },
       "image": "assets/projects/urgent-logo.jpg",
-      "ratio": "1000/1000",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "تصميم شعار",
@@ -248,8 +377,51 @@ const SITE_DATA = {
     },
     {
       "title": {
-        "en": "Etganen 12 Campaign — Life Makers Menofia",
-        "ar": "كامبين إتجنن ١٢ — صناع الحياة المنوفية"
+        "en": "Typography Doodles",
+        "ar": "شخابيط تايبوجرافي"
+      },
+      "category": "print",
+      "categoryLabel": {
+        "en": "Print",
+        "ar": "طباعي"
+      },
+      "description": {
+        "en": "Typography doodles — a set of poster experiments with bold lettering compositions.",
+        "ar": "مجموعة شخابيط تايبوجرافي — تجارب خطوط وبوسترات بتركيبات حرفية جريئة."
+      },
+      "image": "assets/projects/project-186282851.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "تايبوجرافي",
+          "en": "Typography"
+        },
+        {
+          "ar": "بوسترات",
+          "en": "Posters"
+        },
+        {
+          "ar": "تجريبي",
+          "en": "Experimental"
+        }
+      ],
+      "year": "2023",
+      "stats": {
+        "views": 19,
+        "likes": 1
+      },
+      "link": "https://www.behance.net/gallery/186282851/_",
+      "tools": {
+        "en": "",
+        "ar": ""
+      },
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "title": {
+        "en": "Eid al-Adha 2023 Campaign — Life Makers",
+        "ar": "حملة الأضاحي 2023 — صناع الحياة"
       },
       "category": "social",
       "categoryLabel": {
@@ -257,37 +429,80 @@ const SITE_DATA = {
         "ar": "سوشيال ميديا"
       },
       "description": {
-        "en": "The 12th edition of Life Makers Menofia’s annual campaign, engaging preparatory and secondary students through prepared activities and training — from concept, plan and campaign theme to execution on the association’s page using the foundation’s identity.",
-        "ar": "حملة سنوية من جمعية صناع الحياة بمحافظة المنوفية (فرع مؤسسة صناع الحياة مصر) لتعزيز ودمج طلبة المرحلة الإعدادية والثانوية في المجتمع عبر أنشطة وتدريبات معدّة مسبقًا — من وضع الأفكار والخطة وبناء الثيم حتى التنفيذ على صفحة الجمعية بالهوية البصرية للمؤسسة."
+        "en": "Life Makers’ Eid al-Adha 2023 campaign — social media designs and banners for the donation drive.",
+        "ar": "حملة الأضاحي 2023 لصناع الحياة — تصميمات سوشيال ميديا وبانرات لتبرعات العيد."
       },
-      "image": "assets/projects/project-214396611.jpg",
-      "ratio": "1200/1200",
+      "image": "assets/projects/project-181342615.jpg",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "حملة",
           "en": "Campaign"
         },
         {
-          "ar": "تصميم بوسترات",
-          "en": "Poster Design"
+          "ar": "بانرات",
+          "en": "Banners"
         },
         {
           "ar": "أعمال خيرية",
           "en": "Charity"
         }
       ],
-      "year": "2024",
+      "year": "2023",
       "stats": {
-        "views": 45,
-        "likes": 4
+        "views": 67,
+        "likes": 5
       },
-      "link": "https://www.behance.net/gallery/214396611/_",
+      "link": "https://www.behance.net/gallery/181342615/-2023-",
       "tools": {
         "en": "Adobe Photoshop, Adobe Illustrator",
         "ar": "Adobe Photoshop, Adobe Illustrator"
       },
       "featured": true,
-      "status": "hidden"
+      "status": "published"
+    },
+    {
+      "title": {
+        "en": "Profile and Cover Art for a Social Page",
+        "ar": "صورة بروفايل وكوفر لصفحة سوشيال"
+      },
+      "category": "social",
+      "categoryLabel": {
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
+      },
+      "description": {
+        "en": "Profile and cover artwork for a social media page — avatar, cover and matching brand elements.",
+        "ar": "تصميم صورة بروفايل وكوفر لصفحة سوشيال ميديا — أفاتار، كوفر، وعناصر بصرية متناسقة."
+      },
+      "image": "assets/projects/profile-and-cover-photos-for-social-media-page.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "سوشيال ميديا",
+          "en": "Social Media Design"
+        },
+        {
+          "ar": "براندنج",
+          "en": "Branding"
+        },
+        {
+          "ar": "رسم توضيحي",
+          "en": "Illustration"
+        }
+      ],
+      "year": "2023",
+      "stats": {
+        "views": 14,
+        "likes": 2
+      },
+      "link": "https://www.behance.net/gallery/184127781/profile-and-cover-photos-for-social-media-page",
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": false,
+      "status": "published"
     },
     {
       "title": {
@@ -347,7 +562,7 @@ const SITE_DATA = {
         "ar": "حملة معارض الفرحة أو دولاب الخير أو بلوفر."
       },
       "image": "assets/projects/project-197934215.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "سوشيال ميديا",
@@ -390,7 +605,7 @@ const SITE_DATA = {
         "ar": "تصميم حملة سوشيال ميديا لمبادرة «الود موصول» لصناع الحياة — منشورات وأصول بصرية للحملة الخيرية."
       },
       "image": "assets/projects/social-media-campaign-for-life-makers.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "سوشيال ميديا",
@@ -463,49 +678,6 @@ const SITE_DATA = {
     },
     {
       "title": {
-        "en": "Medicine Prescription for a Doctor",
-        "ar": "أوفيس طبيب — وصفات ومطبوعات"
-      },
-      "category": "print",
-      "categoryLabel": {
-        "en": "Print",
-        "ar": "طباعي"
-      },
-      "description": {
-        "en": "Print design for a doctor’s prescription pad and clinic collateral — illustration-led, clean and professional.",
-        "ar": "تصميم مطبوعات لورقة وصفات طبية وأدوات العيادة — رسم توضيحي بأسلوب نظيف واحترافي."
-      },
-      "image": "assets/projects/medicine-prescription-for-doctor.jpg",
-      "ratio": "848/1200",
-      "tags": [
-        {
-          "ar": "طباعي",
-          "en": "Print"
-        },
-        {
-          "ar": "رسم توضيحي",
-          "en": "Illustration"
-        },
-        {
-          "ar": "طبي",
-          "en": "Medical"
-        }
-      ],
-      "year": "2024",
-      "stats": {
-        "views": 15,
-        "likes": 2
-      },
-      "link": "https://www.behance.net/gallery/197908283/Medicine-Prescription-For-Doctor",
-      "tools": {
-        "en": "Adobe Illustrator",
-        "ar": "Adobe Illustrator"
-      },
-      "featured": false,
-      "status": "hidden"
-    },
-    {
-      "title": {
         "en": "Dropout Triangle Campaign — Life Makers",
         "ar": "كامبين مثلث التخلف — صناع الحياة"
       },
@@ -562,7 +734,7 @@ const SITE_DATA = {
         "ar": "كامبين مختلفة الأفكار بشكل مختلف وعن بعد."
       },
       "image": "assets/projects/project-188533477.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "حملة",
@@ -635,49 +807,6 @@ const SITE_DATA = {
     },
     {
       "title": {
-        "en": "Logo for Menofia Life Makers Association",
-        "ar": "شعار جمعية صناع الحياة المنوفية"
-      },
-      "category": "identity",
-      "categoryLabel": {
-        "en": "Visual Identity",
-        "ar": "هوية بصرية"
-      },
-      "description": {
-        "en": "Logo design for the Menofia Life Makers Association — a friendly charity mark with a clear, scalable symbol.",
-        "ar": "تصميم شعار لجمعية صناع الحياة بالمنوفية — علامة خيرية ودودة برمز واضح وقابل للتطوير."
-      },
-      "image": "assets/projects/logo-for-menofia-life-makers-association.jpg",
-      "ratio": "808/632",
-      "tags": [
-        {
-          "ar": "تصميم شعار",
-          "en": "Logo Design"
-        },
-        {
-          "ar": "هوية بصرية",
-          "en": "Visual Identity"
-        },
-        {
-          "ar": "أعمال خيرية",
-          "en": "Charity"
-        }
-      ],
-      "year": "2024",
-      "stats": {
-        "views": 34,
-        "likes": 4
-      },
-      "link": "https://www.behance.net/gallery/188459805/LOGO-FOR-MENOFIA-LIFE-MAKERS-ASSOCIATION",
-      "tools": {
-        "en": "Adobe Illustrator",
-        "ar": "Adobe Illustrator"
-      },
-      "featured": true,
-      "status": "hidden"
-    },
-    {
-      "title": {
         "en": "Social Media Logo — Menofia Life Makers",
         "ar": "لوجو سوشيال ميديا — صناع الحياة المنوفية"
       },
@@ -691,7 +820,7 @@ const SITE_DATA = {
         "ar": "نسخة شعار مُهيّأة للسوشيال ميديا لصناع الحياة المنوفية — مصمّمة لتبقى حادة في الأحجام الصغيرة."
       },
       "image": "assets/projects/social-media-logo-for-menofia-life-makers.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "تصميم شعار",
@@ -721,49 +850,6 @@ const SITE_DATA = {
     },
     {
       "title": {
-        "en": "Typography Doodles",
-        "ar": "شخابيط تايبوجرافي"
-      },
-      "category": "print",
-      "categoryLabel": {
-        "en": "Print",
-        "ar": "طباعي"
-      },
-      "description": {
-        "en": "Typography doodles — a set of poster experiments with bold lettering compositions.",
-        "ar": "مجموعة شخابيط تايبوجرافي — تجارب خطوط وبوسترات بتركيبات حرفية جريئة."
-      },
-      "image": "assets/projects/project-186282851.jpg",
-      "ratio": "1200/810",
-      "tags": [
-        {
-          "ar": "تايبوجرافي",
-          "en": "Typography"
-        },
-        {
-          "ar": "بوسترات",
-          "en": "Posters"
-        },
-        {
-          "ar": "تجريبي",
-          "en": "Experimental"
-        }
-      ],
-      "year": "2023",
-      "stats": {
-        "views": 19,
-        "likes": 1
-      },
-      "link": "https://www.behance.net/gallery/186282851/_",
-      "tools": {
-        "en": "",
-        "ar": ""
-      },
-      "featured": false,
-      "status": "published"
-    },
-    {
-      "title": {
         "en": "Etganen 11 Theme and Frame Kit",
         "ar": "ثيم وإطارات حملة إتجنن ١١"
       },
@@ -777,7 +863,7 @@ const SITE_DATA = {
         "ar": "ثيم وإطارات حملة «إتجنن ١١» لصناع المنوفية — نظام بصري موحّد لمنشورات الحملة."
       },
       "image": "assets/projects/project-181339369.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "حملة",
@@ -820,7 +906,7 @@ const SITE_DATA = {
         "ar": "تصميمات مهرجان التطوع — هوية ومنشورات لفعالية تطوعية خيرية."
       },
       "image": "assets/projects/old-project-16.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "فعالية",
@@ -850,92 +936,6 @@ const SITE_DATA = {
     },
     {
       "title": {
-        "en": "Eid al-Adha 2023 Campaign — Life Makers",
-        "ar": "حملة الأضاحي 2023 — صناع الحياة"
-      },
-      "category": "social",
-      "categoryLabel": {
-        "en": "Social Media",
-        "ar": "سوشيال ميديا"
-      },
-      "description": {
-        "en": "Life Makers’ Eid al-Adha 2023 campaign — social media designs and banners for the donation drive.",
-        "ar": "حملة الأضاحي 2023 لصناع الحياة — تصميمات سوشيال ميديا وبانرات لتبرعات العيد."
-      },
-      "image": "assets/projects/project-181342615.jpg",
-      "ratio": "1200/1200",
-      "tags": [
-        {
-          "ar": "حملة",
-          "en": "Campaign"
-        },
-        {
-          "ar": "بانرات",
-          "en": "Banners"
-        },
-        {
-          "ar": "أعمال خيرية",
-          "en": "Charity"
-        }
-      ],
-      "year": "2023",
-      "stats": {
-        "views": 67,
-        "likes": 5
-      },
-      "link": "https://www.behance.net/gallery/181342615/-2023-",
-      "tools": {
-        "en": "Adobe Photoshop, Adobe Illustrator",
-        "ar": "Adobe Photoshop, Adobe Illustrator"
-      },
-      "featured": true,
-      "status": "hidden"
-    },
-    {
-      "title": {
-        "en": "Profile and Cover Art for a Social Page",
-        "ar": "صورة بروفايل وكوفر لصفحة سوشيال"
-      },
-      "category": "social",
-      "categoryLabel": {
-        "en": "Social Media",
-        "ar": "سوشيال ميديا"
-      },
-      "description": {
-        "en": "Profile and cover artwork for a social media page — avatar, cover and matching brand elements.",
-        "ar": "تصميم صورة بروفايل وكوفر لصفحة سوشيال ميديا — أفاتار، كوفر، وعناصر بصرية متناسقة."
-      },
-      "image": "assets/projects/profile-and-cover-photos-for-social-media-page.jpg",
-      "ratio": "800/800",
-      "tags": [
-        {
-          "ar": "سوشيال ميديا",
-          "en": "Social Media Design"
-        },
-        {
-          "ar": "براندنج",
-          "en": "Branding"
-        },
-        {
-          "ar": "رسم توضيحي",
-          "en": "Illustration"
-        }
-      ],
-      "year": "2023",
-      "stats": {
-        "views": 14,
-        "likes": 2
-      },
-      "link": "https://www.behance.net/gallery/184127781/profile-and-cover-photos-for-social-media-page",
-      "tools": {
-        "en": "Adobe Illustrator",
-        "ar": "Adobe Illustrator"
-      },
-      "featured": false,
-      "status": "published"
-    },
-    {
-      "title": {
         "en": "Post and Frame — Closet & Book Campaign",
         "ar": "بوست وإطار حملة دولاب وكتاب"
       },
@@ -949,7 +949,7 @@ const SITE_DATA = {
         "ar": "بوست وإطار لحملة «دولاب وكتاب» لصناع الحياة مصر — تصميمات تجمع بين تبرع الملابس والكتب."
       },
       "image": "assets/projects/project-181976843.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "حملة",
@@ -992,7 +992,7 @@ const SITE_DATA = {
         "ar": "ديزاينات حملة «الود موصول» لصناع الحياة — سلسلة منشورات وإطارات الحملة."
       },
       "image": "assets/projects/project-181341829.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "منشورات",
@@ -1035,7 +1035,7 @@ const SITE_DATA = {
         "ar": "حملة «إتجنن ١٠» لصناع الحياة المنوفية — تصميمات سوشيال ميديا للنسخة العاشرة."
       },
       "image": "assets/projects/project-181338297.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "حملة",
@@ -1078,7 +1078,7 @@ const SITE_DATA = {
         "ar": "حملة سوشيال ميديا بتصاميم إنفوجرافيك لصناع الحياة المنوفية."
       },
       "image": "assets/projects/social-media-campaign-for-life-makers-menofia.jpg",
-      "ratio": "1200/1200",
+      "ratio": "808/632",
       "tags": [
         {
           "ar": "إنفوجرافيك",
@@ -1162,6 +1162,7 @@ const SITE_DATA = {
     }
   ],
   "sections": [],
+  "sectionOrder": [],
   "seo": {
     "title": "أحمد مهدي | جرافيك ديزاينر ومصمم سوشيال ميديا في مصر",
     "description": "أحمد مهدي (أحمد محمود مهدي)، جرافيك ديزاينر ومصمم جرافيك في مصر: هوية بصرية وتصميم سوشيال ميديا وبوسترات وحملات إعلانية لجمعيات وعلامات تجارية. شاهد الأعمال.",
@@ -1194,5 +1195,5 @@ const SITE_DATA = {
     "customAccent": "#ff9100"
   },
   "photoUrl": "assets/profile.jpg",
-  "updatedAt": "2026-12-06T02:04:14.000Z"
+  "updatedAt": "2026-12-21T14:09:13.000Z"
 };
