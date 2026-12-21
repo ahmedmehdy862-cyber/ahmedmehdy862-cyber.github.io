@@ -279,6 +279,7 @@ html, body { overflow-x: clip; }
    ============================================================ */
 /* work: bento grid, featured project spans the row, cards share the raised surface */
 [data-theme] .projects-grid { grid-template-columns: repeat(2, 1fr) !important; gap: clamp(18px, 3vw, 32px) !important; }
+@media (min-width: 761px) { [data-theme] .projects-grid { align-items: stretch; } }
 @media (max-width: 760px) { [data-theme] .projects-grid { grid-template-columns: 1fr !important; } }
 [data-theme] .project-card { background: var(--d-card); border: 1px solid rgba(255,255,255,.16); border-radius: 28px; padding: 14px 14px 22px; box-shadow: 0 20px 44px rgba(0,0,0,.4); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; overflow: hidden !important; }
 [data-theme] .project-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px var(--accent); }
