@@ -242,49 +242,6 @@
     },
     {
       "title": {
-        "en": "Logo for Menofia Life Makers Association",
-        "ar": "شعار جمعية صناع الحياة المنوفية"
-      },
-      "category": "identity",
-      "categoryLabel": {
-        "en": "Visual Identity",
-        "ar": "هوية بصرية"
-      },
-      "description": {
-        "en": "Logo design for the Menofia Life Makers Association — a friendly charity mark with a clear, scalable symbol.",
-        "ar": "تصميم شعار لجمعية صناع الحياة بالمنوفية — علامة خيرية ودودة برمز واضح وقابل للتطوير."
-      },
-      "image": "assets/projects/logo-for-menofia-life-makers-association.jpg",
-      "ratio": "808/632",
-      "tags": [
-        {
-          "ar": "تصميم شعار",
-          "en": "Logo Design"
-        },
-        {
-          "ar": "هوية بصرية",
-          "en": "Visual Identity"
-        },
-        {
-          "ar": "أعمال خيرية",
-          "en": "Charity"
-        }
-      ],
-      "year": "2024",
-      "stats": {
-        "views": 34,
-        "likes": 4
-      },
-      "link": "https://www.behance.net/gallery/188459805/LOGO-FOR-MENOFIA-LIFE-MAKERS-ASSOCIATION",
-      "tools": {
-        "en": "Adobe Illustrator",
-        "ar": "Adobe Illustrator"
-      },
-      "featured": true,
-      "status": "published"
-    },
-    {
-      "title": {
         "en": "Medicine Prescription for a Doctor",
         "ar": "أوفيس طبيب — وصفات ومطبوعات"
       },
@@ -371,6 +328,49 @@
     },
     {
       "title": {
+        "en": "Logo for Menofia Life Makers Association",
+        "ar": "شعار جمعية صناع الحياة المنوفية"
+      },
+      "category": "identity",
+      "categoryLabel": {
+        "en": "Visual Identity",
+        "ar": "هوية بصرية"
+      },
+      "description": {
+        "en": "Logo design for the Menofia Life Makers Association — a friendly charity mark with a clear, scalable symbol.",
+        "ar": "تصميم شعار لجمعية صناع الحياة بالمنوفية — علامة خيرية ودودة برمز واضح وقابل للتطوير."
+      },
+      "image": "assets/projects/logo-for-menofia-life-makers-association.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "تصميم شعار",
+          "en": "Logo Design"
+        },
+        {
+          "ar": "هوية بصرية",
+          "en": "Visual Identity"
+        },
+        {
+          "ar": "أعمال خيرية",
+          "en": "Charity"
+        }
+      ],
+      "year": "2024",
+      "stats": {
+        "views": 34,
+        "likes": 4
+      },
+      "link": "https://www.behance.net/gallery/188459805/LOGO-FOR-MENOFIA-LIFE-MAKERS-ASSOCIATION",
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
+      },
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "title": {
         "en": "Typography Doodles",
         "ar": "شخابيط تايبوجرافي"
       },
@@ -408,6 +408,49 @@
       "tools": {
         "en": "",
         "ar": ""
+      },
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "title": {
+        "en": "Profile and Cover Art for a Social Page",
+        "ar": "صورة بروفايل وكوفر لصفحة سوشيال"
+      },
+      "category": "social",
+      "categoryLabel": {
+        "en": "Social Media",
+        "ar": "سوشيال ميديا"
+      },
+      "description": {
+        "en": "Profile and cover artwork for a social media page — avatar, cover and matching brand elements.",
+        "ar": "تصميم صورة بروفايل وكوفر لصفحة سوشيال ميديا — أفاتار، كوفر، وعناصر بصرية متناسقة."
+      },
+      "image": "assets/projects/profile-and-cover-photos-for-social-media-page.jpg",
+      "ratio": "808/632",
+      "tags": [
+        {
+          "ar": "سوشيال ميديا",
+          "en": "Social Media Design"
+        },
+        {
+          "ar": "براندنج",
+          "en": "Branding"
+        },
+        {
+          "ar": "رسم توضيحي",
+          "en": "Illustration"
+        }
+      ],
+      "year": "2023",
+      "stats": {
+        "views": 14,
+        "likes": 2
+      },
+      "link": "https://www.behance.net/gallery/184127781/profile-and-cover-photos-for-social-media-page",
+      "tools": {
+        "en": "Adobe Illustrator",
+        "ar": "Adobe Illustrator"
       },
       "featured": false,
       "status": "published"
@@ -453,49 +496,6 @@
         "ar": "Adobe Photoshop, Adobe Illustrator"
       },
       "featured": true,
-      "status": "published"
-    },
-    {
-      "title": {
-        "en": "Profile and Cover Art for a Social Page",
-        "ar": "صورة بروفايل وكوفر لصفحة سوشيال"
-      },
-      "category": "social",
-      "categoryLabel": {
-        "en": "Social Media",
-        "ar": "سوشيال ميديا"
-      },
-      "description": {
-        "en": "Profile and cover artwork for a social media page — avatar, cover and matching brand elements.",
-        "ar": "تصميم صورة بروفايل وكوفر لصفحة سوشيال ميديا — أفاتار، كوفر، وعناصر بصرية متناسقة."
-      },
-      "image": "assets/projects/profile-and-cover-photos-for-social-media-page.jpg",
-      "ratio": "808/632",
-      "tags": [
-        {
-          "ar": "سوشيال ميديا",
-          "en": "Social Media Design"
-        },
-        {
-          "ar": "براندنج",
-          "en": "Branding"
-        },
-        {
-          "ar": "رسم توضيحي",
-          "en": "Illustration"
-        }
-      ],
-      "year": "2023",
-      "stats": {
-        "views": 14,
-        "likes": 2
-      },
-      "link": "https://www.behance.net/gallery/184127781/profile-and-cover-photos-for-social-media-page",
-      "tools": {
-        "en": "Adobe Illustrator",
-        "ar": "Adobe Illustrator"
-      },
-      "featured": false,
       "status": "published"
     },
     {
@@ -1189,5 +1189,5 @@
     "customAccent": "#ff9100"
   },
   "photoUrl": "assets/profile.jpg",
-  "updatedAt": "2026-12-21T14:09:13.000Z"
+  "updatedAt": "2026-12-21T14:12:46.000Z"
 }
