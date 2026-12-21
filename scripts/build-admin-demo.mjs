@@ -57,10 +57,14 @@ const behanceBlock = {
 
 let src = fs.readFileSync(ADMIN, 'utf8');
 const before = src;
-src = src.replace(/^(\s*)projects: \{.*\},?$/m, (m, ind) => ind + 'projects: ' + JSON.stringify(projectBlock) + ',');
-src = src.replace(/^(\s*)behance: \{.*\},?$/m, (m, ind) => ind + 'behance: ' + JSON.stringify(behanceBlock) + ',');
-src = src.replace(/sub: '[\u0660-\u0669\d]+ مشاريع منشورة'/, "sub: '" + arNum(published.length) + " مشاريع منشورة'");
+let matched = 0;
+src = src.replace(/^(\s*)projects: \{.*\},?$/m, (m, ind) => { matched++; return ind + 'projects: ' + JSON.stringify(projectBlock) + ','; });
+src = src.replace(/^(\s*)behance: \{.*\},?$/m, (m, ind) => { matched++; return ind + 'behance: ' + JSON.stringify(behanceBlock) + ','; });
+src = src.replace(/sub: '[\u0660-\u0669\d]+ مشاريع منشورة'/, (m) => { matched++; return "sub: '" + arNum(published.length) + " مشاريع منشورة'"; });
 
-if (src === before) { console.error('FAIL: لم يتم العثور على الكتل المتوقعة في ui/private/admin.js'); process.exit(2); }
+const summary = 'published=' + published.length + ' hidden=' + hidden.length + ' behance onSite=' + behanceBlock.onSite + ' offSite=' + behanceBlock.offSite + ' fetchedAt=' + behanceBlock.fetchedAt;
+// عدم العثور على الكتل = خلل حقيقي في admin.js. عدم تغيّر النص = اللقطة مطابقة أصلاً، وده نجاح مش فشل.
+if (matched < 3) { console.error('FAIL: لم يتم العثور على الكتل المتوقعة في ui/private/admin.js'); process.exit(2); }
+if (src === before) { console.log('admin demo already up to date: ' + summary); process.exit(0); }
 fs.writeFileSync(ADMIN, src);
-console.log('admin demo rebuilt: published=' + published.length + ' hidden=' + hidden.length + ' behance onSite=' + behanceBlock.onSite + ' offSite=' + behanceBlock.offSite + ' fetchedAt=' + behanceBlock.fetchedAt);
+console.log('admin demo rebuilt: ' + summary);

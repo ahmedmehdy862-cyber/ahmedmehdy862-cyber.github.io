@@ -40,6 +40,7 @@ let parsed;
 try { parsed = JSON.parse(raw); } catch (e) { die('ملف العناصر مش JSON صالح: ' + e.message); }
 const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
 if (!incoming) die('ملف العناصر لازم يكون array أو {items:[...]}');
+const profileViews = Number(parsed && parsed.profileViews);
 
 const clean = [];
 const seen = new Set();
@@ -67,8 +68,18 @@ if (!clean.length) die('مفيش عناصر صالحة في الملف — رف�
 let prev = { items: [] };
 try { prev = JSON.parse(fs.readFileSync(LIST_PATH, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') die('_behance/list.json الحالي مش مقروء: ' + e.message); }
 const prevItems = Array.isArray(prev.items) ? prev.items : [];
-if (prevItems.length && clean.length < Math.ceil(prevItems.length / 2) && !allowShrink) {
-  die('القائمة الجديدة فيها ' + clean.length + ' من ' + prevItems.length + ' — نزول كبير، محتاج --allow-shrink لو ده مقصود.');
+
+// فحص الاكتمال: قراءة ناقصة (نص الصفحة اتحمّل) لازم تفشل، مش تتقبل كأنها القائمة الجديدة.
+const sumViews = clean.reduce((n, x) => n + (Number(x.views) || 0), 0);
+if (!(profileViews > 0)) {
+  die('محتاج profileViews في ملف العناصر — {"items":[…],"profileViews":731} — إجمالي «Project Views» اللي فوق في البروفايل؛ من غيره مفيش دليل إن القراءة كاملة.');
+}
+if (sumViews !== profileViews) {
+  die('القراءة ناقصة: مجموع مشاهدات العناصر ' + sumViews + ' مش مطابق لإجمالي البروفايل ' + profileViews + '. افتح تاب جديد للبروفايل واقرا تاني.');
+}
+const MIN_KEEP = 0.75;
+if (prevItems.length && clean.length < Math.ceil(prevItems.length * MIN_KEEP) && !allowShrink) {
+  die('القائمة الجديدة فيها ' + clean.length + ' من ' + prevItems.length + ' — أقل من ٧٥٪ من القائمة السابقة، محتاج --allow-shrink لو ده مقصود.');
 }
 
 const prevById = new Map(prevItems.map((x) => [String(x.id), x]));
@@ -132,6 +143,7 @@ const next = {
 const summary = [
   'behance sync ' + now,
   '  items now: ' + next.count + ' (was ' + prevItems.length + ')',
+  '  views: ' + sumViews + ' = profile ' + profileViews + ' (read complete)',
   '  added: ' + (added.length ? added.map((x) => x.id + ' ' + x.title).join(' | ') : 'none'),
   '  removed: ' + (removed.length ? removed.map((x) => x.id + ' ' + x.title).join(' | ') : 'none'),
   '  renamed: ' + (renamed.length ? renamed.map((x) => x.id + ': "' + x.from + '" -> "' + x.to + '"').join(' | ') : 'none')
