@@ -415,7 +415,7 @@ const SITE_DATA = {
         "en": "Adobe Photoshop, Adobe Illustrator",
         "ar": "Adobe Photoshop, Adobe Illustrator"
       },
-      "featured": false,
+      "featured": true,
       "status": "published"
     },
     {
@@ -1196,5 +1196,5 @@ const SITE_DATA = {
     "customAccent": "#ff9100"
   },
   "photoUrl": "assets/profile.jpg",
-  "updatedAt": "2026-12-21T14:32:40.000Z"
+  "updatedAt": "2026-12-21T14:34:45.000Z"
 };
