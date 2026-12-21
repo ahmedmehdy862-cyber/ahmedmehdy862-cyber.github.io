@@ -339,9 +339,15 @@
       var gone = bh.items.filter(function (x) { return x.missingSince; });
       var d = bh.lastDiff || null;
       var hist = bh.history || [];
-      var day = function (iso) { return iso ? arNum(String(iso).slice(0, 10)) : '—'; };
+      var day = function (iso) {
+        if (!iso) return '—';
+        var dt = new Date(iso);
+        if (isNaN(dt.getTime())) return arNum(String(iso).slice(0, 10));
+        try { return dt.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+        catch (e) { return arNum(String(iso).slice(0, 10)); }
+      };
       h += '<div class="card"><div class="sec"><h3>من بيهانس</h3><span class="more plain">' +
-        bh.items.length + ' مشروع · آخر تحديث ' + day(bh.fetchedAt) + '</span></div>';
+        arNum(bh.items.length) + ' مشروع · آخر تحديث ' + day(bh.fetchedAt) + '</span></div>';
       if (d) {
         var bits = [];
         if (d.added.length) bits.push(arNum(d.added.length) + ' جديد');
@@ -361,7 +367,7 @@
             '<button class="tag warn" data-act="bh-add" data-id="' + esc(x.id) + '">أضف كمسودة</button></div>';
         }).join('');
       } else {
-        h += '<div class="hint">كل مشاريع بيهانس (' + bh.items.length + ') موجودة على الموقع بالفعل.</div>';
+        h += '<div class="hint">كل مشاريع بيهانس (' + arNum(bh.items.length) + ') موجودة على الموقع بالفعل.</div>';
       }
       if (gone.length) {
         h += '<div class="hint">' + arNum(gone.length) + ' مشروع مختفي من بيهانس ولسه على الموقع: ' +
